@@ -2,14 +2,12 @@
 
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import Link from "next/link"
 import { useWizard, WizardProvider, fullSchema, type WizardFormData } from "./wizard-provider"
 import { StepMoodPicker } from "./step-mood-picker"
 import { StepContext } from "./step-context"
 import { StepReflection } from "./step-reflection"
 import { useCreateMoodEntry, useUpdateMoodEntry } from "@/hooks/use-mood-entry"
 import { useProfile } from "@/hooks/use-profile"
-import { MoodApiError } from "@/lib/api/mood-entries"
 import { useUnlockToast } from "@/components/achievements/unlock-toast"
 import { WizardSkeleton } from "@/components/ui/loading-skeleton"
 import { Button } from "@/components/ui/button"
@@ -33,7 +31,6 @@ function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
   const { addToast } = useToast()
   const submittingRef = useRef(false)
   const [validationError, setValidationError] = useState<string | null>(null)
-  const [existingId, setExistingId] = useState<string | null>(null)
 
   const isPending = createMutation.isPending || updateMutation.isPending
 
@@ -47,7 +44,6 @@ function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
 
     submittingRef.current = true
     setValidationError(null)
-    setExistingId(null)
     try {
       if (editId) {
         await updateMutation.mutateAsync({ id: editId, data: parsed.data })
@@ -62,9 +58,6 @@ function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
       router.push("/dashboard")
     } catch (saveError) {
       const error = saveError instanceof Error ? saveError : new Error("Could not save entry")
-      if (error instanceof MoodApiError && error.status === 409 && error.existingId) {
-        setExistingId(error.existingId)
-      }
       console.error("Wizard save failed", error)
       setValidationError("Could not save this entry. Try again.")
       addToast({ message: "Could not save this entry. Try again.", variant: "error" })
@@ -110,11 +103,6 @@ function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
       {(validationError || createMutation.isError || updateMutation.isError) && (
         <div role="alert" className="space-y-2 text-sm text-destructive">
           <p>{validationError ?? "Could not save this entry. Try again."}</p>
-          {existingId && (
-            <Link href={`/wizard?id=${encodeURIComponent(existingId)}`} className="inline-block underline">
-              Edit the existing entry for this date
-            </Link>
-          )}
         </div>
       )}
     </div>

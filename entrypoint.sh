@@ -10,12 +10,11 @@ if ! npx prisma db push; then
   exit 1
 fi
 
-# Prisma cannot express partial (filtered) unique indexes, so `db push` drops
-# this one. Re-apply it after every push or duplicate local days can recur.
-echo "Applying partial unique index (userId, localDate)..."
-if ! npx prisma db execute --file prisma/sql/moodentry-localdate-unique.sql; then
-  echo "Index creation failed. Duplicate (userId, localDate) rows likely exist." >&2
-  echo "Run: npx tsx scripts/backfill-local-dates.ts --dry-run" >&2
+# Multiple entries per local day are allowed. Remove the legacy partial unique
+# index after every push so a re-run cannot restore the one-entry-per-day rule.
+echo "Removing legacy one-entry-per-day index (duplicates now allowed)..."
+if ! npx prisma db execute --file prisma/sql/moodentry-localdate-index-remove.sql; then
+  echo "Legacy index drop failed. Deploys must not continue with an unknown index state." >&2
   exit 1
 fi
 echo "Migrations complete."

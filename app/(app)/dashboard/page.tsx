@@ -12,7 +12,7 @@ import { EntryCard } from "@/components/entry-card"
 import { DeleteDialog } from "@/components/delete-dialog"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { MOODS, type MoodCategory } from "@/types/mood"
+import { MOODS, type MoodCategory, type MoodEntry } from "@/types/mood"
 import { Activity, Brain, CalendarDays, Flame, Heart, Loader2, Plus, RefreshCw } from "lucide-react"
 import Link from "next/link"
 import { OnboardingTour } from "@/components/onboarding/onboarding-tour"
@@ -73,10 +73,13 @@ function DashboardContent() {
 
   const firstName = profile.data?.user.name?.trim().split(/\s+/)[0]
   const today = validTimezone ? todayInTimeZone(timezone) : null
-  const todayEntry = today ? entries?.find((entry) => entry.localDate === today) : undefined
-  const todayMood = todayEntry
-    ? MOODS[todayEntry.category as MoodCategory]?.[todayEntry.moodIndex]
-    : null
+  const todayEntries = today ? (entries ?? []).filter((entry) => entry.localDate === today) : []
+  const latestToday = todayEntries.reduce<MoodEntry | undefined>(
+    (latest, entry) => (!latest || entry.createdAt > latest.createdAt ? entry : latest),
+    undefined
+  )
+  const todayMood = latestToday ? MOODS[latestToday.category as MoodCategory]?.[latestToday.moodIndex] : null
+  const todayCount = todayEntries.length
   const recentEntries = entries?.slice(0, 5) ?? []
 
   function renderKpi(value: React.ReactNode) {
@@ -103,7 +106,12 @@ function DashboardContent() {
             <span className="text-sm text-destructive">Couldn&apos;t load today&apos;s entry.</span>
           ) : isLoading ? (
             <span className="text-sm text-muted-foreground">Checking today&apos;s entry...</span>
-          ) : todayEntry ? (
+          ) : latestToday && todayCount > 1 ? (
+            <>
+              <span className="text-xl" aria-hidden="true">{todayMood?.emoji}</span>
+              <span className="text-sm text-muted-foreground">{todayMood?.label} &middot; {todayCount} logs today</span>
+            </>
+          ) : latestToday ? (
             <>
               <span className="text-xl" aria-hidden="true">{todayMood?.emoji}</span>
               <span className="text-sm text-muted-foreground">{todayMood?.label} &middot; You&apos;ve logged today!</span>

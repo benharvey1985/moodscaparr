@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { formatLocalDate, todayInTimeZone } from "@/lib/dates"
 import { MOODS, type MoodCategory, type MoodEntry } from "@/types/mood"
-import { getCalendarDays, indexEntriesByLocalDate } from "@/components/calendar/calendar-data"
+import { aggregateCalendarDay, getCalendarDays, groupEntriesByLocalDate, type CalendarDayAggregate } from "@/components/calendar/calendar-data"
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const CATEGORY_LABELS: Record<MoodCategory, string> = {
@@ -32,25 +32,32 @@ const CELL_COLORS: Record<MoodCategory, { light: string; medium: string; dark: s
   },
 }
 
-function getCellColor(entry: MoodEntry | undefined): string {
-  if (!entry) return "bg-muted/50"
-  const shade = entry.intensity <= 3 ? "light" : entry.intensity <= 7 ? "medium" : "dark"
-  return CELL_COLORS[entry.category][shade]
+function getCellColor(aggregate: CalendarDayAggregate<MoodEntry> | null): string {
+  if (!aggregate) return "bg-muted/50"
+  const shade =
+    aggregate.averageIntensity <= 3 ? "light" : aggregate.averageIntensity <= 7 ? "medium" : "dark"
+  return CELL_COLORS[aggregate.dominantCategory][shade]
 }
 
-function getDayLabel(entry: MoodEntry | undefined, date: string): string {
+function getDayLabel(aggregate: CalendarDayAggregate<MoodEntry> | null, date: string): string {
   const formattedDate = formatLocalDate(date, { weekday: "long", month: "long", day: "numeric", year: "numeric" })
-  if (!entry) return `${formattedDate}. No entry. Log mood for this date.`
+  if (!aggregate) return `${formattedDate}. No entry. Log mood for this date.`
 
-  const mood = MOODS[entry.category]?.[entry.moodIndex]
-  return `${formattedDate}. ${mood?.label ?? "Unknown mood"}, ${CATEGORY_LABELS[entry.category]}, intensity ${entry.intensity} out of 10. View entry details.`
+  const representative = aggregate.representativeEntry
+  const mood = MOODS[representative.category]?.[representative.moodIndex]
+
+  if (aggregate.count === 1) {
+    return `${formattedDate}. 1 entry. ${mood?.label ?? "Unknown mood"}, ${CATEGORY_LABELS[representative.category]}, intensity ${representative.intensity} out of 10. View entry details.`
+  }
+
+  return `${formattedDate}. ${aggregate.count} entries. Average intensity ${aggregate.averageIntensity} out of 10. Dominant mood ${mood?.label ?? "Unknown mood"}. View entries.`
 }
 
 interface CalendarHeatmapProps {
   entries: MoodEntry[]
   month: string
   timezone: string
-  onDayClick: (entry: MoodEntry | null, date: string) => void
+  onDayClick: (entries: MoodEntry[], date: string) => void
 }
 
 export function CalendarHeatmap({
@@ -60,7 +67,7 @@ export function CalendarHeatmap({
   onDayClick,
 }: CalendarHeatmapProps) {
   const days = useMemo(() => getCalendarDays(month), [month])
-  const entryMap = useMemo(() => indexEntriesByLocalDate(entries), [entries])
+  const dayEntries = useMemo(() => groupEntriesByLocalDate(entries), [entries])
   const today = todayInTimeZone(timezone)
 
   return (
@@ -77,11 +84,14 @@ export function CalendarHeatmap({
         {days.map((day) => {
           if (!day.isCurrentMonth) return <div key={day.date} aria-hidden="true" />
 
-          const entry = entryMap.get(day.date)
-          const mood = entry ? MOODS[entry.category]?.[entry.moodIndex] : undefined
-          const label = getDayLabel(entry, day.date)
-          const textColor = entry
-            ? entry.intensity <= 3 ? "text-mood-on-light" : "text-mood-on-dark"
+          const items = dayEntries.get(day.date) ?? []
+          const aggregate = items.length ? aggregateCalendarDay(items) : null
+          const mood = aggregate
+            ? MOODS[aggregate.representativeEntry.category]?.[aggregate.representativeEntry.moodIndex]
+            : undefined
+          const label = getDayLabel(aggregate, day.date)
+          const textColor = aggregate
+            ? aggregate.averageIntensity <= 3 ? "text-mood-on-light" : "text-mood-on-dark"
             : "text-muted-foreground"
 
           return (
@@ -90,18 +100,26 @@ export function CalendarHeatmap({
               type="button"
               variant="ghost"
               className={cn(
-                "h-auto min-h-11 w-full min-w-0 flex-col gap-0.5 rounded-md px-0 py-1 hover:bg-transparent",
-                getCellColor(entry),
+                "relative h-auto min-h-11 w-full min-w-0 flex-col gap-0.5 rounded-md px-0 py-1 hover:bg-transparent",
+                getCellColor(aggregate),
                 textColor,
                 day.date === today && "ring-2 ring-primary ring-offset-1",
-                entry && "hover:opacity-80"
+                aggregate && "hover:opacity-80"
               )}
               aria-label={label}
               title={label}
-              onClick={() => onDayClick(entry ?? null, day.date)}
+              onClick={() => onDayClick(items, day.date)}
             >
               <span className="tabular-nums">{day.dayOfMonth}</span>
               {mood && <span className="text-caption leading-none" aria-hidden="true">{mood.emoji}</span>}
+              {aggregate && aggregate.count > 1 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-0.5 top-0.5 rounded-full bg-background/80 px-1 text-caption leading-none text-foreground ring-1 ring-border"
+                >
+                  {aggregate.count}
+                </span>
+              )}
             </Button>
           )
         })}

@@ -205,7 +205,7 @@ Follow the same steps as the Docker quick start above — register, and the firs
 
 ### Mood Logging (3-Step Wizard)
 
-Pick from **19 moods** across 3 categories (Positive / Neutral / Negative), set intensity (1-10), add optional context (activities, weather, sleep, energy, stress), and reflect with guided prompts. Each entry is tied to a user-local `localDate`. The app allows one entry per user/local day; a second create request returns a conflict so you can edit the existing entry.
+Pick from **19 moods** across 3 categories (Positive / Neutral / Negative), set intensity (1-10), add optional context (activities, weather, sleep, energy, stress), and reflect with guided prompts. Each entry is tied to a user-local `localDate`. You can log multiple moods per day; each save is a separate entry with its own timestamp. The calendar shows a day aggregate with an entry count and lists all logs for that day, and the dashboard shows the latest log plus the count when there is more than one.
 
 ### Quick Log
 
@@ -213,7 +213,7 @@ Log a mood in 3 taps directly from the dashboard — pick a category, pick a moo
 
 ### Dashboard
 
-Time-aware greeting with your name, today's mood status, KPI cards (total entries, average mood score, current streak, entries this week), recent entries list, and streak progress toward your goal.
+Time-aware greeting with your name, today's latest mood plus the day's log count, KPI cards (total entries, average mood score, current streak, entries this week), recent entries list, and streak progress toward your goal.
 
 ### Entry History
 
@@ -221,7 +221,7 @@ Browse and search all past entries (newest first). Filter by mood category, sear
 
 ### Calendar Heatmap
 
-Monthly grid view with color-coded cells (mood category + intensity). Navigate months, see summary stats (top mood, entry count, average intensity, top activity, average sleep). Click a day to view that entry.
+Monthly grid view with color-coded cells (mood category + intensity). Navigate months, see summary stats (top mood, entry count, average intensity, top activity, average sleep). Days with more than one log show an entry count. Click a day to see that day's aggregate and the list of all its logs.
 
 ### Analytics
 
@@ -273,14 +273,14 @@ Full light/dark/system theme support via `next-themes`. Toggle from the header. 
 
 ### Local dates and legacy backfill
 
-New mood entries store an authoritative `localDate` in the user's profile timezone and enforce one entry per user/local day. Older rows may have only the compatibility `date` timestamp. After migrating an existing database, review and backfill those rows:
+New mood entries store an authoritative `localDate` in the user's profile timezone, and multiple entries may share the same local day. Older rows may have only the compatibility `date` timestamp. After migrating an existing database, review and backfill those rows:
 
 ```bash
 npx tsx scripts/backfill-local-dates.ts --dry-run
 npx tsx scripts/backfill-local-dates.ts
 ```
 
-The dry run writes nothing. The backfill derives missing values from the UTC date portion of the legacy timestamp and reports duplicate user/local-date groups. It never deletes or merges rows; resolve duplicates before treating the dataset as one-entry-per-day. Seed data from older versions also needs this backfill.
+The dry run writes nothing. The backfill derives missing values from the UTC date portion of the legacy timestamp and reports groups of rows that share a user/local date. It never deletes or merges rows. Multiple rows per day are valid, so no cleanup is required. Seed data from older versions also needs this backfill.
 
 ---
 

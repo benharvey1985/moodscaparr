@@ -2,7 +2,6 @@ import { NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { prisma } from "@/lib/prisma"
-import { utcDateOnly } from "@/lib/dates"
 import { checkAndUnlockAchievementsSafely } from "@/lib/achievements"
 import {
   createMoodEntrySchema,
@@ -64,25 +63,6 @@ export async function PUT(request: Request, { params }: RouteContext) {
       return { notFound: false as const, invalid: merged.error.flatten() }
     }
 
-    const previousLocalDate = existing.localDate ?? utcDateOnly(existing.date)
-    if (merged.data.localDate !== previousLocalDate) {
-      const duplicate = await tx.moodEntry.findFirst({
-        where: {
-          userId,
-          localDate: merged.data.localDate,
-          id: { not: id },
-        },
-        select: { id: true },
-      })
-      if (duplicate) {
-        return {
-          notFound: false as const,
-          conflict: true as const,
-          existingId: duplicate.id,
-        }
-      }
-    }
-
     const entry = await tx.moodEntry.update({
       where: { id },
       data: moodEntryWriteData(merged.data),
@@ -95,15 +75,6 @@ export async function PUT(request: Request, { params }: RouteContext) {
   }
   if ("invalid" in result) {
     return NextResponse.json({ error: result.invalid }, { status: 400 })
-  }
-  if ("conflict" in result) {
-    return NextResponse.json(
-      {
-        error: "An entry already exists for this local date",
-        existingId: result.existingId,
-      },
-      { status: 409 }
-    )
   }
 
   const newlyUnlocked = await checkAndUnlockAchievementsSafely(userId)

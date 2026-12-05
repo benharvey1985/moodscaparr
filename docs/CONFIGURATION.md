@@ -41,7 +41,7 @@ Multi-stage build:
 
 ### `entrypoint.sh`
 
-Runs `npx prisma db push` to apply schema changes, re-applies the partial unique index with `prisma db execute --file prisma/sql/moodentry-localdate-unique.sql`, then starts the Next.js server with `node server.js`.
+Runs `npx prisma db push` to apply schema changes, then `prisma db execute --file prisma/sql/moodentry-localdate-index-remove.sql` to drop the legacy `MoodEntry_userId_localDate_key` partial unique index, then starts the Next.js server with `node server.js`. Multiple entries per local day are allowed and duplicates are not an error.
 
 ## 3. Prisma Configuration
 

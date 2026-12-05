@@ -25,8 +25,8 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
     category: "milestone",
     icon: "🔟",
     title: "Double Digits",
-    description: "Reach 10 mood entries",
-    condition: "Log 10 entries",
+    description: "Log on 10 different days",
+    condition: "10 logged days",
     maxProgress: 10,
   },
   {
@@ -34,8 +34,8 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
     category: "milestone",
     icon: "🎯",
     title: "Half Century",
-    description: "Reach 50 mood entries",
-    condition: "Log 50 entries",
+    description: "Log on 50 different days",
+    condition: "50 logged days",
     maxProgress: 50,
   },
   {
@@ -43,8 +43,8 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
     category: "milestone",
     icon: "💎",
     title: "Century Club",
-    description: "Reach 100 mood entries",
-    condition: "Log 100 entries",
+    description: "Log on 100 different days",
+    condition: "100 logged days",
     maxProgress: 100,
   },
   {

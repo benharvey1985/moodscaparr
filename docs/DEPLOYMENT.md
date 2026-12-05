@@ -71,7 +71,7 @@ This starts both `app` and `db` containers. The `app` service waits for the data
 
 1. Docker Compose starts the PostgreSQL container with a health check (`pg_isready`).
 2. Once the database is healthy, the `entrypoint.sh` script runs inside the app container:
-   - Applies pending schema changes via `npx prisma db push`, then re-applies the partial unique index with `prisma db execute`
+   - Applies pending schema changes via `npx prisma db push`, then drops the legacy `MoodEntry_userId_localDate_key` partial unique index with `prisma db execute` so multiple logs per local day are allowed
    - Starts the Next.js standalone server (`node server.js`)
 3. Docker's built-in `HEALTHCHECK` pings `http://localhost:3000/api/health` every 30s.
 
@@ -176,12 +176,12 @@ The app is available at `http://localhost:3000`.
 |---------|---------|
 | `npx prisma generate` | Regenerate the Prisma client after schema changes |
 | `npx prisma db push` | Push schema changes to the database (migrate) |
-| `npx prisma db push` | Apply schema changes (non-destructive); the entrypoint then re-applies the partial unique index |
+| `npx prisma db push` | Apply schema changes (non-destructive); the entrypoint then drops the legacy `MoodEntry_userId_localDate_key` index |
 | `npx tsx prisma/seed.ts` | Seed 60 days of demo mood entries for the admin user |
 
 The seed script (`prisma/seed.ts`) creates 60 days of mood entries for the first user with the `admin` role. It is idempotent — if entries already exist, it skips seeding.
 
-> In Docker, the entrypoint runs `prisma db push` and then `prisma db execute --file prisma/sql/moodentry-localdate-unique.sql` on each container start. It fails closed if duplicate local days prevent the index. The seed script must be run manually if desired.
+> In Docker, the entrypoint runs `prisma db push`, then `prisma db execute --file prisma/sql/moodentry-localdate-index-remove.sql` to drop the legacy `MoodEntry_userId_localDate_key` partial unique index, then starts the server. Multiple entries per local day are allowed and duplicates are not an error. The seed script must be run manually if desired.
 
 ---
 

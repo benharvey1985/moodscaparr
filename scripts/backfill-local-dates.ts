@@ -66,7 +66,7 @@ async function main() {
 
     console.log(`Scanned ${scanned} entries.`)
     console.log(`${dryRun ? "Would update" : "Updated"} ${updated}; already set ${alreadySet}.`)
-    console.log(`Duplicate user/localDate groups: ${duplicates.length}.`)
+    console.log(`Duplicate user/localDate groups (allowed): ${duplicates.length}.`)
     for (const duplicate of duplicates) {
       console.log(`${duplicate.userId} ${duplicate.localDate}: ${duplicate.count} entries`)
     }
@@ -76,10 +76,14 @@ async function main() {
       SELECT indexname FROM pg_indexes
       WHERE schemaname = current_schema()
         AND tablename = 'MoodEntry'
-        AND indexname = 'MoodEntry_userId_localDate_key'
+        AND indexname IN ('MoodEntry_userId_localDate_key', 'MoodEntry_userId_localDate_idx')
     `
+    const indexNames = new Set(indexRows.map((row) => row.indexname))
     console.log(
-      `Partial unique index present: ${indexRows.length > 0 ? "yes" : "no"}`
+      `Legacy unique index present: ${indexNames.has("MoodEntry_userId_localDate_key") ? "yes" : "no"}`
+    )
+    console.log(
+      `Day index present: ${indexNames.has("MoodEntry_userId_localDate_idx") ? "yes" : "no"}`
     )
   } finally {
     await prisma.$disconnect()

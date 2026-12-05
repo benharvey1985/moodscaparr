@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dialog"
 import { fetchCalendarEntries } from "@/lib/api/calendar"
 import { EntryDetailDialog } from "@/components/history/entry-detail-dialog"
+import { DayEntriesDialog } from "@/components/calendar/day-entries-dialog"
 import { useProfile } from "@/hooks/use-profile"
 import { formatLocalDate, todayInTimeZone } from "@/lib/dates"
 import type { MoodEntry } from "@/types/mood"
@@ -32,6 +33,7 @@ function CalendarContent() {
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null)
   const currentMonth = selectedMonth ?? (profile ? todayInTimeZone(timezone).slice(0, 7) : "")
   const [selectedEntry, setSelectedEntry] = useState<MoodEntry | null>(null)
+  const [selectedDay, setSelectedDay] = useState<{ date: string; entries: MoodEntry[] } | null>(null)
   const [logDate, setLogDate] = useState<string | null>(null)
 
   const {
@@ -49,12 +51,13 @@ function CalendarContent() {
 
   function handleMonthChange(month: string) {
     setSelectedEntry(null)
+    setSelectedDay(null)
     setLogDate(null)
     setSelectedMonth(month)
   }
 
-  function handleDayClick(entry: MoodEntry | null, date: string) {
-    if (entry) setSelectedEntry(entry)
+  function handleDayClick(dayEntries: MoodEntry[], date: string) {
+    if (dayEntries.length) setSelectedDay({ date, entries: dayEntries })
     else setLogDate(date)
   }
 
@@ -153,6 +156,19 @@ function CalendarContent() {
         open={!!selectedEntry}
         onOpenChange={(open) => {
           if (!open) setSelectedEntry(null)
+        }}
+      />
+
+      <DayEntriesDialog
+        date={selectedDay?.date ?? null}
+        entries={selectedDay?.entries ?? []}
+        open={!!selectedDay}
+        onOpenChange={(open) => {
+          if (!open) setSelectedDay(null)
+        }}
+        onOpenEntry={(entry) => {
+          setSelectedDay(null)
+          setSelectedEntry(entry)
         }}
       />
 

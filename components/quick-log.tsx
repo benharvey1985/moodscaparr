@@ -5,7 +5,6 @@ import Link from "next/link"
 import { MOODS, type MoodCategory } from "@/types/mood"
 import { useCreateMoodEntry } from "@/hooks/use-mood-entry"
 import { useProfile } from "@/hooks/use-profile"
-import { MoodApiError } from "@/lib/api/mood-entries"
 import { createMoodEntrySchema } from "@/lib/mood-validation"
 import { isValidTimeZone, todayInTimeZone } from "@/lib/dates"
 import { useToast } from "@/components/ui/toaster"
@@ -25,7 +24,7 @@ interface FailedSelection {
 
 export function QuickLog() {
   const [selectedCategory, setSelectedCategory] = useState<MoodCategory | null>(null)
-  const [failure, setFailure] = useState<{ message: string; existingId?: string; selection?: FailedSelection } | null>(null)
+  const [failure, setFailure] = useState<{ message: string; selection?: FailedSelection } | null>(null)
   const pendingRef = useRef(false)
   const createMutation = useCreateMoodEntry()
   const profile = useProfile()
@@ -67,8 +66,7 @@ export function QuickLog() {
     } catch (error) {
       console.error("Quick log failed", error)
       const message = "Could not save your mood. Try again."
-      const existingId = error instanceof MoodApiError ? error.existingId : undefined
-      setFailure({ message, existingId, selection: chosen })
+      setFailure({ message, selection: chosen })
       addToast({ message, variant: "error" })
     } finally {
       pendingRef.current = false
@@ -136,11 +134,6 @@ export function QuickLog() {
             <div className="flex gap-3 text-sm">
               {failure.selection && (
                 <button type="button" onClick={retry} disabled={isPending} className="underline">Retry</button>
-              )}
-              {failure.existingId && (
-                <Link href={`/wizard?id=${encodeURIComponent(failure.existingId)}`} className="underline">
-                  Edit existing entry
-                </Link>
               )}
             </div>
           </div>

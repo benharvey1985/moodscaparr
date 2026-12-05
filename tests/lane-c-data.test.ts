@@ -8,7 +8,7 @@ import {
 } from "../components/analytics/analytics-data"
 import {
   getCalendarDays,
-  indexEntriesByLocalDate,
+  groupEntriesByLocalDate,
   shiftCalendarMonth,
 } from "../components/calendar/calendar-data"
 import {
@@ -53,14 +53,14 @@ test("wellbeing grouping keeps missing metrics null with independent counts", ()
   ])
 })
 
-test("calendar indexing stores entries by localDate and ignores invalid dates", () => {
+test("calendar grouping keeps every entry for a localDate and ignores invalid dates", () => {
   const first = { id: "first", localDate: "2026-11-25" }
   const duplicate = { id: "duplicate", localDate: "2026-11-25" }
   const invalid = { id: "invalid", localDate: null }
-  const index = indexEntriesByLocalDate([first, duplicate, invalid])
+  const groups = groupEntriesByLocalDate([first, duplicate, invalid])
 
-  assert.equal(index.get("2026-11-25"), first)
-  assert.equal(index.size, 1)
+  assert.deepEqual(groups.get("2026-11-25")?.map((entry) => entry.id), ["first", "duplicate"])
+  assert.equal(groups.size, 1)
 })
 
 test("calendar month helpers handle year boundaries and leap years", () => {

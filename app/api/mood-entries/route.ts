@@ -3,11 +3,14 @@ import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { prisma } from "@/lib/prisma"
 import { checkAndUnlockAchievementsSafely } from "@/lib/achievements"
+import { rateLimit } from "@/lib/rate-limit"
 import {
   createMoodEntrySchema,
   moodEntryWriteData,
   serializeMoodEntry,
 } from "@/lib/mood-validation"
+
+const createLimiter = rateLimit({ interval: 60000, max: 60 })
 
 export async function GET() {
   const session = await auth.api.getSession({ headers: await headers() })
@@ -17,7 +20,7 @@ export async function GET() {
 
   const entries = await prisma.moodEntry.findMany({
     where: { userId: session.user.id },
-    orderBy: { date: "desc" },
+    orderBy: [{ date: "desc" }, { createdAt: "desc" }],
     take: 50,
   })
 
@@ -28,6 +31,15 @@ export async function POST(request: Request) {
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+
+  const userId = session.user.id
+  const rate = await createLimiter.check(`mood:${userId}`)
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests", retryIn: rate.resetIn },
+      { status: 429 }
+    )
   }
 
   let body: unknown
@@ -42,40 +54,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
   }
 
-  const userId = session.user.id
-  const result = await prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`mood-entry:${userId}`}))`
-
-    const existing = await tx.moodEntry.findFirst({
-      where: { userId, localDate: parsed.data.localDate },
-      select: { id: true },
-    })
-    if (existing) return { conflict: true as const, existingId: existing.id }
-
-    const entry = await tx.moodEntry.create({
-      data: {
-        ...moodEntryWriteData(parsed.data),
-        userId,
-      },
-    })
-    return { conflict: false as const, entry }
+  const entry = await prisma.moodEntry.create({
+    data: {
+      ...moodEntryWriteData(parsed.data),
+      userId,
+    },
   })
-
-  if (result.conflict) {
-    return NextResponse.json(
-      {
-        error: "An entry already exists for this local date",
-        existingId: result.existingId,
-      },
-      { status: 409 }
-    )
-  }
 
   const newlyUnlocked = await checkAndUnlockAchievementsSafely(userId)
 
   return NextResponse.json(
     {
-      ...serializeMoodEntry(result.entry),
+      ...serializeMoodEntry(entry),
       newlyUnlocked,
     },
     { status: 201 }

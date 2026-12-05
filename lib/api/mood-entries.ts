@@ -2,13 +2,11 @@ import type { MoodEntry, CreateMoodEntryInput, UpdateMoodEntryInput } from "@/ty
 
 export class MoodApiError extends Error {
   status: number
-  existingId?: string
 
-  constructor(message: string, status: number, existingId?: string) {
+  constructor(message: string, status: number) {
     super(message)
     this.name = "MoodApiError"
     this.status = status
-    this.existingId = existingId
   }
 }
 
@@ -19,7 +17,7 @@ async function responseError(response: Response, fallback: string): Promise<Mood
     : body?.error
       ? JSON.stringify(body.error)
       : fallback
-  return new MoodApiError(message, response.status, body?.existingId)
+  return new MoodApiError(message, response.status)
 }
 
 export async function fetchMoodEntries(): Promise<MoodEntry[]> {

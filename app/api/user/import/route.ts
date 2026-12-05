@@ -99,23 +99,11 @@ export async function POST(request: Request) {
         ? await tx.moodEntry.findUnique({ where: { id: entry.id } })
         : null
 
-      const sameIdCoversDay =
-        existing !== null &&
-        (existing.localDate ?? utcDateOnly(existing.date)) === normalized.localDate
-
-      const existingSameDay = sameIdCoversDay
-        ? null
-        : await tx.moodEntry.findFirst({
-            where: { userId, localDate: normalized.localDate },
-            select: { id: true },
-          })
-
       const action = decideImportAction({
         entryId: entry.id,
         existingSameId: existing
           ? { userId: existing.userId, sameContent: sameContent(entry, normalized, existing) }
           : null,
-        existingSameDay,
         userId,
       })
 

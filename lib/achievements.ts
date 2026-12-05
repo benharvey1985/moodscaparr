@@ -5,6 +5,10 @@ import {
   ACHIEVEMENT_DEFINITIONS,
   type UserAchievement,
 } from "@/types/achievements"
+import {
+  buildAchievementProgress,
+  type AchievementAggregate,
+} from "@/lib/achievement-progress"
 
 export async function getUserAchievements(userId: string): Promise<UserAchievement[]> {
   const records = await prisma.achievement.findMany({ where: { userId } })
@@ -21,16 +25,6 @@ export async function getUserAchievements(userId: string): Promise<UserAchieveme
       isUnlocked: (record?.progress ?? 0) >= definition.maxProgress,
     }
   })
-}
-
-interface AchievementAggregate {
-  totalEntries: number
-  distinctMoods: number
-  distinctWeathers: number
-  maxActivities: number
-  totalReflections: number
-  hasEarly: boolean
-  hasNight: boolean
 }
 
 export interface AchievementCheckResult {
@@ -65,6 +59,10 @@ export async function checkAndUnlockAchievements(
     const aggregateRows = await tx.$queryRaw<AchievementAggregate[]>`
       SELECT
         COALESCE(COUNT(*), 0)::int AS "totalEntries",
+        COALESCE(
+          COUNT(DISTINCT COALESCE("localDate", to_char("date"::date, 'YYYY-MM-DD'))),
+          0
+        )::int AS "distinctDays",
         COALESCE(COUNT(DISTINCT ("category", "moodIndex")), 0)::int AS "distinctMoods",
         COALESCE(COUNT(DISTINCT "weather"), 0)::int AS "distinctWeathers",
         COALESCE(MAX(cardinality("activities")), 0)::int AS "maxActivities",
@@ -86,6 +84,7 @@ export async function checkAndUnlockAchievements(
 
     const aggregate = aggregateRows[0] ?? {
       totalEntries: 0,
+      distinctDays: 0,
       distinctMoods: 0,
       distinctWeathers: 0,
       maxActivities: 0,
@@ -96,22 +95,7 @@ export async function checkAndUnlockAchievements(
 
     const streak = computeStreak(streakRows, timezone)
 
-    const progressByBadge: Record<string, number> = {
-      "first-entry": aggregate.totalEntries,
-      "double-digits": aggregate.totalEntries,
-      "half-century": aggregate.totalEntries,
-      century: aggregate.totalEntries,
-      "week-warrior": streak.current,
-      "month-master": streak.current,
-      bimonthly: streak.current,
-      endurance: streak.longest,
-      "mood-explorer": aggregate.distinctMoods,
-      "weather-watcher": aggregate.distinctWeathers,
-      "activity-diver": aggregate.maxActivities >= 5 ? 1 : 0,
-      "reflection-king": aggregate.totalReflections,
-      "early-bird": aggregate.hasEarly ? 1 : 0,
-      "night-owl": aggregate.hasNight ? 1 : 0,
-    }
+    const progressByBadge = buildAchievementProgress(aggregate, streak)
 
     const newlyUnlocked: AchievementCheckResult[] = []
     const unlockedAt = new Date()

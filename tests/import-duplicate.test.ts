@@ -49,7 +49,6 @@ test("import skips an id row the same user already has with the same content", (
     decideImportAction({
       entryId: "entry-1",
       existingSameId: { userId, sameContent: true },
-      existingSameDay: null,
       userId,
     }),
     "skip"
@@ -61,7 +60,6 @@ test("import conflicts on another owner or changed content for the same id", () 
     decideImportAction({
       entryId: "entry-1",
       existingSameId: { userId: "other-user", sameContent: true },
-      existingSameDay: null,
       userId,
     }),
     "conflict"
@@ -70,34 +68,28 @@ test("import conflicts on another owner or changed content for the same id", () 
     decideImportAction({
       entryId: "entry-1",
       existingSameId: { userId, sameContent: false },
-      existingSameDay: null,
       userId,
     }),
     "conflict"
   )
 })
 
-test("import conflicts when a row already owns the local day without an id", () => {
+test("import creates a second entry for a day that already has logs", () => {
   assert.equal(
     decideImportAction({
       entryId: undefined,
       existingSameId: null,
-      existingSameDay: { id: "existing-entry" },
       userId,
     }),
-    "conflict"
+    "create"
   )
-})
-
-test("import conflicts when an unknown id would land on an existing local day", () => {
   assert.equal(
     decideImportAction({
-      entryId: "entry-2",
+      entryId: "entry-4",
       existingSameId: null,
-      existingSameDay: { id: "existing-entry" },
       userId,
     }),
-    "conflict"
+    "create"
   )
 })
 
@@ -106,7 +98,6 @@ test("import creates when the local day is free", () => {
     decideImportAction({
       entryId: undefined,
       existingSameId: null,
-      existingSameDay: null,
       userId,
     }),
     "create"
@@ -115,7 +106,6 @@ test("import creates when the local day is free", () => {
     decideImportAction({
       entryId: "entry-3",
       existingSameId: null,
-      existingSameDay: null,
       userId,
     }),
     "create"
