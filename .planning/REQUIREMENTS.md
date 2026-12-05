@@ -83,15 +83,15 @@ Requirements for milestone v2.0 (Product-Grade Hardening), derived from the 2026
 
 ### Multiple Logs Per Day (Phase 11)
 
-- [ ] **ML-01**: Remove the one-entry-per-day block from the create API; repeated logs on the same local day succeed
-- [ ] **ML-02**: Schema/deploy removes the partial unique index without data loss; backfill drops it safely
-- [ ] **ML-03**: Quick Log supports repeated entries and removes the duplicate-day conflict/Edit-existing UI
-- [ ] **ML-04**: Calendar aggregates each day (count + average/dominant mood) and marks multi-log days
-- [ ] **ML-05**: Dashboard shows today's latest or aggregate plus a count
-- [ ] **ML-06**: Streak counts distinct logged days; analytics entry totals still count individual logs
-- [ ] **ML-07**: Import accepts multiple same-day entries; only ID conflicts remain
-- [ ] **ML-08**: Update tests and copy that assume one entry per day
-- [ ] **ML-09**: Multi-log UI remains accessible and touch-friendly
+- [x] **ML-01**: Remove the one-entry-per-day block from the create API; repeated logs on the same local day succeed
+- [x] **ML-02**: Schema/deploy removes the partial unique index without data loss; backfill drops it safely
+- [x] **ML-03**: Quick Log supports repeated entries and removes the duplicate-day conflict/Edit-existing UI
+- [x] **ML-04**: Calendar aggregates each day (count + average/dominant mood) and marks multi-log days
+- [x] **ML-05**: Dashboard shows today's latest or aggregate plus a count
+- [x] **ML-06**: Streak counts distinct logged days; analytics entry totals still count individual logs
+- [x] **ML-07**: Import accepts multiple same-day entries; only ID conflicts remain
+- [x] **ML-08**: Update tests and copy that assume one entry per day
+- [x] **ML-09**: Multi-log UI remains accessible and touch-friendly
 
 ### PWA / Offline (Phase 12, safe by design)
 

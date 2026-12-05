@@ -147,7 +147,7 @@ Plans:
 | 8. Cleanup | v1.2 | inline | ✅ Complete | 2026-07-14 |
 | 9. Glassmorphism Design System | v1.3 | 1/1 | ✅ Complete | 2026-07-14 |
 | 10. Product-grade brand, accessibility, and correctness hardening | v2.0 | 12/12 | ✅ Complete | 2026-12-05 |
-| 11. Multiple mood logs per day | - | 0/0 | Not started | - |
+| 11. Multiple mood logs per day | v2.0 | 5/5 | ✅ Complete | 2026-12-05 |
 | 12. Installable PWA with safe offline logging | - | 0/0 | Not started | - |
 
 ### Phase 10: Product-grade brand, accessibility, and correctness hardening
@@ -203,10 +203,14 @@ Plans:
   4. Import accepts multiple same-day entries; only ID conflicts remain.
   5. The partial unique index is dropped safely on deploy and the old conflict UI/copy is removed.
 
-**Plans**: 0 plans
+**Plans**: 5 plans
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 11 to break down)
+- [ ] 11-01-PLAN.md — Deploy drops the legacy unique index and adds the non-unique day index
+- [ ] 11-02-PLAN.md — Create always inserts; import conflicts only on id ownership/content
+- [ ] 11-03-PLAN.md — Calendar aggregates a day and lists all logs in a day dialog
+- [ ] 11-04-PLAN.md — Quick Log/wizard drop conflict UI; dashboard shows latest plus count
+- [ ] 11-05-PLAN.md — Analytics multi-log tests, doc copy, full verification
 
 ### Phase 12: Installable PWA with safe offline logging
 
