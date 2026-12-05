@@ -1,12 +1,14 @@
 # Moodscaparr
 
-## Current Milestone: v1.3 Glassmorphism Design System ✓ SHIPPED
+## Current Milestone: v2.0 Product-Grade Hardening 🚧 IN PROGRESS
 
-**Goal:** Apply frosted glass aesthetic across all UI surfaces — cards, sidebar, dropdowns, entry cards, and overlays.
+**Goal:** Implement the warm-journal brand and Soft UI system, close WCAG AA gaps, and fix the correctness, security, performance, and dead-code findings from the 2026-12-05 UI/UX and ponytail audits.
 
-**Result:** All surfaces updated to glass aesthetic. v1.3 shipped 2026-07-14.
+**Source data:** `.planning/research/audit-uiux.md` (9 must / 19 should / 7 nice) and `.planning/research/audit-ponytail.md` (3 must / 9 should / 6 lean). Scope confirmed as all must + should + nice.
 
-**Issue:** [#27](https://github.com/benharvey1985/moodscaparr/issues/27) — closed
+**Phase:** 10 — Product-grade brand, accessibility, and correctness hardening
+
+**Decisions:** Warm journal palette (`#92400E`, `#A16207`, `#6366F1`, `#FFFBEB`), Lora headings + Raleway body, Soft UI elevation. The earlier neutral Geist/shadcn UI-SPEC is superseded rather than ratified.
 
 ## What This Is
 
@@ -44,7 +46,9 @@ Make mood tracking effortless enough to do daily, rewarding enough to sustain as
 
 ### Active
 
-(none — v1.3 shipped)
+- v2.0 requirements: see `.planning/REQUIREMENTS.md` → v2.0 Requirements (DS, A11Y, UX, DATA, SEC, API, PERF, LEAN)
+- Phase 10 executed; awaiting UAT confirmation before commit (issue #29)
+- Phase 11: multiple logs per day; Phase 12: installable PWA with safe offline logging (both pending planning)
 
 ### Out of Scope
 

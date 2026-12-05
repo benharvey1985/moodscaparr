@@ -10,7 +10,7 @@ Phase 1–3 built the full MVP: auth, mood diary, dashboard, history, analytics,
 - ✅ **v1.1 Docker Deployment** — Phase 4, 4.1 (shipped 2026-07-13)
 - ✅ **v1.2 UI Redesign** — Phases 5-8 (shipped 2026-07-14)
 - ✅ **v1.3 Glassmorphism Design System** — Phase 9 (shipped 2026-07-14)
-- 📋 **v2.0** — Planned
+- 🚧 **v2.0 Product-Grade Hardening** — Phase 10 (in progress)
 
 ## Phases
 
@@ -47,9 +47,11 @@ Phase 1–3 built the full MVP: auth, mood diary, dashboard, history, analytics,
 
 - [x] Phase 9: Glassmorphism Design System — CSS tokens, card/surface styling, backdrop-blur, depth layering (completed 2026-07-14)
 
-### 📋 v2.0 (Planned)
+### 🚧 v2.0 Product-Grade Hardening (in progress)
 
-- [ ] Phase 10+: TBD
+- [ ] Phase 10: Product-grade brand, accessibility, and correctness hardening
+- [ ] Phase 11: Multiple mood logs per day
+- [ ] Phase 12: Installable PWA with safe offline logging
 
 ## Phase Details
 
@@ -143,3 +145,84 @@ Plans:
 | 6. Layout Shell & Session | v1.2 | 2/2 | Complete   | 2026-07-14 |
 | 7. Page Migration | v1.2 | 2/2 | Complete   | 2026-07-14 |
 | 8. Cleanup | v1.2 | inline | ✅ Complete | 2026-07-14 |
+| 9. Glassmorphism Design System | v1.3 | 1/1 | ✅ Complete | 2026-07-14 |
+| 10. Product-grade brand, accessibility, and correctness hardening | v2.0 | 12/12 | ✅ Complete | 2026-12-05 |
+| 11. Multiple mood logs per day | - | 0/0 | Not started | - |
+| 12. Installable PWA with safe offline logging | - | 0/0 | Not started | - |
+
+### Phase 10: Product-grade brand, accessibility, and correctness hardening
+
+**Goal**: The interface looks and behaves like a deliberate warm-journal product, passes WCAG AA in light and dark, and the audit's correctness, security, performance, and dead-code gaps are closed.
+**Depends on**: Nothing (builds on shipped v1.3)
+**Requirements**: DS-01..DS-09, A11Y-01..A11Y-14, UX-01..UX-05, DATA-01..DATA-04, SEC-01..SEC-02, API-01..API-03, PERF-01..PERF-03, LEAN-01..LEAN-06
+**Success Criteria** (what must be TRUE):
+
+  1. Warm-journal palette and Lora/Raleway typography are implemented as tokens; no stock shadcn greys remain on product surfaces, and light/dark contrast passes AA.
+  2. Charts, calendar heat-map, focus rings, input boundaries, and touch targets meet WCAG 2.2 AA; keyboard reaches every action and a skip link bypasses navigation.
+  3. Analytics streak is independent of the selected range and uses the user's timezone; import cannot create a second entry for an existing local day.
+  4. Auth middleware and the admin-settings GET guard leave no dotted-path or unauthenticated admin surface.
+  5. Audit lean items are removed (duplicate health route, dead fetchers, duplicate seed constants, unreferenced destructive endpoint).
+  6. Imports and analytics have regression tests; typecheck, full tests, lint, Prisma validate, Next build, and light/dark browser checks at 375–1440 pass.
+
+**Plans**: 12 plans
+
+Plans:
+**Wave 1**
+- [ ] 10-01-PLAN.md — Warm-journal tokens, chart ramps, and Lora/Raleway typography
+- [ ] 10-02-PLAN.md — Whole-history, timezone-aware analytics streak with regression test
+- [ ] 10-03-PLAN.md — Import duplicate-day guard, date validation, and partial unique index
+- [ ] 10-04-PLAN.md — Soft-UI card, focus-ring, mobile-control, and toast primitive fixes
+- [ ] 10-05-PLAN.md — Static-only proxy matcher, admin settings guard, and JSON/pagination validation
+- [ ] 10-06-PLAN.md — Aggregate achievement inputs, admin stats, and lean rate limiter
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 10-07-PLAN.md — Page shell, skip link, dashboard/history brand and error fixes
+- [ ] 10-11-PLAN.md — Global error and boundary copy plus Button recovery
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 10-08-PLAN.md — Analytics/calendar tokens, calendar contrast, and single month nav
+- [ ] 10-09-PLAN.md — Settings/wizard accessibility, action hierarchy, and motion guards
+- [ ] 10-10-PLAN.md — Admin/achievements tokenisation and auth screen headings/focus
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 10-12-PLAN.md — Remove dead routes, fetchers, seed duplication, and mood-selector
+
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- Commits reference issue #29; the phase human-verify gate supplies the confirm-before-commit step
+
+### Phase 11: Multiple mood logs per day
+
+**Goal**: Users can log several moods per day without conflict, while day-level views and streaks remain intelligible.
+**Requirements**: ML-01..ML-09
+**Depends on**: Phase 10
+**Success Criteria** (what must be TRUE):
+
+  1. A second and third log on the same local day are saved with distinct timestamps; no 409 or duplicate-day block.
+  2. Calendar shows one cell per day with a count and day aggregate; dashboard shows today's latest/aggregate plus count.
+  3. Streak counts distinct logged days; analytics entry totals still count individual logs.
+  4. Import accepts multiple same-day entries; only ID conflicts remain.
+  5. The partial unique index is dropped safely on deploy and the old conflict UI/copy is removed.
+
+**Plans**: 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 11 to break down)
+
+### Phase 12: Installable PWA with safe offline logging
+
+**Goal**: Make Moodscaparr installable and usable offline without reintroducing cross-account data leaks or non-idempotent sync.
+**Requirements**: PWA-01..PWA-07
+**Depends on**: Phase 11
+**Success Criteria** (what must be TRUE):
+
+  1. Manifest/icons/install prompt work on Chrome/Edge/Android; iOS Add to Home Screen guide shown.
+  2. Service worker caches static assets and an offline page only; authenticated HTML/API is never cached.
+  3. Offline log outbox is per-user, cleared on logout, and replay is idempotent via a client mutation id.
+  4. Conflicts offer replace/keep/discard; no field-level merge is implied.
+  5. Reminder delivery has a scheduler that actually runs; email-first, web push optional with lifecycle cleanup.
+  6. Offline isolation and replay are covered by automated Playwright tests.
+
+**Plans**: 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 12 to break down)
