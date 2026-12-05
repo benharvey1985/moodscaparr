@@ -7,6 +7,7 @@ import { UserTable } from "@/components/admin/user-table"
 import { SSOConfig } from "@/components/admin/sso-config"
 import { InviteCodes } from "@/components/admin/invite-codes"
 import { ErrorBoundary } from "@/components/ui/error-boundary"
+import { PageShell } from "@/components/page-shell"
 
 type Tab = "dashboard" | "users" | "sso" | "invites"
 
@@ -49,9 +50,7 @@ function AdminContent() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 p-6">
-      <h1 className="text-2xl font-semibold">Admin</h1>
-
+    <PageShell maxWidth="6xl" title="Admin">
       <div className="overflow-x-auto pb-1" role="tablist" aria-label="Administration sections">
         <div className="flex w-max min-w-full gap-1 border-b">
           {TABS.map((item, index) => (
@@ -92,7 +91,7 @@ function AdminContent() {
         {tab === "sso" && <SSOConfig />}
         {tab === "invites" && <InviteCodes />}
       </div>
-    </div>
+    </PageShell>
   )
 }
 

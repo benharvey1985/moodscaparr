@@ -1,45 +1,6 @@
 import { PrismaClient, $Enums } from "./generated/prisma"
 import { PrismaPg } from "@prisma/adapter-pg"
-
-const MOODS = {
-  POSITIVE: [
-    { emoji: "😊", label: "Ecstatic" },
-    { emoji: "😄", label: "Happy" },
-    { emoji: "😌", label: "Content" },
-    { emoji: "🔆", label: "Hopeful" },
-    { emoji: "🙏", label: "Grateful" },
-    { emoji: "🎉", label: "Excited" },
-    { emoji: "💕", label: "Loved" },
-  ],
-  NEUTRAL: [
-    { emoji: "🧘", label: "Calm" },
-    { emoji: "⚖️", label: "Balanced" },
-    { emoji: "😐", label: "Indifferent" },
-    { emoji: "🤔", label: "Thoughtful" },
-    { emoji: "👀", label: "Curious" },
-    { emoji: "😴", label: "Tired" },
-  ],
-  NEGATIVE: [
-    { emoji: "😢", label: "Sad" },
-    { emoji: "😰", label: "Anxious" },
-    { emoji: "😠", label: "Angry" },
-    { emoji: "😤", label: "Frustrated" },
-    { emoji: "🥺", label: "Lonely" },
-    { emoji: "😩", label: "Stressed" },
-  ],
-} as const
-
-type MoodCategory = keyof typeof MOODS
-
-const ACTIVITIES = [
-  "Work", "Exercise", "Social", "Hobbies", "Relaxation",
-  "Health", "Family", "Food", "Travel", "Reading",
-  "Gaming", "Music", "Nature", "Shopping", "Learning",
-]
-
-const WEATHERS = ["Sunny", "Cloudy", "Rainy", "Stormy", "Snowy", "Windy", "Foggy"]
-
-const SLEEP_QUALITIES = ["Poor", "Fair", "Good", "Great"]
+import { ACTIVITIES, MOODS, SLEEP_QUALITIES, WEATHERS, type MoodCategory } from "../types/mood"
 
 const REFLECTIONS = [
   "Had a productive day overall.",

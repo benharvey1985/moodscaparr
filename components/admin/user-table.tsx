@@ -96,8 +96,6 @@ export function UserTable() {
             data?.users.map((user) => (
               <TableRow
                 key={user.id}
-                className="cursor-pointer"
-                onClick={() => setSelectedUserId(user.id)}
               >
                 <TableCell className="font-medium">{user.name || "—"}</TableCell>
                 <TableCell className="text-muted-foreground">{user.email}</TableCell>
@@ -121,10 +119,8 @@ export function UserTable() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setSelectedUserId(user.id)
-                    }}
+                    aria-label={`Open details for ${user.name ?? user.email}`}
+                    onClick={() => setSelectedUserId(user.id)}
                   >
                     Manage
                   </Button>

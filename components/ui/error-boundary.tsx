@@ -3,6 +3,8 @@
 import { Component, type ErrorInfo, type ReactNode } from "react"
 import Link from "next/link"
 
+import { Button } from "@/components/ui/button"
+
 interface ErrorBoundaryProps {
   children: ReactNode
   fallback?: ReactNode
@@ -44,22 +46,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               </svg>
             </div>
             <h3 className="text-lg font-semibold">Something went wrong</h3>
-            <p className="text-sm text-muted-foreground">
-              {this.state.error?.message || "An unexpected error occurred"}
-            </p>
+            <p className="text-sm text-muted-foreground">Something went wrong. Try again.</p>
             <div className="flex items-center justify-center gap-3">
-              <button
-                onClick={() => this.setState({ hasError: false, error: null })}
-                className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/80"
-              >
-                Try Again
-              </button>
-              <Link
-                href="/dashboard"
-                className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium hover:bg-muted"
-              >
-                Go Home
-              </Link>
+              <Button onClick={() => this.setState({ hasError: false, error: null })}>
+                Try again
+              </Button>
+              <Button variant="outline" render={<Link href="/dashboard" />}>
+                Go home
+              </Button>
             </div>
           </div>
         </div>

@@ -65,7 +65,8 @@ export function QuickLog() {
         showUnlocks(result.newlyUnlocked.map((unlock) => unlock.badgeId))
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not save your mood"
+      console.error("Quick log failed", error)
+      const message = "Could not save your mood. Try again."
       const existingId = error instanceof MoodApiError ? error.existingId : undefined
       setFailure({ message, existingId, selection: chosen })
       addToast({ message, variant: "error" })
@@ -119,7 +120,7 @@ export function QuickLog() {
               type="button"
               onClick={() => void handleMoodClick({ category: selectedCategory, moodIndex })}
               disabled={isPending}
-              className="flex cursor-pointer flex-col items-center gap-1 rounded-xl bg-mood-neutral-light p-3 transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex cursor-pointer flex-col items-center gap-1 rounded-xl bg-mood-neutral-light p-3 transition-all duration-200 hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span className="text-2xl">{mood.emoji}</span>
               <span className="text-xs">{mood.label}</span>
@@ -157,7 +158,7 @@ export function QuickLog() {
           onClick={() => { setSelectedCategory(category.key); setFailure(null) }}
           disabled={isPending}
           className={cn(
-            "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl p-3 text-sm font-medium transition-all hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50",
+            "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl p-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50",
             category.cls
           )}
         >

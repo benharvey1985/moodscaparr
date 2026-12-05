@@ -44,7 +44,7 @@ export function StepReflection({ onBack, onSave, isPending }: StepReflectionProp
 
       <div className="flex justify-between">
         <Button type="button" variant="outline" onClick={onBack} disabled={isPending}>Back</Button>
-        <Button type="button" onClick={onSave} disabled={!valid || isPending}>Save Entry</Button>
+        <Button type="button" onClick={onSave} disabled={!valid || isPending}>Save entry</Button>
       </div>
     </div>
   )

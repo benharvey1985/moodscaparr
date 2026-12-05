@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { AlertCircle, Heart } from "lucide-react"
 import type { MoodEntry } from "@/types/mood"
@@ -36,6 +36,10 @@ export function EntryList({
   const [selectedEntry, setSelectedEntry] = useState<MoodEntry | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null)
 
+  useEffect(() => {
+    if (isError && error) console.error("Failed to load entries", error)
+  }, [isError, error])
+
   if (isLoading) {
     return (
       <div className={cn("space-y-3", className)} role="status" aria-live="polite">
@@ -64,7 +68,7 @@ export function EntryList({
         </div>
         <p className="text-sm font-medium text-destructive">Couldn&apos;t load entries</p>
         <p className="mt-1 text-xs text-muted-foreground">
-          {error?.message || "An unexpected error occurred"}
+          Something went wrong. Try again.
         </p>
         {onRetry && (
           <Button variant="outline" className="mt-3 min-h-11" onClick={onRetry}>

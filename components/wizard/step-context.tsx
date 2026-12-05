@@ -47,7 +47,7 @@ export function StepContext({ onBack, onNext, isPending }: StepContextProps) {
                 className={cn(
                   "min-h-11 rounded-full border px-3 py-1 text-xs font-medium transition-all disabled:opacity-50",
                   selected
-                    ? "border-mood-positive-medium bg-mood-positive-medium text-white"
+                    ? "border-mood-positive-medium bg-mood-positive-medium text-mood-on-dark"
                     : "border-border bg-background hover:bg-muted"
                 )}
               >

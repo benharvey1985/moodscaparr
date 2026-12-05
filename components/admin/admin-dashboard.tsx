@@ -120,8 +120,8 @@ export function AdminDashboard() {
         </Card>
         <Card>
           <CardContent className="flex items-center gap-3 py-5">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-green-500/10">
-              <Activity className="size-5 text-green-600 dark:text-green-400" />
+            <div className="flex size-10 items-center justify-center rounded-lg bg-success/10">
+              <Activity className="size-5 text-success" />
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Active Users (30d)</p>
@@ -131,8 +131,8 @@ export function AdminDashboard() {
         </Card>
         <Card>
           <CardContent className="flex items-center gap-3 py-5">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-blue-500/10">
-              <BarChart3 className="size-5 text-blue-600 dark:text-blue-400" />
+            <div className="flex size-10 items-center justify-center rounded-lg bg-secondary/10">
+              <BarChart3 className="size-5 text-secondary" />
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Total Entries</p>
@@ -142,8 +142,8 @@ export function AdminDashboard() {
         </Card>
         <Card>
           <CardContent className="flex items-center gap-3 py-5">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-orange-500/10">
-              <Flame className="size-5 text-orange-600 dark:text-orange-400" />
+            <div className="flex size-10 items-center justify-center rounded-lg bg-warning/10">
+              <Flame className="size-5 text-warning" />
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Avg Streak Goal</p>

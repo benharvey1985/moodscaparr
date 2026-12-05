@@ -72,6 +72,7 @@ export async function GET() {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="moodscaparr-entries-${filenameDate}.csv"`,
       "Cache-Control": "no-store",
+      "X-Entry-Count": String(rows.length),
     },
   })
 }

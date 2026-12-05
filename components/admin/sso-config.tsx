@@ -34,7 +34,7 @@ export function SSOConfig() {
       </div>
 
       {isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2" aria-label="Loading SSO status">
+        <div className="grid gap-4 sm:grid-cols-2" role="group" aria-label="Loading SSO status">
           {[0, 1].map((index) => (
             <Card key={index}>
               <CardContent className="py-6">
@@ -69,7 +69,7 @@ export function SSOConfig() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm">
-                  <p className={provider.enabled ? "text-green-600 dark:text-green-400" : "text-muted-foreground"}>
+                  <p className={provider.enabled ? "text-success" : "text-muted-foreground"}>
                     {provider.enabled ? "Configured" : "Not configured"}
                   </p>
                   <p className="text-muted-foreground">

@@ -44,11 +44,10 @@ export function DeleteDialog({ entryId, open, onOpenChange }: DeleteDialogProps)
       setFailure(null)
       onOpenChange(false)
     } catch (deleteError) {
+      console.error("Entry delete failed", deleteError)
       setFailure({
         entryId,
-        message: deleteError instanceof Error
-          ? deleteError.message
-          : "Could not delete this entry. Please try again.",
+        message: "Could not delete this entry. Please try again.",
       })
     } finally {
       pendingRef.current = false

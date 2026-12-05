@@ -28,7 +28,7 @@ export function HistoryEntryCard({ entry, onView, onEdit, onDelete }: HistoryEnt
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 rounded-xl border border-l-4 bg-glass p-4 backdrop-blur-md sm:flex-row sm:items-center",
+        "flex flex-col gap-3 rounded-xl border border-l-4 bg-card p-4 shadow-sm sm:flex-row sm:items-center",
         borderColors[entry.category]
       )}
     >

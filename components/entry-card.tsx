@@ -32,7 +32,7 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
   return (
     <div
       className={cn(
-        "flex items-center gap-4 rounded-[--radius-pill] border border-l-4 bg-glass p-4 backdrop-blur-md",
+        "flex items-center gap-4 rounded-(--radius-pill) border border-l-4 bg-card p-4 shadow-sm",
         borderColor
       )}
     >

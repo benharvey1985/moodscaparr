@@ -13,13 +13,13 @@ interface OverviewTabProps {
   stats: AnalyticsStats | undefined
 }
 
-function KpiCard({ icon, label, value, color }: { icon: ReactNode; label: string; value: string; color: string }) {
+function KpiCard({ icon, label, value, color = "text-muted-foreground" }: { icon: ReactNode; label: string; value: string; color?: string }) {
   return (
     <Card size="sm">
       <CardContent className="flex flex-col items-center gap-1 py-4 text-center">
         <span className={color} aria-hidden="true">{icon}</span>
         <span className="text-xs text-muted-foreground">{label}</span>
-        <span className="text-lg font-semibold tabular-nums">{value}</span>
+        <span className="text-lg font-semibold tabular-nums text-foreground">{value}</span>
       </CardContent>
     </Card>
   )
@@ -83,6 +83,12 @@ export function OverviewTab({ stats }: OverviewTabProps) {
 
   const { bestDay, worstDay, moodFrequency, moodBalance, avgEnergy, avgStress, avgSleepHours, metricCounts } = stats
   const maxFrequency = Math.max(1, ...moodFrequency.map((mood) => mood.count))
+  const avgMoodColor =
+    stats.avgMoodScore >= 6
+      ? "text-mood-positive-medium"
+      : stats.avgMoodScore <= 4
+        ? "text-mood-negative-medium"
+        : "text-muted-foreground"
   const balanceRows = [
     { category: "Positive", percentage: moodBalance.positive, color: "bg-mood-positive-medium" },
     { category: "Neutral", percentage: moodBalance.neutral, color: "bg-mood-neutral-medium" },
@@ -92,10 +98,10 @@ export function OverviewTab({ stats }: OverviewTabProps) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <KpiCard icon={<Activity className="size-4" />} label="Total Entries" value={String(stats.totalEntries)} color="text-primary" />
-        <KpiCard icon={<Brain className="size-4" />} label="Avg Mood Score" value={`${stats.avgMoodScore}/10`} color="text-mood-positive-medium" />
-        <KpiCard icon={<Flame className="size-4" />} label="Current Streak" value={`${stats.currentStreak} days`} color="text-mood-neutral-medium" />
-        <KpiCard icon={<Flame className="size-4" />} label="Longest Streak" value={`${stats.longestStreak} days`} color="text-mood-negative-medium" />
+        <KpiCard icon={<Activity className="size-4" />} label="Total Entries" value={String(stats.totalEntries)} />
+        <KpiCard icon={<Brain className="size-4" />} label="Avg Mood Score" value={`${stats.avgMoodScore}/10`} color={avgMoodColor} />
+        <KpiCard icon={<Flame className="size-4" />} label="Current Streak" value={`${stats.currentStreak} days`} />
+        <KpiCard icon={<Flame className="size-4" />} label="Longest Streak" value={`${stats.longestStreak} days`} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -117,7 +123,7 @@ export function OverviewTab({ stats }: OverviewTabProps) {
                   </p>
                 </div>
               </div>
-            ) : <p className="text-sm text-muted-foreground">No data</p>}
+            ) : <p className="text-label text-muted-foreground">No entries in this range</p>}
           </CardContent>
         </Card>
         <Card>
@@ -138,7 +144,7 @@ export function OverviewTab({ stats }: OverviewTabProps) {
                   </p>
                 </div>
               </div>
-            ) : <p className="text-sm text-muted-foreground">No data</p>}
+            ) : <p className="text-label text-muted-foreground">No mood recorded in this range</p>}
           </CardContent>
         </Card>
       </div>

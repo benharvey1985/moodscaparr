@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { z } from "zod"
 import { rateLimit } from "@/lib/rate-limit"
+import { readJson } from "@/lib/http"
 
 const feedbackLimiter = rateLimit({ interval: 60000, max: 5 })
 
@@ -25,8 +26,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Too many requests", retryIn: rl.resetIn }, { status: 429 })
   }
 
-  const body = await request.json()
-  const parsed = feedbackSchema.safeParse(body)
+  const body = await readJson(request)
+  if (!body.ok) return body.response
+
+  const parsed = feedbackSchema.safeParse(body.data)
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
   }

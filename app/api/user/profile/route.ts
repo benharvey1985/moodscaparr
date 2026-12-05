@@ -4,6 +4,7 @@ import { headers } from "next/headers"
 import { prisma } from "@/lib/prisma"
 import { z } from "zod"
 import { isValidTimeZone } from "@/lib/dates"
+import { readJson } from "@/lib/http"
 
 const updateSchema = z.object({
   name: z.string().min(1).max(100).optional(),
@@ -36,8 +37,10 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
-  const body = await request.json()
-  const parsed = updateSchema.safeParse(body)
+  const body = await readJson(request)
+  if (!body.ok) return body.response
+
+  const parsed = updateSchema.safeParse(body.data)
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
   }

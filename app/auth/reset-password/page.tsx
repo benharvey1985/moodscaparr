@@ -120,11 +120,8 @@ function RequestResetForm() {
 
       setSubmitted(true)
     } catch (cause) {
-      setError(
-        cause instanceof ResetRequestError
-          ? cause.message
-          : "Could not reach the password reset service. Check your connection and retry."
-      )
+      console.error("Password reset request failed", cause)
+      setError("Could not request a password reset. Check your connection and retry.")
     } finally {
       setLoading(false)
     }
@@ -212,7 +209,7 @@ function CompleteResetForm({ token }: { token: string }) {
     } catch (cause) {
       setError(
         cause instanceof Error
-          ? `${cause.message}. If the link expired, request a new one. For network errors, retry.`
+          ? "Unable to reset password. If the link expired, request a new one. For network errors, retry."
           : "Unable to reset password. Check your connection and retry."
       )
     } finally {
@@ -296,21 +293,24 @@ export default function ResetPasswordPage({
   const resetError = Array.isArray(params.error) ? params.error[0] : params.error
 
   return (
-    <ErrorBoundary>
-      {token ? (
-        <CompleteResetForm token={token} />
-      ) : resetError === "INVALID_TOKEN" ? (
-        <div className="space-y-4">
-          <p role="alert" className="text-sm text-destructive">
-            This password reset link is invalid or expired. Request a new link to continue.
-          </p>
-          <Link href="/auth/reset-password" className="text-sm text-muted-foreground hover:underline">
-            Request a new reset link
-          </Link>
-        </div>
-      ) : (
-        <RequestResetForm />
-      )}
-    </ErrorBoundary>
+    <>
+      <h1 className="mb-4 font-heading text-display font-semibold">Reset password</h1>
+      <ErrorBoundary>
+        {token ? (
+          <CompleteResetForm token={token} />
+        ) : resetError === "INVALID_TOKEN" ? (
+          <div className="space-y-4">
+            <p role="alert" className="text-sm text-destructive">
+              This password reset link is invalid or expired. Request a new link to continue.
+            </p>
+            <Link href="/auth/reset-password" className="text-sm text-muted-foreground hover:underline">
+              Request a new reset link
+            </Link>
+          </div>
+        ) : (
+          <RequestResetForm />
+        )}
+      </ErrorBoundary>
+    </>
   )
 }

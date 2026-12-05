@@ -24,8 +24,8 @@ export function rateLimit(options: { interval: number; max: number }) {
       const resetAt = BigInt(now + options.interval)
 
       return prisma.$transaction(async (tx) => {
-        await tx.$executeRaw`DELETE FROM "ApiRateLimit" WHERE "resetAt" < ${now}`
-
+        // Expired-row cleanup is an operational concern (deferred cron
+        // infrastructure); never scan the whole table per request.
         const [entry] = await tx.$queryRaw<Array<{ count: number; resetAt: bigint }>>`
           INSERT INTO "ApiRateLimit" ("key", "count", "resetAt")
           VALUES (${normalizedKey}, 1, ${resetAt})

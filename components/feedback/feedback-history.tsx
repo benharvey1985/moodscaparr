@@ -109,7 +109,7 @@ function FeedbackHistory({ open, onOpenChange }: FeedbackHistoryProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open GitHub draft for ${item.title}`}
-                      className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                      className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
                     >
                       <ExternalLink className="size-3.5" aria-hidden="true" />
                     </a>

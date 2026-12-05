@@ -50,13 +50,13 @@ export function StepMoodPicker({ onSave, onNext, isPending }: StepMoodPickerProp
                       disabled={isPending}
                       onClick={() => updateFormData({ category, moodIndex })}
                       className={cn(
-                        "flex min-h-11 cursor-pointer flex-col items-center gap-1 rounded-xl p-2 transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50",
+                        "flex min-h-11 cursor-pointer flex-col items-center gap-1 rounded-xl p-2 transition-all duration-200 hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50",
                         categoryStyles[category],
                         active && "ring-2 ring-foreground ring-offset-2"
                       )}
                     >
                       <span className="text-2xl">{mood.emoji}</span>
-                      <span className="text-[0.875rem] leading-tight">{mood.label}</span>
+                      <span className="text-label leading-tight">{mood.label}</span>
                     </button>
                   )
                 })}
@@ -96,7 +96,7 @@ export function StepMoodPicker({ onSave, onNext, isPending }: StepMoodPickerProp
               value={formData.localDate}
               disabled={isPending}
               onChange={(event) => updateFormData({ localDate: event.target.value })}
-              className="h-11 min-w-0 flex-1 rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="h-11 min-w-0 flex-1 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base md:text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring"
             />
             <div className="flex shrink-0 gap-1">
               {["Today", "Yesterday"].map((label) => (
@@ -120,11 +120,11 @@ export function StepMoodPicker({ onSave, onNext, isPending }: StepMoodPickerProp
       </div>
 
       <div className="flex justify-between gap-3">
-        <Button type="button" variant="ghost" onClick={onSave} disabled={!saveValid || isPending}>
-          Save
+        <Button type="button" variant="outline" onClick={onNext} disabled={!stepValid || isPending}>
+          Add more detail
         </Button>
-        <Button type="button" onClick={onNext} disabled={!stepValid || isPending}>
-          Add More Detail
+        <Button type="button" onClick={onSave} disabled={!saveValid || isPending}>
+          Save entry
         </Button>
       </div>
     </div>

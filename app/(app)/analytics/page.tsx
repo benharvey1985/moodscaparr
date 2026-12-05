@@ -1,11 +1,12 @@
 "use client"
 
-import { Suspense, useCallback } from "react"
+import { Suspense, useCallback, useEffect } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Loader2, Printer, RefreshCw } from "lucide-react"
 import { useAnalytics } from "@/hooks/use-analytics"
 import { ErrorBoundary } from "@/components/ui/error-boundary"
 import { Button } from "@/components/ui/button"
+import { PageShell } from "@/components/page-shell"
 import type { AnalyticsRange } from "@/lib/api/analytics"
 import { DateRangeFilter } from "@/components/analytics/date-range-filter"
 import {
@@ -36,6 +37,10 @@ function AnalyticsContent() {
 
   const { data, isLoading, isFetching, isError, error, refetch } = useAnalytics(activeRange)
 
+  useEffect(() => {
+    if (error) console.error("Failed to load analytics", error)
+  }, [error])
+
   const updateParam = useCallback((key: "tab" | "range", value: string) => {
     const params = new URLSearchParams(searchParams.toString())
     if (value === "overview" && key === "tab") params.delete(key)
@@ -46,21 +51,22 @@ function AnalyticsContent() {
   }, [pathname, router, searchParams])
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Analytics</h1>
+    <PageShell
+      maxWidth="6xl"
+      title="Analytics"
+      action={
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" className="min-h-11" onClick={() => window.print()}>
+          <Button variant="outline" onClick={() => window.print()}>
             <Printer className="size-4" />
             Print / Save PDF
           </Button>
-          <Button variant="ghost" className="min-h-11" disabled={isFetching} onClick={() => refetch()}>
+          <Button variant="ghost" disabled={isFetching} onClick={() => refetch()}>
             <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
             Refresh
           </Button>
         </div>
-      </div>
-
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <AnalyticsTabs value={activeTab} onChange={(tab) => updateParam("tab", tab)} />
         <DateRangeFilter value={activeRange} onChange={(range) => updateParam("range", range)} />
@@ -76,9 +82,7 @@ function AnalyticsContent() {
       {isError && (
         <div role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 p-6 text-center">
           <p className="text-sm font-medium text-destructive">Couldn&apos;t load analytics</p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {error?.message || "An unexpected error occurred"}
-          </p>
+          <p className="mt-1 text-xs text-muted-foreground">Something went wrong. Try again.</p>
           <Button variant="outline" className="mt-3 min-h-11" disabled={isFetching} onClick={() => refetch()}>
             {isFetching && <Loader2 className="size-4 animate-spin" />}
             Try Again
@@ -99,7 +103,7 @@ function AnalyticsContent() {
           {activeTab === "reflections" && <ReflectionsTab key={activeRange} entries={data?.entries} />}
         </div>
       )}
-    </div>
+    </PageShell>
   )
 }
 

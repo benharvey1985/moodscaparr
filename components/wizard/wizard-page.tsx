@@ -65,8 +65,9 @@ function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
       if (error instanceof MoodApiError && error.status === 409 && error.existingId) {
         setExistingId(error.existingId)
       }
-      setValidationError(error.message)
-      addToast({ message: error.message, variant: "error" })
+      console.error("Wizard save failed", error)
+      setValidationError("Could not save this entry. Try again.")
+      addToast({ message: "Could not save this entry. Try again.", variant: "error" })
       onError?.(error)
     } finally {
       submittingRef.current = false
@@ -86,7 +87,7 @@ function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
               <span className={cn(
                 "flex size-7 items-center justify-center rounded-full text-xs font-medium",
                 index < step
-                  ? "bg-mood-positive-medium text-white"
+                  ? "bg-mood-positive-medium text-mood-on-dark"
                   : index === step
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground"
@@ -108,7 +109,7 @@ function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
 
       {(validationError || createMutation.isError || updateMutation.isError) && (
         <div role="alert" className="space-y-2 text-sm text-destructive">
-          <p>{validationError ?? createMutation.error?.message ?? updateMutation.error?.message}</p>
+          <p>{validationError ?? "Could not save this entry. Try again."}</p>
           {existingId && (
             <Link href={`/wizard?id=${encodeURIComponent(existingId)}`} className="inline-block underline">
               Edit the existing entry for this date

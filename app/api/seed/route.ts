@@ -2,46 +2,7 @@ import { NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { prisma } from "@/lib/prisma"
-
-const MOODS = {
-  POSITIVE: [
-    { emoji: "😊", label: "Ecstatic" },
-    { emoji: "😄", label: "Happy" },
-    { emoji: "😌", label: "Content" },
-    { emoji: "🔆", label: "Hopeful" },
-    { emoji: "🙏", label: "Grateful" },
-    { emoji: "🎉", label: "Excited" },
-    { emoji: "💕", label: "Loved" },
-  ],
-  NEUTRAL: [
-    { emoji: "🧘", label: "Calm" },
-    { emoji: "⚖️", label: "Balanced" },
-    { emoji: "😐", label: "Indifferent" },
-    { emoji: "🤔", label: "Thoughtful" },
-    { emoji: "👀", label: "Curious" },
-    { emoji: "😴", label: "Tired" },
-  ],
-  NEGATIVE: [
-    { emoji: "😢", label: "Sad" },
-    { emoji: "😰", label: "Anxious" },
-    { emoji: "😠", label: "Angry" },
-    { emoji: "😤", label: "Frustrated" },
-    { emoji: "🥺", label: "Lonely" },
-    { emoji: "😩", label: "Stressed" },
-  ],
-} as const
-
-type MoodCategory = keyof typeof MOODS
-
-const ACTIVITIES = [
-  "Work", "Exercise", "Social", "Hobbies", "Relaxation",
-  "Health", "Family", "Food", "Travel", "Reading",
-  "Gaming", "Music", "Nature", "Shopping", "Learning",
-]
-
-const WEATHERS = ["Sunny", "Cloudy", "Rainy", "Stormy", "Snowy", "Windy", "Foggy"]
-
-const SLEEP_QUALITIES = ["Poor", "Fair", "Good", "Great"]
+import { ACTIVITIES, MOODS, SLEEP_QUALITIES, WEATHERS, type MoodCategory } from "@/types/mood"
 
 const REFLECTIONS = [
   "Had a productive day overall.",
@@ -154,20 +115,4 @@ export async function POST() {
     { message: `Seeded ${entries.length} entries`, count: entries.length },
     { status: 201 }
   )
-}
-
-export async function DELETE() {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
-  if ((session.user as { role?: string }).role !== "admin") {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
-  }
-
-  const result = await prisma.moodEntry.deleteMany({
-    where: { userId: session.user.id },
-  })
-
-  return NextResponse.json({ message: `Cleared ${result.count} entries`, count: result.count })
 }

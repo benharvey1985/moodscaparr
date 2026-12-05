@@ -12,23 +12,25 @@ import { ErrorBoundary } from "@/components/ui/error-boundary"
 import { DeleteAccount } from "@/components/settings/delete-account"
 import { FeedbackHistory } from "@/components/feedback/feedback-history"
 import { OnboardingTour } from "@/components/onboarding/onboarding-tour"
+import { PageShell } from "@/components/page-shell"
 
 function SettingsContent() {
   const [historyOpen, setHistoryOpen] = useState(false)
   const [tourOpen, setTourOpen] = useState(false)
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-8 p-4 sm:p-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Settings</h1>
-        <p className="text-sm text-muted-foreground">
-          Manage your profile, achievements, feedback, and data
-        </p>
-      </div>
-
+    <PageShell
+      maxWidth="5xl"
+      title="Settings"
+      description="Manage your profile, achievements, feedback, and data"
+    >
       <ProfileForm />
 
       <AchievementSummary />
+
+      <DataExport />
+
+      <DataImport />
 
       <Card>
         <CardHeader>
@@ -49,10 +51,6 @@ function SettingsContent() {
         </CardContent>
       </Card>
 
-      <DataExport />
-
-      <DataImport />
-
       <Card>
         <CardHeader>
           <CardTitle>Privacy</CardTitle>
@@ -72,7 +70,7 @@ function SettingsContent() {
         onComplete={() => setTourOpen(false)}
         onSkip={() => setTourOpen(false)}
       />
-    </div>
+    </PageShell>
   )
 }
 

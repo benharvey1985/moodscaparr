@@ -41,7 +41,7 @@ Multi-stage build:
 
 ### `entrypoint.sh`
 
-Runs `npx prisma db push --accept-data-loss` to apply schema migrations at container start, then starts the Next.js server with `node server.js`.
+Runs `npx prisma db push` to apply schema changes, re-applies the partial unique index with `prisma db execute --file prisma/sql/moodentry-localdate-unique.sql`, then starts the Next.js server with `node server.js`.
 
 ## 3. Prisma Configuration
 

@@ -22,9 +22,7 @@ import { Copy, Trash2, Plus, ShieldCheck, ShieldOff } from "lucide-react"
 import type { InviteCodeData } from "@/lib/api/admin"
 
 function mutationErrorMessage(error: unknown, fallback: string): string {
-  if (error instanceof Error && error.message && error.message !== "fetch failed") {
-    return error.message
-  }
+  console.error("Invite action failed", error)
   return `${fallback} Check your connection and retry.`
 }
 
@@ -162,7 +160,7 @@ export function InviteCodes() {
               }`}
             >
               <span
-                className={`pointer-events-none inline-block size-5 rounded-full bg-white shadow-sm transition-transform ${
+                className={`pointer-events-none inline-block size-5 rounded-full bg-card shadow-sm transition-transform ${
                   inviteOnly ? "translate-x-4" : "translate-x-0"
                 }`}
               />
@@ -276,7 +274,7 @@ export function InviteCodes() {
                         <TableCell>
                           {(() => {
                             if (!code.active) return <Badge variant="secondary">Revoked</Badge>
-                            if (code.uses >= code.maxUses) return <Badge variant="outline" className="border-amber-300 text-amber-700 dark:border-amber-700 dark:text-amber-400">Exhausted</Badge>
+                            if (code.uses >= code.maxUses) return <Badge variant="outline" className="border-warning/30 bg-warning/10 text-warning">Exhausted</Badge>
                             if (new Date(code.expiresAt) < new Date()) return <Badge variant="destructive">Expired</Badge>
                             return <Badge variant="default">Active</Badge>
                           })()}

@@ -7,28 +7,28 @@ import { cn } from "@/lib/utils"
 
 const categoryColors: Record<string, { bg: string; text: string; bar: string; border: string }> = {
   milestone: {
-    bg: "bg-green-50 dark:bg-green-950/30",
-    text: "text-green-700 dark:text-green-300",
-    bar: "bg-green-500",
-    border: "border-green-200 dark:border-green-800",
+    bg: "bg-success/10",
+    text: "text-success",
+    bar: "bg-success",
+    border: "border-success/30",
   },
   streak: {
-    bg: "bg-amber-50 dark:bg-amber-950/30",
-    text: "text-amber-700 dark:text-amber-300",
-    bar: "bg-amber-500",
-    border: "border-amber-200 dark:border-amber-800",
+    bg: "bg-warning/10",
+    text: "text-warning",
+    bar: "bg-warning",
+    border: "border-warning/30",
   },
   exploration: {
-    bg: "bg-blue-50 dark:bg-blue-950/30",
-    text: "text-blue-700 dark:text-blue-300",
-    bar: "bg-blue-500",
-    border: "border-blue-200 dark:border-blue-800",
+    bg: "bg-primary/10",
+    text: "text-primary",
+    bar: "bg-primary",
+    border: "border-primary/30",
   },
   special: {
-    bg: "bg-purple-50 dark:bg-purple-950/30",
-    text: "text-purple-700 dark:text-purple-300",
-    bar: "bg-purple-500",
-    border: "border-purple-200 dark:border-purple-800",
+    bg: "bg-secondary/10",
+    text: "text-secondary",
+    bar: "bg-secondary",
+    border: "border-secondary/30",
   },
 }
 
@@ -56,7 +56,7 @@ export function AchievementCard({ achievement }: AchievementCardProps) {
           {definition.icon}
         </span>
         {isUnlocked ? (
-          <Badge variant="default" className="bg-mood-positive-medium text-xs text-white">
+          <Badge variant="default" className="bg-mood-positive-medium text-xs text-mood-on-dark">
             Unlocked
           </Badge>
         ) : (
@@ -84,7 +84,7 @@ export function AchievementCard({ achievement }: AchievementCardProps) {
           className="h-2 w-full overflow-hidden rounded-full bg-muted"
         >
           <div
-            className={cn("h-full rounded-full transition-all duration-500 motion-reduce:transition-none", colors.bar)}
+            className={cn("h-full rounded-full transition-all duration-300 motion-reduce:transition-none", colors.bar)}
             style={{ width: `${percentage}%` }}
           />
         </div>

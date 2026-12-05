@@ -1,6 +1,8 @@
 "use client"
 
+import { useEffect } from "react"
 import Link from "next/link"
+import { Button } from "@/components/ui/button"
 
 export default function DashboardError({
   error,
@@ -9,6 +11,10 @@ export default function DashboardError({
   error: Error & { digest?: string }
   reset: () => void
 }) {
+  useEffect(() => {
+    console.error("Dashboard failed to render", error)
+  }, [error])
+
   return (
     <div className="flex min-h-[400px] items-center justify-center p-6">
       <div className="w-full max-w-md space-y-4 rounded-xl border border-destructive/20 bg-destructive/5 p-6 text-center">
@@ -29,21 +35,13 @@ export default function DashboardError({
         </div>
         <h3 className="text-lg font-semibold">Something went wrong</h3>
         <p className="text-sm text-muted-foreground">
-          {error.message || "An unexpected error occurred"}
+          Something went wrong. Try again.
         </p>
         <div className="flex items-center justify-center gap-3">
-          <button
-            onClick={reset}
-            className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/80"
-          >
-            Try Again
-          </button>
-          <Link
-            href="/dashboard"
-            className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium hover:bg-muted"
-          >
+          <Button onClick={reset}>Try Again</Button>
+          <Button variant="outline" render={<Link href="/dashboard" />}>
             Go Home
-          </Link>
+          </Button>
         </div>
       </div>
     </div>

@@ -5,10 +5,14 @@ import { prisma } from "@/lib/prisma"
 import { randomBytes } from "crypto"
 import { z } from "zod"
 import { audit } from "@/lib/audit"
+import { readJson } from "@/lib/http"
 
 const createInviteSchema = z.object({
   maxUses: z.number().int().min(1).max(1000).optional(),
-  expiresAt: z.string().optional(),
+  expiresAt: z
+    .string()
+    .refine((value) => !Number.isNaN(Date.parse(value)), "Invalid expiry date")
+    .optional(),
 })
 
 export async function GET() {
@@ -28,14 +32,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 })
   }
 
-  const body = await request.json()
-  const parsed = createInviteSchema.safeParse(body)
+  const body = await readJson(request)
+  if (!body.ok) return body.response
+
+  const parsed = createInviteSchema.safeParse(body.data)
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
   }
 
   const { maxUses, expiresAt } = parsed.data
-  const code = randomBytes(4).toString("hex").toUpperCase()
+  const code = randomBytes(8).toString("hex").toUpperCase()
 
   const invite = await prisma.inviteCode.create({
     data: {

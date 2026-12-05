@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils"
 import { formatLocalDate, todayInTimeZone } from "@/lib/dates"
 import { MOODS, type MoodCategory, type MoodEntry } from "@/types/mood"
 import { getCalendarDays, indexEntriesByLocalDate } from "@/components/calendar/calendar-data"
-import { MonthNavigation } from "@/components/calendar/month-navigation"
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const CATEGORY_LABELS: Record<MoodCategory, string> = {
@@ -51,7 +50,6 @@ interface CalendarHeatmapProps {
   entries: MoodEntry[]
   month: string
   timezone: string
-  onMonthChange: (month: string) => void
   onDayClick: (entry: MoodEntry | null, date: string) => void
 }
 
@@ -59,7 +57,6 @@ export function CalendarHeatmap({
   entries,
   month,
   timezone,
-  onMonthChange,
   onDayClick,
 }: CalendarHeatmapProps) {
   const days = useMemo(() => getCalendarDays(month), [month])
@@ -68,8 +65,6 @@ export function CalendarHeatmap({
 
   return (
     <div className="space-y-3">
-      <MonthNavigation month={month} onMonthChange={onMonthChange} />
-
       <div className="grid grid-cols-7 gap-1">
         {DAYS.map((day) => (
           <div key={day} className="py-1 text-center text-xs font-medium text-muted-foreground">
@@ -86,7 +81,7 @@ export function CalendarHeatmap({
           const mood = entry ? MOODS[entry.category]?.[entry.moodIndex] : undefined
           const label = getDayLabel(entry, day.date)
           const textColor = entry
-            ? entry.intensity >= 8 ? "text-white" : "text-black"
+            ? entry.intensity <= 3 ? "text-mood-on-light" : "text-mood-on-dark"
             : "text-muted-foreground"
 
           return (
@@ -106,7 +101,7 @@ export function CalendarHeatmap({
               onClick={() => onDayClick(entry ?? null, day.date)}
             >
               <span className="tabular-nums">{day.dayOfMonth}</span>
-              {mood && <span className="text-[10px] leading-none" aria-hidden="true">{mood.emoji}</span>}
+              {mood && <span className="text-caption leading-none" aria-hidden="true">{mood.emoji}</span>}
             </Button>
           )
         })}

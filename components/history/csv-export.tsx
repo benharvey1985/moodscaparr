@@ -4,7 +4,6 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Download, Loader2 } from "lucide-react"
 import { useToast } from "@/components/ui/toaster"
-import { countCsvEntries } from "@/components/history/csv"
 
 export function CsvExport() {
   const [loading, setLoading] = useState(false)
@@ -26,11 +25,8 @@ export function CsvExport() {
       }
 
       const blob = await response.blob()
-      const countValue = response.headers.get("X-Entry-Count")
-      const countHeader = countValue === null ? Number.NaN : Number(countValue)
-      const count = Number.isInteger(countHeader) && countHeader >= 0
-        ? countHeader
-        : countCsvEntries(await blob.text())
+      const countHeader = Number(response.headers.get("X-Entry-Count"))
+      const count = Number.isFinite(countHeader) && countHeader >= 0 ? countHeader : 0
 
       const url = URL.createObjectURL(blob)
       const link = document.createElement("a")
@@ -45,7 +41,8 @@ export function CsvExport() {
       setStatus(message)
       addToast({ message, variant: "success" })
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Failed to export CSV"
+      console.error("CSV export failed", error)
+      const message = "Failed to export CSV. Try again."
       setStatus(message)
       addToast({ message, variant: "error" })
     } finally {

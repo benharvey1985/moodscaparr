@@ -18,7 +18,7 @@ const filters = [
 
 export function FilterBar({ selected, onSelect, className }: FilterBarProps) {
   return (
-    <div className={cn("flex flex-wrap gap-2", className)} aria-label="Filter entries by mood category">
+    <div className={cn("flex flex-wrap gap-2", className)} role="group" aria-label="Filter entries by mood category">
       {filters.map((filter) => {
         const isActive = selected === filter.value
         return (

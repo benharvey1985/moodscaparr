@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils"
 
 const variants = {
   default: "bg-background border",
-  success: "bg-green-50 border-green-200 text-green-800 dark:bg-green-950 dark:border-green-800 dark:text-green-200",
-  error: "bg-red-50 border-red-200 text-red-800 dark:bg-red-950 dark:border-red-800 dark:text-red-200",
+  success: "bg-success/10 border-success/30 text-success",
+  error: "bg-destructive/10 border-destructive/30 text-destructive",
 } as const
 
 interface ToastProps {
@@ -15,11 +15,19 @@ interface ToastProps {
   message: string
   variant?: keyof typeof variants
   onDismiss: (id: string) => void
+  onPause?: () => void
+  onResume?: () => void
 }
 
-function Toast({ id, message, variant = "default", onDismiss }: ToastProps) {
+function Toast({ id, message, variant = "default", onDismiss, onPause, onResume }: ToastProps) {
   return (
     <div
+      role={variant === "error" ? "alert" : "status"}
+      aria-atomic="true"
+      onMouseEnter={onPause}
+      onMouseLeave={onResume}
+      onFocus={onPause}
+      onBlur={onResume}
       className={cn(
         "pointer-events-auto flex w-full max-w-sm items-center gap-2 rounded-lg border px-4 py-3 text-sm shadow-lg animate-in slide-in-from-top-2 motion-reduce:animate-none",
         variants[variant]

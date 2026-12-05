@@ -31,7 +31,7 @@ export function AppLayoutClient({
           </Link>
           <ThemeToggle />
         </header>
-        <main className="flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <main id="main" tabIndex={-1} className="flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
           {children}
         </main>
       </div>

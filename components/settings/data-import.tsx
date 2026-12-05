@@ -29,8 +29,9 @@ export function DataImport() {
       setFile(selected)
       setPreview(parsed)
     } catch (parseError) {
+      console.error("Import preview failed", parseError)
       addToast({
-        message: parseError instanceof Error ? parseError.message : "Invalid export file",
+        message: "Could not read this export file. Check the file and retry.",
         variant: "error",
       })
       if (inputRef.current) inputRef.current.value = ""
@@ -52,8 +53,9 @@ export function DataImport() {
       setPreview(null)
       if (inputRef.current) inputRef.current.value = ""
     } catch (importError) {
+      console.error("Import failed", importError)
       addToast({
-        message: importError instanceof Error ? importError.message : "Import failed",
+        message: "Import failed. Check the file and try again.",
         variant: "error",
       })
     } finally {
@@ -72,7 +74,7 @@ export function DataImport() {
       <CardHeader>
         <CardTitle>Import Data</CardTitle>
         <CardDescription>
-          Restore entries in transactional chunks of up to 500. Matching stable IDs are skipped; conflicting IDs are never overwritten.
+          Restore entries in transactional chunks of up to 500. Matching stable IDs are skipped; conflicting IDs are never overwritten. Entries duplicating an existing day are reported as conflicts and not imported.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -112,10 +114,10 @@ export function DataImport() {
             </div>
 
             <p className="text-xs text-muted-foreground">
-              Same-user entries with the same stable ID and content are skipped. Another owner&apos;s ID or changed content is reported as a conflict. Date/category duplicates are preserved.
+              Same-user entries with the same stable ID and content are skipped. Another owner&apos;s ID, changed content, or a second entry for a day you already have is reported as a conflict.
             </p>
             {importMutation.isError && (
-              <p role="alert" className="text-sm text-destructive">{importMutation.error.message}</p>
+              <p role="alert" className="text-sm text-destructive">Import failed. Check the file and try again.</p>
             )}
 
             <div className="flex gap-2">

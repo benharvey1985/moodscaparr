@@ -1,5 +1,9 @@
 "use client"
 
+import { useEffect } from "react"
+
+import { Button } from "@/components/ui/button"
+
 export default function Error({
   error,
   reset,
@@ -7,6 +11,10 @@ export default function Error({
   error: Error & { digest?: string }
   reset: () => void
 }) {
+  useEffect(() => {
+    console.error(error)
+  }, [error])
+
   return (
     <div className="flex min-h-[400px] items-center justify-center p-6">
       <div className="w-full max-w-md space-y-4 rounded-xl border border-destructive/20 bg-destructive/5 p-6 text-center">
@@ -16,15 +24,8 @@ export default function Error({
           </svg>
         </div>
         <h3 className="text-lg font-semibold">Something went wrong</h3>
-        <p className="text-sm text-muted-foreground">
-          {error?.message || "An unexpected error occurred"}
-        </p>
-        <button
-          onClick={reset}
-          className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/80"
-        >
-          Try Again
-        </button>
+        <p className="text-sm text-muted-foreground">Something went wrong. Try again.</p>
+        <Button onClick={reset}>Try again</Button>
       </div>
     </div>
   )

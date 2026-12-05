@@ -255,7 +255,8 @@ function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
       setPopupBlocked(!popup)
       addToast({ message: "GitHub draft ready. Submit it on GitHub to create an issue." })
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not prepare the GitHub draft. Please retry.")
+      console.error("GitHub draft failed", cause)
+      setError("Could not prepare the GitHub draft. Please retry.")
     } finally {
       setSubmitting(false)
     }
@@ -326,7 +327,7 @@ function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
                   type="button"
                   aria-pressed={tab === index}
                   onClick={() => setTab(index as 0 | 1)}
-                  className={`min-h-11 flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
+                  className={`min-h-11 flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring ${
                     tab === index ? "bg-background text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >

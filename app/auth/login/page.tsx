@@ -50,6 +50,7 @@ function LoginForm() {
   const {
     register,
     handleSubmit,
+    setFocus,
     formState: { errors },
   } = useForm<Schema>({
     resolver: zodResolver(schema),
@@ -72,6 +73,7 @@ function LoginForm() {
             ? "This account cannot sign in. Contact an administrator."
             : "Invalid email or password"
         )
+        if (authError.status !== 403) setFocus("password")
         return
       }
 
@@ -143,7 +145,7 @@ function LoginForm() {
       </div>
 
       <label className="flex min-h-11 items-center gap-2 text-sm">
-        <input type="checkbox" className="size-4" {...register("rememberMe")} />
+        <input type="checkbox" className="size-5 accent-primary" {...register("rememberMe")} />
         Keep me signed in
       </label>
 
@@ -157,7 +159,7 @@ function LoginForm() {
         {loading ? "Signing in..." : "Sign In"}
       </Button>
 
-      <div className="space-y-2" aria-label="Social sign-in options">
+      <div className="space-y-2" role="group" aria-label="Social sign-in options">
         {checkingProviders ? (
           <p className="text-center text-xs text-muted-foreground" role="status">
             Loading social sign-in options...
@@ -228,8 +230,11 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <ErrorBoundary>
-      <LoginForm />
-    </ErrorBoundary>
+    <>
+      <h1 className="mb-4 font-heading text-display font-semibold">Sign in</h1>
+      <ErrorBoundary>
+        <LoginForm />
+      </ErrorBoundary>
+    </>
   )
 }

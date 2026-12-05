@@ -85,16 +85,18 @@ const updateMoodEntryBaseSchema = createMoodEntryBaseSchema.partial().required({
 
 export const updateMoodEntrySchema = updateMoodEntryBaseSchema.superRefine(refineMoodSelection)
 
-const optionalDateTimeSchema = z.string().refine((value) => {
+const dateTimeSchema = z.string().refine((value) => {
   if (isValidDateOnly(value)) return true
   return Number.isFinite(new Date(value).getTime())
 }, "Must be a valid date or ISO timestamp")
+
+const optionalDateTimeSchema = dateTimeSchema.optional()
 
 export const moodImportEntrySchema = z
   .object({
     id: z.string().min(1).max(200).optional(),
     ...moodFields,
-    date: z.string().min(1),
+    date: dateTimeSchema,
     localDate: localDateSchema.optional(),
     createdAt: optionalDateTimeSchema.optional(),
     updatedAt: optionalDateTimeSchema.optional(),

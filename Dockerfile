@@ -20,7 +20,6 @@ ENV DIRECT_URL=$DIRECT_URL
 
 COPY package.json package-lock.json ./
 COPY app/ app/
-COPY src/ src/
 COPY components/ components/
 COPY hooks/ hooks/
 COPY lib/ lib/

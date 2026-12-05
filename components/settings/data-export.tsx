@@ -25,8 +25,9 @@ export function DataExport() {
       URL.revokeObjectURL(url)
       addToast({ message: "Export downloaded", variant: "success" })
     } catch (exportError) {
+      console.error("Export failed", exportError)
       addToast({
-        message: exportError instanceof Error ? exportError.message : "Export failed",
+        message: "Export failed. Try again.",
         variant: "error",
       })
     } finally {
@@ -48,7 +49,7 @@ export function DataExport() {
           {exportMutation.isPending ? "Exporting..." : "Export My Data"}
         </Button>
         {exportMutation.isError && (
-          <p role="alert" className="text-sm text-destructive">{exportMutation.error.message}</p>
+          <p role="alert" className="text-sm text-destructive">Export failed. Try again.</p>
         )}
       </CardContent>
     </Card>

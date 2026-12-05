@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma"
 import { utcDateOnly } from "@/lib/dates"
 import { rateLimit } from "@/lib/rate-limit"
 import { checkAndUnlockAchievementsSafely } from "@/lib/achievements"
+import { decideImportAction } from "@/lib/api/import-plan"
 import {
   moodImportChunkSchema,
   normalizeImportedEntry,
@@ -98,22 +99,39 @@ export async function POST(request: Request) {
         ? await tx.moodEntry.findUnique({ where: { id: entry.id } })
         : null
 
-      if (existing) {
-        if (existing.userId !== userId || !sameContent(entry, normalized, existing)) {
-          conflicts++
-        } else {
-          skipped++
-        }
-        continue
-      }
+      const sameIdCoversDay =
+        existing !== null &&
+        (existing.localDate ?? utcDateOnly(existing.date)) === normalized.localDate
 
-      await tx.moodEntry.create({
-        data: {
-          ...normalized,
-          userId,
-        },
+      const existingSameDay = sameIdCoversDay
+        ? null
+        : await tx.moodEntry.findFirst({
+            where: { userId, localDate: normalized.localDate },
+            select: { id: true },
+          })
+
+      const action = decideImportAction({
+        entryId: entry.id,
+        existingSameId: existing
+          ? { userId: existing.userId, sameContent: sameContent(entry, normalized, existing) }
+          : null,
+        existingSameDay,
+        userId,
       })
-      imported++
+
+      if (action === "skip") {
+        skipped++
+      } else if (action === "conflict") {
+        conflicts++
+      } else {
+        await tx.moodEntry.create({
+          data: {
+            ...normalized,
+            userId,
+          },
+        })
+        imported++
+      }
     }
 
     return { imported, skipped, conflicts }

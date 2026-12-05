@@ -9,6 +9,7 @@ import { WizardPage } from "@/components/wizard/wizard-page"
 import type { WizardFormData } from "@/components/wizard/wizard-provider"
 import { fetchMoodEntry } from "@/lib/api/mood-entries"
 import { isValidDateOnly } from "@/lib/dates"
+import { PageShell } from "@/components/page-shell"
 
 function WizardEditContent() {
   const searchParams = useSearchParams()
@@ -19,11 +20,13 @@ function WizardEditContent() {
     : undefined
 
   return (
-    <WizardEditor
-      key={editId ?? initialLocalDate ?? "new"}
-      editId={editId}
-      initialLocalDate={initialLocalDate}
-    />
+    <PageShell maxWidth="3xl" title={editId ? "Edit Entry" : "New Entry"}>
+      <WizardEditor
+        key={editId ?? initialLocalDate ?? "new"}
+        editId={editId}
+        initialLocalDate={initialLocalDate}
+      />
+    </PageShell>
   )
 }
 
@@ -63,7 +66,8 @@ function WizardEditor({
         })
       })
       .catch((loadError) => {
-        if (active) setError(loadError instanceof Error ? loadError.message : "Failed to load entry")
+        console.error("Entry load failed", loadError)
+        if (active) setError("Could not load this entry. Try again.")
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -76,7 +80,6 @@ function WizardEditor({
 
   return (
     <>
-      <h1 className="text-2xl font-bold">{editId ? "Edit Entry" : "New Entry"}</h1>
       {error && (
         <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-6 text-center">
           <p className="text-sm font-medium text-destructive">Entry not found</p>

@@ -20,6 +20,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { NavUser } from "@/components/nav-user"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export function AppSidebar() {
   const pathname = usePathname()
@@ -106,7 +107,12 @@ export function AppSidebar() {
         </SidebarContent>
       </nav>
       <SidebarFooter>
-        <NavUser />
+        <div className="flex items-center gap-1">
+          <div className="min-w-0 flex-1">
+            <NavUser />
+          </div>
+          <ThemeToggle />
+        </div>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

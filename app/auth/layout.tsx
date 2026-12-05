@@ -6,15 +6,19 @@ export default function AuthLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-dvh items-center justify-center pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]">
-      <Card className="w-full max-w-sm rounded-[--radius-moderate]">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="flex min-h-dvh items-center justify-center pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]"
+    >
+      <Card className="w-full max-w-sm rounded-(--radius-moderate)">
         <CardHeader>
-          <h1 className="text-center text-2xl font-bold tracking-tight">
+          <p className="text-center font-heading text-heading font-semibold tracking-tight">
             Moodscaparr
-          </h1>
+          </p>
         </CardHeader>
         <CardContent>{children}</CardContent>
       </Card>
-    </div>
+    </main>
   )
 }

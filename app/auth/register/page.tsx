@@ -120,11 +120,12 @@ function RegisterForm() {
       })
 
       if (authError) {
+        console.error("Registration failed", authError)
         const releaseWarning = reservationMade
           ? await releaseFailedReservation(data.email, data.inviteCode ?? "")
           : ""
         setFormError("root", {
-          message: `${authError.message || "Registration failed"}.${releaseWarning}`,
+          message: `Registration failed. Check your details and try again.${releaseWarning}`,
         })
         return
       }
@@ -156,7 +157,7 @@ function RegisterForm() {
       <div className="space-y-3 text-center">
         <p role="alert" className="text-sm text-destructive">
           {statusQueryError instanceof Error
-            ? `${statusQueryError.message}. Check your connection and retry.`
+            ? "Unable to load registration settings. Check your connection and retry."
             : "Unable to load registration settings. Check your connection and retry."}
         </p>
         <Button type="button" variant="outline" disabled={statusFetching} onClick={() => void refetchStatus()}>
@@ -281,8 +282,11 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <ErrorBoundary>
-      <RegisterForm />
-    </ErrorBoundary>
+    <>
+      <h1 className="mb-4 font-heading text-display font-semibold">Create account</h1>
+      <ErrorBoundary>
+        <RegisterForm />
+      </ErrorBoundary>
+    </>
   )
 }

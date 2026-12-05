@@ -13,14 +13,14 @@ export async function GET() {
 
   const thirtyDaysAgo = subDays(new Date(), 30)
 
-  const [totalUsers, activeUsers, totalEntries, allEntries, passwordResetHealth] = await Promise.all([
+  const [totalUsers, activeUsers, totalEntries, categoryCounts, passwordResetHealth] = await Promise.all([
     prisma.user.count(),
     prisma.moodEntry.groupBy({
       by: ["userId"],
       where: { date: { gte: thirtyDaysAgo } },
     }),
     prisma.moodEntry.count(),
-    prisma.moodEntry.findMany({ select: { category: true, userId: true } }),
+    prisma.moodEntry.groupBy({ by: ["category"], _count: { _all: true } }),
     readPasswordResetHealth(),
   ])
 
@@ -32,14 +32,14 @@ export async function GET() {
     ? Math.round(profileStreaks.reduce((s, p) => s + p.streakGoal, 0) / profileStreaks.length)
     : 0
 
-  const total = allEntries.length
-  const positive = allEntries.filter((e) => e.category === "POSITIVE").length
-  const neutral = allEntries.filter((e) => e.category === "NEUTRAL").length
-  const negative = allEntries.filter((e) => e.category === "NEGATIVE").length
+  const categoryCount = (category: "POSITIVE" | "NEUTRAL" | "NEGATIVE") =>
+    categoryCounts.find((row) => row.category === category)?._count._all ?? 0
+
+  const total = totalEntries
   const moodDistribution = {
-    POSITIVE: total ? Math.round((positive / total) * 100) : 0,
-    NEUTRAL: total ? Math.round((neutral / total) * 100) : 0,
-    NEGATIVE: total ? Math.round((negative / total) * 100) : 0,
+    POSITIVE: total ? Math.round((categoryCount("POSITIVE") / total) * 100) : 0,
+    NEUTRAL: total ? Math.round((categoryCount("NEUTRAL") / total) * 100) : 0,
+    NEGATIVE: total ? Math.round((categoryCount("NEGATIVE") / total) * 100) : 0,
   }
 
   const twelveMonthsAgo = startOfMonth(subDays(new Date(), 365))

@@ -68,7 +68,7 @@ export function DeleteAccount() {
       setOpen(true)
     } catch (cause) {
       setSignInMethod("unknown")
-      setError(cause instanceof Error ? cause.message : "Could not verify your sign-in method")
+      setError(cause instanceof Error ? "Could not verify your sign-in method. Try again." : "Could not verify your sign-in method")
       setOpen(true)
     } finally {
       setChecking(false)

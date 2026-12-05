@@ -41,7 +41,7 @@ export function SearchBar({ value, onSearch, className }: SearchBarProps) {
         onKeyDown={(event) => {
           if (event.key === "Enter") onSearch(draft.trim())
         }}
-        className="min-h-11 w-full rounded-lg border border-border bg-background pr-12 pl-9 text-sm outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring"
+        className="min-h-11 w-full rounded-lg border border-input bg-background pr-12 pl-9 text-base outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring md:text-sm"
       />
       {draft && (
         <button

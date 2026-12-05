@@ -10,7 +10,7 @@ export function useUnlockToast() {
   function showUnlock(badgeId: string) {
     const definition = getDefinition(badgeId)
     const title = definition?.title ?? badgeId
-    addToast({ message: `🏆 New Achievement! ${title}` })
+    addToast({ message: `New Achievement! ${title}` })
 
     confetti({
       particleCount: 100,

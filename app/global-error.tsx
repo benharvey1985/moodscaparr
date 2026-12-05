@@ -1,5 +1,7 @@
 "use client"
 
+import { useEffect } from "react"
+
 export default function GlobalError({
   error,
   reset,
@@ -7,9 +9,13 @@ export default function GlobalError({
   error: Error & { digest?: string }
   reset: () => void
 }) {
+  useEffect(() => {
+    console.error(error)
+  }, [error])
+
   return (
     <html>
-      <body>
+      <body style={{ backgroundColor: "#FFFBEB", color: "#1C1917" }}>
         <div
           style={{
             display: "flex",
@@ -22,24 +28,24 @@ export default function GlobalError({
         >
           <div style={{ maxWidth: "400px", width: "100%", textAlign: "center" }}>
             <h1 style={{ fontSize: "1.5rem", fontWeight: 600, marginBottom: "8px" }}>
-              Critical error
+              Something went wrong
             </h1>
-            <p style={{ color: "#666", marginBottom: "16px", fontSize: "0.875rem" }}>
-              {error?.message || "A critical error occurred"}
+            <p style={{ color: "#57534E", marginBottom: "16px", fontSize: "0.875rem" }}>
+              Something went wrong. Try again.
             </p>
             <button
               onClick={() => reset()}
               style={{
-                padding: "8px 16px",
+                padding: "12px 20px",
                 borderRadius: "8px",
                 border: "none",
-                background: "#000",
-                color: "#fff",
+                background: "#92400E",
+                color: "#FFFFFF",
                 fontSize: "0.875rem",
                 cursor: "pointer",
               }}
             >
-              Try Again
+              Try again
             </button>
           </div>
         </div>

@@ -26,9 +26,7 @@ import { useToast } from "@/components/ui/toaster"
 import type { AdminUser } from "@/lib/api/admin"
 
 function mutationErrorMessage(error: unknown, fallback: string): string {
-  if (error instanceof Error && error.message && error.message !== "fetch failed") {
-    return error.message
-  }
+  console.error("Admin user action failed", error)
   return `${fallback} Check your connection and retry.`
 }
 

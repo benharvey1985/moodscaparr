@@ -23,13 +23,14 @@ export async function getUserAchievements(userId: string): Promise<UserAchieveme
   })
 }
 
-function localHour(createdAt: Date, timezone: string): number {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: timezone,
-    hour: "numeric",
-    hourCycle: "h23",
-  }).formatToParts(createdAt)
-  return Number.parseInt(parts.find((part) => part.type === "hour")?.value ?? "0", 10)
+interface AchievementAggregate {
+  totalEntries: number
+  distinctMoods: number
+  distinctWeathers: number
+  maxActivities: number
+  totalReflections: number
+  hasEarly: boolean
+  hasNight: boolean
 }
 
 export interface AchievementCheckResult {
@@ -44,23 +45,11 @@ export async function checkAndUnlockAchievements(
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`mood-entry:${userId}`}))`
 
-    const [existing, entries, profile] = await Promise.all([
+    const [existing, streakRows, profile] = await Promise.all([
       tx.achievement.findMany({ where: { userId } }),
       tx.moodEntry.findMany({
         where: { userId },
-        select: {
-          localDate: true,
-          date: true,
-          category: true,
-          moodIndex: true,
-          activities: true,
-          weather: true,
-          reflection1: true,
-          reflection2: true,
-          reflection3: true,
-          reflection4: true,
-          createdAt: true,
-        },
+        select: { localDate: true, date: true },
       }),
       tx.userProfile.findUnique({
         where: { id: userId },
@@ -69,43 +58,59 @@ export async function checkAndUnlockAchievements(
     ])
 
     const timezone = profile?.timezone ?? "UTC"
-    const streak = computeStreak(entries, timezone)
-    const distinctMoods = new Set(
-      entries.map((entry) => `${entry.category}:${entry.moodIndex}`)
-    ).size
-    const distinctWeathers = new Set(
-      entries.map((entry) => entry.weather).filter((value): value is string => !!value)
-    ).size
-    const maxActivities = entries.reduce(
-      (maximum, entry) => Math.max(maximum, entry.activities.length),
-      0
-    )
-    const totalReflections = entries.reduce(
-      (total, entry) =>
-        total +
-        [entry.reflection1, entry.reflection2, entry.reflection3, entry.reflection4].filter(
-          (value) => !!value
-        ).length,
-      0
-    )
-    const hasEarlyEntry = entries.some((entry) => localHour(entry.createdAt, timezone) < 9)
-    const hasNightEntry = entries.some((entry) => localHour(entry.createdAt, timezone) >= 22)
+
+    // createdAt is timestamp(3) WITHOUT time zone, so reinterpret the stored UTC
+    // wall-clock as UTC first, then convert to the profile timezone. A single
+    // "AT TIME ZONE ${timezone}" would treat the UTC value as local and skew hours.
+    const aggregateRows = await tx.$queryRaw<AchievementAggregate[]>`
+      SELECT
+        COALESCE(COUNT(*), 0)::int AS "totalEntries",
+        COALESCE(COUNT(DISTINCT ("category", "moodIndex")), 0)::int AS "distinctMoods",
+        COALESCE(COUNT(DISTINCT "weather"), 0)::int AS "distinctWeathers",
+        COALESCE(MAX(cardinality("activities")), 0)::int AS "maxActivities",
+        COALESCE(
+          COUNT("reflection1") + COUNT("reflection2") + COUNT("reflection3") + COUNT("reflection4"),
+          0
+        )::int AS "totalReflections",
+        COALESCE(
+          BOOL_OR(EXTRACT(HOUR FROM ("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE ${timezone}) < 9),
+          false
+        ) AS "hasEarly",
+        COALESCE(
+          BOOL_OR(EXTRACT(HOUR FROM ("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE ${timezone}) >= 22),
+          false
+        ) AS "hasNight"
+      FROM "MoodEntry"
+      WHERE "userId" = ${userId}
+    `
+
+    const aggregate = aggregateRows[0] ?? {
+      totalEntries: 0,
+      distinctMoods: 0,
+      distinctWeathers: 0,
+      maxActivities: 0,
+      totalReflections: 0,
+      hasEarly: false,
+      hasNight: false,
+    }
+
+    const streak = computeStreak(streakRows, timezone)
 
     const progressByBadge: Record<string, number> = {
-      "first-entry": entries.length,
-      "double-digits": entries.length,
-      "half-century": entries.length,
-      century: entries.length,
+      "first-entry": aggregate.totalEntries,
+      "double-digits": aggregate.totalEntries,
+      "half-century": aggregate.totalEntries,
+      century: aggregate.totalEntries,
       "week-warrior": streak.current,
       "month-master": streak.current,
       bimonthly: streak.current,
       endurance: streak.longest,
-      "mood-explorer": distinctMoods,
-      "weather-watcher": distinctWeathers,
-      "activity-diver": maxActivities >= 5 ? 1 : 0,
-      "reflection-king": totalReflections,
-      "early-bird": hasEarlyEntry ? 1 : 0,
-      "night-owl": hasNightEntry ? 1 : 0,
+      "mood-explorer": aggregate.distinctMoods,
+      "weather-watcher": aggregate.distinctWeathers,
+      "activity-diver": aggregate.maxActivities >= 5 ? 1 : 0,
+      "reflection-king": aggregate.totalReflections,
+      "early-bird": aggregate.hasEarly ? 1 : 0,
+      "night-owl": aggregate.hasNight ? 1 : 0,
     }
 
     const newlyUnlocked: AchievementCheckResult[] = []

@@ -14,7 +14,7 @@ const categories = [
 
 export function ColorLegend({ className }: ColorLegendProps) {
   return (
-    <div className={cn("space-y-2 rounded-lg border p-3 text-xs", className)} aria-label="Calendar color legend">
+    <div role="group" className={cn("space-y-2 rounded-lg border p-3 text-xs", className)} aria-label="Calendar color legend">
       <div className="flex flex-wrap gap-x-4 gap-y-2">
         {categories.map((category) => (
           <div key={category.label} className="flex items-center gap-1.5">

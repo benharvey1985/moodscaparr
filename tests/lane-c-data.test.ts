@@ -11,7 +11,6 @@ import {
   indexEntriesByLocalDate,
   shiftCalendarMonth,
 } from "../components/calendar/calendar-data"
-import { countCsvEntries } from "../components/history/csv"
 import {
   calendarDateFilter,
   earliestEffectiveEntryDate,
@@ -72,13 +71,6 @@ test("calendar month helpers handle year boundaries and leap years", () => {
   assert.equal(leapDays.length, 29)
   assert.equal(leapDays[0].date, "2024-02-01")
   assert.equal(leapDays[28].date, "2024-02-29")
-})
-
-test("CSV entry counting handles quoted multiline fields and escaped quotes", () => {
-  const csv = 'date,reflection\r\n2026-11-25,"line one\r\nline ""two"""\r\n2026-11-26,plain'
-  assert.equal(countCsvEntries(csv), 2)
-  assert.equal(countCsvEntries("date,reflection\r\n"), 0)
-  assert.equal(countCsvEntries(""), 0)
 })
 
 test("calendar query includes legacy null-localDate rows inside the UTC month", () => {

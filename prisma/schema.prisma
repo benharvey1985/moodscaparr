@@ -101,7 +101,6 @@ model MoodEntry {
   user user @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, date])
-  @@index([userId, localDate])
   @@index([userId, category])
 }
 

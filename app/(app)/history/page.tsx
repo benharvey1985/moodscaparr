@@ -10,6 +10,7 @@ import { EntryList } from "@/components/history/entry-list"
 import { CsvExport } from "@/components/history/csv-export"
 import { useSearchEntries } from "@/hooks/use-history"
 import { Button } from "@/components/ui/button"
+import { PageShell } from "@/components/page-shell"
 
 const PAGE_SIZE = 50
 const CATEGORIES = new Set(["POSITIVE", "NEUTRAL", "NEGATIVE"])
@@ -73,18 +74,13 @@ function HistoryContent() {
   const totalPages = Math.max(1, data?.totalPages ?? 1)
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Entry History</h1>
-        <CsvExport />
-      </div>
-
+    <PageShell maxWidth="5xl" title="Entry History" action={<CsvExport />}>
       <div className="space-y-3">
         <SearchBar value={query} onSearch={handleSearch} />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <FilterBar selected={category} onSelect={handleCategory} />
           {hasActiveFilters && (
-            <Button variant="ghost" className="min-h-11" onClick={clearFilters}>
+            <Button variant="ghost" onClick={clearFilters}>
               Clear Filters
             </Button>
           )}
@@ -105,7 +101,6 @@ function HistoryContent() {
         <nav className="flex flex-wrap items-center justify-center gap-3 pt-2" aria-label="History pagination">
           <Button
             variant="outline"
-            className="min-h-11"
             onClick={() => updateUrl({ page: requestedPage - 1 })}
             disabled={requestedPage <= 1 || isFetching}
           >
@@ -116,7 +111,6 @@ function HistoryContent() {
           </span>
           <Button
             variant="outline"
-            className="min-h-11"
             onClick={() => updateUrl({ page: requestedPage + 1 })}
             disabled={requestedPage >= totalPages || isFetching}
           >
@@ -125,7 +119,7 @@ function HistoryContent() {
           </Button>
         </nav>
       )}
-    </div>
+    </PageShell>
   )
 }
 

@@ -5,16 +5,16 @@ import { AchievementCard } from "./achievement-card"
 import { Skeleton } from "@/components/ui/loading-skeleton"
 import { cn } from "@/lib/utils"
 const categoryLabels: Record<string, { label: string; className: string }> = {
-  milestone: { label: "Milestones", className: "text-green-600 dark:text-green-400 border-green-200 dark:border-green-800" },
-  streak: { label: "Streaks", className: "text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800" },
-  exploration: { label: "Exploration", className: "text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800" },
-  special: { label: "Special", className: "text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-800" },
+  milestone: { label: "Milestones", className: "text-success border-success/30" },
+  streak: { label: "Streaks", className: "text-warning border-warning/30" },
+  exploration: { label: "Exploration", className: "text-primary border-primary/30" },
+  special: { label: "Special", className: "text-secondary border-secondary/30" },
 }
 
 const categoryOrder = ["milestone", "streak", "exploration", "special"]
 
 export function AchievementList() {
-  const { data, isLoading, isError, error } = useAchievements()
+  const { data, isLoading, isError } = useAchievements()
 
   if (isLoading) {
     return (
@@ -41,7 +41,7 @@ export function AchievementList() {
     return (
       <div className="flex flex-col items-center gap-4 py-20">
         <p className="text-destructive text-lg">Failed to load achievements</p>
-        <p className="text-sm text-muted-foreground">{error?.message}</p>
+        <p className="text-sm text-muted-foreground">Something went wrong. Try again.</p>
       </div>
     )
   }

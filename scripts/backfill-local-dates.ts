@@ -71,6 +71,16 @@ async function main() {
       console.log(`${duplicate.userId} ${duplicate.localDate}: ${duplicate.count} entries`)
     }
     console.log("No rows were deleted or merged.")
+
+    const indexRows = await prisma.$queryRaw<{ indexname: string }[]>`
+      SELECT indexname FROM pg_indexes
+      WHERE schemaname = current_schema()
+        AND tablename = 'MoodEntry'
+        AND indexname = 'MoodEntry_userId_localDate_key'
+    `
+    console.log(
+      `Partial unique index present: ${indexRows.length > 0 ? "yes" : "no"}`
+    )
   } finally {
     await prisma.$disconnect()
   }

@@ -1,6 +1,6 @@
 "use client"
 
-import { useForm, useWatch } from "react-hook-form"
+import { useForm, useWatch, type FieldErrors } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useProfile, useUpdateProfile } from "@/hooks/use-profile"
@@ -54,7 +54,7 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 
 export function ProfileForm() {
-  const { data, isLoading, isError, error, refetch, isFetching } = useProfile()
+  const { data, isLoading, isError, refetch, isFetching } = useProfile()
   const updateProfile = useUpdateProfile()
   const { addToast } = useToast()
 
@@ -62,6 +62,7 @@ export function ProfileForm() {
     register,
     handleSubmit,
     setValue,
+    setFocus,
     control,
     formState: { errors, isDirty, isSubmitting },
   } = useForm<FormData>({
@@ -88,6 +89,12 @@ export function ProfileForm() {
     if (country) setValue("timezone", country.tz, { shouldDirty: true })
   }
 
+  function onInvalid(formErrors: FieldErrors<FormData>) {
+    const fieldOrder: Array<keyof FormData> = ["name", "country", "timezone", "streakGoal"]
+    const firstInvalid = fieldOrder.find((field) => formErrors[field])
+    if (firstInvalid) setFocus(firstInvalid, { shouldSelect: true })
+  }
+
   async function onSubmit(formData: FormData) {
     try {
       await updateProfile.mutateAsync({
@@ -98,8 +105,9 @@ export function ProfileForm() {
       })
       addToast({ message: "Profile updated", variant: "success" })
     } catch (updateError) {
+      console.error("Profile update failed", updateError)
       addToast({
-        message: updateError instanceof Error ? updateError.message : "Failed to update profile",
+        message: "Could not update profile. Try again.",
         variant: "error",
       })
     }
@@ -114,7 +122,7 @@ export function ProfileForm() {
         <CardContent className="space-y-3 text-center">
           <p className="text-sm font-medium text-destructive">Couldn&apos;t load your profile</p>
           <p className="text-xs text-muted-foreground">
-            {error?.message || "Your saved settings are unavailable."}
+            Your saved settings are unavailable.
           </p>
           <Button variant="outline" onClick={() => refetch()} disabled={isFetching}>
             {isFetching ? "Retrying..." : "Retry"}
@@ -143,10 +151,15 @@ export function ProfileForm() {
         <CardTitle>Profile</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-4">
           <div className="space-y-1.5">
             <label htmlFor="profile-name" className="text-sm font-medium">Name</label>
-            <Input id="profile-name" {...register("name")} aria-invalid={!!errors.name} />
+            <Input
+              id="profile-name"
+              {...register("name")}
+              aria-invalid={!!errors.name}
+              aria-describedby={errors.name ? "profile-name-error" : undefined}
+            />
             {errors.name && (
               <p id="profile-name-error" className="text-xs text-destructive">{errors.name.message}</p>
             )}
@@ -183,9 +196,10 @@ export function ProfileForm() {
               max={365}
               {...register("streakGoal", { valueAsNumber: true })}
               aria-invalid={!!errors.streakGoal}
+              aria-describedby={errors.streakGoal ? "profile-streak-goal-error" : undefined}
             />
             {errors.streakGoal && (
-              <p className="text-xs text-destructive">{errors.streakGoal.message}</p>
+              <p id="profile-streak-goal-error" className="text-xs text-destructive">{errors.streakGoal.message}</p>
             )}
           </div>
 

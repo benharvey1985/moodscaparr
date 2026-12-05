@@ -28,11 +28,3 @@ export async function searchEntries(params: SearchParams): Promise<SearchResult>
   if (!res.ok) throw new Error("Failed to search entries")
   return res.json()
 }
-
-export async function fetchAllEntries(): Promise<MoodEntry[]> {
-  const res = await fetch("/api/mood-entries?limit=1000", {
-    credentials: "include",
-  })
-  if (!res.ok) throw new Error("Failed to fetch entries")
-  return res.json()
-}
