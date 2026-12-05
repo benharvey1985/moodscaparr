@@ -226,11 +226,12 @@ Plans:
   5. Reminder delivery has a scheduler that actually runs; email-first, web push optional with lifecycle cleanup.
   6. Offline isolation and replay are covered by automated Playwright tests.
 
-**Plans**: 5 plans
+**Plans**: 6 plans
 
 Plans:
 - [ ] 12-01-PLAN.md — Tracer: manifest, icons, static-only SW, offline page, install UI, proxy/Docker plumbing
 - [ ] 12-02-PLAN.md — Schema + idempotent POST (clientMutationId), reminder persistence foundation
-- [ ] 12-03-PLAN.md — Per-user offline outbox, replay, conflict UI, logout/user-switch cleanup
+- [ ] 12-03-PLAN.md — Offline data engine: IndexedDB outbox, replay classification, conflict planner
 - [ ] 12-04-PLAN.md — Reminder scheduler in-process, timezone/DST-aware email, opt-in settings
-- [ ] 12-05-PLAN.md — Playwright offline/isolation/expired-session specs, docs, full verification
+- [ ] 12-05-PLAN.md — Playwright offline/isolation/expired-session/install specs, docs, full verification
+- [ ] 12-06-PLAN.md — Offline UI: provider/banner, conflict dialog, create feedback, scoped awaited cleanup, offline edit/delete disable
