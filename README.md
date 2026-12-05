@@ -89,8 +89,8 @@ Password recovery is available only for credential accounts and only when Resend
 ## Features
 
 - **Mood logging** — 19 moods across Positive, Neutral, and Negative; intensity, date, activities, weather, sleep, energy, stress, and optional reflections.
-- **One entry per local day** — the API rejects a second entry for the same user and `localDate`. Edit the existing entry instead.
-- **Quick Log and dashboard** — fast mood entry, today's status, KPIs, recent entries, and streak goal progress.
+- **Multiple logs per day** — every save creates a new entry with its own timestamp; the calendar aggregates the day and lists its logs, and the dashboard shows the latest log plus the count.
+- **Quick Log and dashboard** — fast mood entry, today's latest mood and log count, KPIs, recent entries, and streak goal progress.
 - **History** — search/filter, full entry details, edit/delete, and complete CSV export.
 - **Calendar heatmap** — monthly mood cells, navigation, summaries, and day details.
 - **Analytics** — range-filtered overview, trends, wellbeing metrics, reflection browsing, chart data tables, and browser **Print / Save PDF** for the current view.
@@ -102,7 +102,7 @@ Password recovery is available only for credential accounts and only when Resend
 
 ## Dates and legacy data
 
-`localDate` is the authoritative user-local calendar date. New entries contain one row per user/local date. Legacy rows without `localDate` can be backfilled from the UTC date portion of their existing `date` value:
+`localDate` is the authoritative user-local calendar date. New entries may share a user/local date; multiple logs per day are allowed and each log keeps its own timestamp. Legacy rows without `localDate` can be backfilled from the UTC date portion of their existing `date` value:
 
 ```bash
 # Review first; this does not write
@@ -112,7 +112,7 @@ npx tsx scripts/backfill-local-dates.ts --dry-run
 npx tsx scripts/backfill-local-dates.ts
 ```
 
-The script reports duplicate user/local-date groups. It never deletes or merges rows; review duplicates before relying on one-entry-per-day reporting. Seed data created by older versions also needs this backfill.
+The script reports groups of rows that share a user/local date. It never deletes or merges rows. Multiple rows per day are valid, so shared dates need no cleanup. Seed data created by older versions also needs this backfill.
 
 ## Printing analytics
 
