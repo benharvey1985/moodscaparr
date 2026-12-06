@@ -100,6 +100,20 @@ Password recovery is available only for credential accounts and only when Resend
 - **Privacy controls** — JSON export/import and permanent account deletion. Credential accounts require password confirmation; SSO-only accounts must export and arrange deletion with another administrator.
 - **Theme** — light, dark, and system modes.
 
+## Install & offline
+
+Moodscaparr is an installable PWA. Chromium-based browsers show an Install button when the browser offers one; on iPhone/iPad use **Share → Add to Home Screen** (Safari does not expose an install prompt). The app hides both affordances once it is running in standalone mode or the prompt is dismissed.
+
+Offline behaviour is intentionally narrow:
+
+- **New logs only.** A mood logged while the connection is down is queued in IndexedDB on that device and synced automatically on reconnect, when the app returns to the foreground, or via the banner's Retry button. Each queued item carries a client mutation id, so retries never create duplicate rows.
+- **Conflicts offer replace / keep / discard.** There is no field-level merge.
+- **Edits and deletes need a connection** and are disabled offline, as are conflict-free imports.
+- The service worker caches only immutable static assets and the public offline page. It never caches authenticated HTML or `/api/*` responses, so switching accounts cannot leak one user's data to another.
+- Queued offline data may be evicted by the OS after long periods of non-use (especially on iOS); server data is unaffected.
+
+Reminder emails are **opt-in and default off**. Enable them in Settings and choose a local hour; v1 has no web-push notifications.
+
 ## Dates and legacy data
 
 `localDate` is the authoritative user-local calendar date. New entries may share a user/local date; multiple logs per day are allowed and each log keeps its own timestamp. Legacy rows without `localDate` can be backfilled from the UTC date portion of their existing `date` value:
@@ -143,6 +157,7 @@ Choose the desired analytics tab and date range, then select **Print / Save PDF*
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run TypeScript without emitting files |
 | `npm test` | Run the focused TypeScript tests |
+| `npm run test:e2e` | Build, start on port 3100, and run the Playwright PWA/offline suite |
 
 ## Project Status
 

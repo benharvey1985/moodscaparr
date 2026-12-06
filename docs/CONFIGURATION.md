@@ -12,6 +12,9 @@ Moodscaparr uses a `.env` file for Docker deployments and `.env.local` for local
 | `DIRECT_URL` | Direct (non-pooled) PostgreSQL connection string. Used by Prisma CLI for migrations (configured in `prisma.config.ts`). Should match `DATABASE_URL` unless using a connection-pooler like PgBouncer or Neon. | `postgresql://moodscaparr:change-me-in-production@db:5432/moodscaparr` | Yes |
 | `BETTER_AUTH_SECRET` | Secret key for better-auth session signing and encryption. Generate with `openssl rand -hex 32`. | `change-me-in-production` | Yes |
 | `BETTER_AUTH_URL` | The canonical URL of the deployment. Used by better-auth for redirects and callback URLs. | `http://localhost:8080` (Docker) / `http://localhost:3000` (local dev) | Yes |
+| `RESEND_API_KEY` | Resend API key used by password reset and reminder email | Empty | Only for email features |
+| `EMAIL_FROM` | Verified Resend sender, e.g. `App <no-reply@example.com>` | Empty placeholder | Only for email features |
+| `REMINDER_SCHEDULER` | Set to `off` to disable the reminder scheduler | Unset (enabled when email is configured) | No |
 | `NEXT_PUBLIC_GITHUB_REPO` | GitHub repository in `owner/repo` format. Used by the feedback form to create issues. | `benharvey1985/moodscaparr` | Yes |
 
 ### Environment files
@@ -93,7 +96,8 @@ database: prismaAdapter(prisma, { provider: "postgresql" })
 - **account** — OAuth / password accounts.
 - **verification** — Email verification tokens.
 - **MoodEntry** — Daily mood logs with category (POSITIVE/NEUTRAL/NEGATIVE), intensity, activities, weather, sleep, energy, stress, reflections.
-- **UserProfile** — Extended profile: timezone, streak goal, onboarding state.
+- **UserProfile** — Extended profile: timezone, reminder enabled/hour, streak goal, onboarding state.
+- **ReminderDelivery** — Per-user/local-date claim that makes reminder sending idempotent.
 - **SsoProvider** — SSO provider config (client ID/secret).
 - **InviteCode** — Invite-only registration codes.
 - **AppSetting** — Key-value store for app-wide settings (e.g., `invite_only`).
@@ -160,7 +164,20 @@ Server-only helpers:
 - `requireAuth()` — redirects to `/auth/login` if unauthenticated.
 - `requireAdmin()` — redirects if user is not admin.
 
-## 6. Other Configuration Files
+## 6. Reminders
+
+Reminders are **email-only and opt-in**. New profiles default to:
+
+| Field | Default | Meaning |
+|---|---|---|
+| `remindersEnabled` | `false` | No reminder email is sent until the user enables reminders in Settings. |
+| `reminderHour` | `19` | Local hour (`0`–`23`) in the profile's IANA timezone. |
+
+The scheduler runs inside the Next.js server process (started from `instrumentation.ts`), sweeps every five minutes, and sends through Resend. A `ReminderDelivery` row unique on `(userId, localDate)` is claimed before sending, so a restart or a repeated local hour cannot double-send. If the local hour is at or past `reminderHour` and the user has not logged that local day, the reminder is sent. Users who already logged are skipped.
+
+There is no web-push subscription in v1; browser background sync and push notifications are out of scope. Reminder delivery requires `RESEND_API_KEY` and `EMAIL_FROM`; without them the scheduler logs one info line and does not start. `REMINDER_SCHEDULER=off` is an explicit kill switch.
+
+## 7. Other Configuration Files
 
 ### `tsconfig.json`
 

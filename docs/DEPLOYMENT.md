@@ -108,6 +108,34 @@ The `Dockerfile` uses three stages:
 
 The `output: "standalone"` config (in `next.config.ts`) produces a self-contained `server.js` that includes all runtime dependencies, so only `node_modules` from `deps` and the Prisma runtime are needed at runtime.
 
+The runner stage also copies `public/`, which the standalone output does not include automatically. The builder stage copies `instrumentation.ts`; without it the reminder scheduler would never start in production.
+
+---
+
+## PWA and offline behaviour
+
+The app is installable, but the service worker is deliberately conservative:
+
+- The service worker (`/sw.js`) is registered in production builds only. It precaches the public `/offline.html` page and runtime-caches only `/_next/static/*` and `/icons/*`.
+- Navigations and `/api/*` requests are **never cached**; a failed navigation falls back to the static offline page. The manifest is fetched network-only. This prevents one account's authenticated HTML or data from being served to another account.
+- `/manifest.webmanifest`, `/offline.html`, and `/sw.js` are excluded from the auth proxy so they remain public before sign-in.
+
+On iOS, installation is **Share → Add to Home Screen**; Safari does not expose an install prompt. Queued offline logs live in IndexedDB on the device and may be evicted by the OS after long periods of non-use. Server-side data is never affected by that eviction.
+
+---
+
+## Reminder scheduler
+
+Reminders are **opt-in and default off**; a user only receives email after enabling reminders in Settings.
+
+| Variable | Purpose | Required |
+|---|---|---|
+| `RESEND_API_KEY` | Resend API key used for reminder delivery (also used for password reset) | Only for reminders/reset |
+| `EMAIL_FROM` | Verified Resend sender address | Only for reminders/reset |
+| `REMINDER_SCHEDULER` | Set to `off` to disable the scheduler even when email is configured | No |
+
+The scheduler starts from `instrumentation.ts` inside the existing app container (Node runtime). If `RESEND_API_KEY` or `EMAIL_FROM` is missing, it logs one info line and does not start. Delivery is claimed per user and local date in the database, so restarts or multiple ticks cannot double-send; a failed send releases the claim for the next five-minute tick.
+
 ---
 
 ## Docker Compose Configuration

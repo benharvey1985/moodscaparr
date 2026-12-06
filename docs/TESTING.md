@@ -2,7 +2,7 @@
 
 # Testing
 
-This project has no formal test framework. Testing is performed through compilation verification, linting, and manual walkthroughs.
+Moodscaparr has a Node-based unit suite (`node:test` via `tsx`) and a Playwright browser suite for the PWA/offline flows. Use both before shipping changes that touch auth, offline sync, or reminders.
 
 ## Prerequisites
 
@@ -30,6 +30,61 @@ Seed the database with sample data (60 days of mood entries for the admin user):
 ```bash
 npx tsx prisma/seed.ts
 ```
+
+## Unit Tests
+
+```bash
+npm test
+```
+
+Runs `tsx --test tests/*.test.ts`. These tests cover pure logic (date/timezone helpers, reminder sweep claims, offline conflict equality and replay classification, session cleanup keys) and need no database.
+
+## End-to-End Tests (PWA and offline)
+
+Playwright drives a production build in Chromium with a Pixel 5 viewport. The suite proves offline replay, cross-user isolation, expired-session handling, public PWA assets, and the install prompt.
+
+### One-time setup
+
+```bash
+npx playwright install chromium
+```
+
+Browser binaries are downloaded outside the repository (Playwright's user cache), so they are never committed.
+
+### Database
+
+The config and helpers load `.env.local`/`.env` through `@next/env` (`loadEnvConfig`) exactly as Next does, then resolve a database URL:
+
+1. `TEST_DATABASE_URL` when set — strongly recommended.
+2. `DATABASE_URL` otherwise.
+
+Use a **disposable** Postgres database for the suite, not a database with real users. Tests create users whose emails match `e2e+…@example.test` and delete only those users; `ensureOpenRegistration()` will only change the `invite_only` app setting when `TEST_DATABASE_URL` is set. Apply the schema to the test database once before the first run:
+
+```bash
+DIRECT_URL="$TEST_DATABASE_URL" npx prisma db push
+```
+
+### Running
+
+```bash
+npm run test:e2e
+```
+
+- Builds the app, starts the standalone server on `127.0.0.1:3100`, and runs the specs with `workers: 1` (the specs share one database).
+- Set `E2E_BASE_URL` to run against an already-running server; the config then skips its own `webServer`.
+- `RESEND_API_KEY` is forced empty for the test server and `REMINDER_SCHEDULER=off` is set, so the reminder scheduler cannot send email during a run.
+
+Specs:
+
+| Spec | Coverage |
+|---|---|
+| `e2e/pwa-assets.spec.ts` | Unauthenticated manifest/offline/service-worker assets, icons, root scope, no login page. |
+| `e2e/install-prompt.spec.ts` | iOS Add-to-Home-Screen guide and hidden prompt in standalone mode. |
+| `e2e/offline-replay.spec.ts` | One offline create becomes exactly one row across reconnects; cache contains no API or authenticated HTML. |
+| `e2e/cross-user-isolation.spec.ts` | A queued log is never replayed under the next account. |
+| `e2e/expired-session.spec.ts` | A 401 surfaces "Session expired", retains the item, and re-login replays exactly once. |
+
+Playwright traces are retained on failure under `test-results/` (git-ignored).
 
 ## Build Verification
 
@@ -206,7 +261,7 @@ curl -b .next/cookies http://localhost:3000/api/achievements
 
 ## Known Limitations
 
-- No automated test suite exists (no test framework in `package.json`)
-- No CI/CD pipeline configured
+- The Playwright suite is local/Docker only; no CI workflow is configured
+- E2E uses a real Postgres database and deletes only synthetic `e2e+…@example.test` users
 - Rate limiting is implemented server-side (`lib/rate-limit.ts`) — multiple rapid requests may be throttled
 - The first user created when the database is empty is automatically assigned the admin role
