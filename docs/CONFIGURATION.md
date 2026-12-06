@@ -12,6 +12,7 @@ Moodscaparr uses a `.env` file for Docker deployments and `.env.local` for local
 | `DIRECT_URL` | Direct (non-pooled) PostgreSQL connection string. Used by Prisma CLI for migrations (configured in `prisma.config.ts`). Should match `DATABASE_URL` unless using a connection-pooler like PgBouncer or Neon. | `postgresql://moodscaparr:change-me-in-production@db:5432/moodscaparr` | Yes |
 | `BETTER_AUTH_SECRET` | Secret key for better-auth session signing and encryption. Generate with `openssl rand -hex 32`. | `change-me-in-production` | Yes |
 | `BETTER_AUTH_URL` | The canonical URL of the deployment. Used by better-auth for redirects and callback URLs. | `http://localhost:8080` (Docker) / `http://localhost:3000` (local dev) | Yes |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | Comma-separated extra exact origins allowed to sign in. In production, any LAN IP or additional domain must be listed or Better Auth rejects the request with `Invalid origin`. | Empty | No |
 | `RESEND_API_KEY` | Resend API key used by password reset and reminder email | Empty | Only for email features |
 | `EMAIL_FROM` | Verified Resend sender, e.g. `App <no-reply@example.com>` | Empty placeholder | Only for email features |
 | `REMINDER_SCHEDULER` | Set to `off` to disable the reminder scheduler | Unset (enabled when email is configured) | No |

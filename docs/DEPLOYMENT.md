@@ -37,6 +37,7 @@ cp .env.example .env
 | `DIRECT_URL` | Direct (non-pooled) connection string | Same as above (use Neon-style for serverless) |
 | `BETTER_AUTH_SECRET` | Secret key for Better Auth — generate with `openssl rand -hex 32` | `change-me-in-production` |
 | `BETTER_AUTH_URL` | Public URL of the deployed app | `http://localhost:8080` |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | Extra exact origins allowed to sign in (comma-separated). In production, a LAN IP or second domain must be listed here or Better Auth returns `Invalid origin`. | Empty |
 | `NEXT_PUBLIC_GITHUB_REPO` | GitHub repo for feedback issue links | `benharvey1985/moodscaparr` |
 
 ### Database URLs Explained

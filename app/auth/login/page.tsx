@@ -68,10 +68,16 @@ function LoginForm() {
       })
 
       if (authError) {
+        const authCode = (authError as { code?: string }).code
+        const originRejected =
+          authError.status === 403 &&
+          (authCode === "INVALID_ORIGIN" || /origin/i.test(authError.message ?? ""))
         setError(
-          authError.status === 403
-            ? "This account cannot sign in. Contact an administrator."
-            : "Invalid email or password"
+          originRejected
+            ? "This address is not allowed to sign in. Open the app at its configured URL, or add this address to BETTER_AUTH_TRUSTED_ORIGINS."
+            : authError.status === 403
+              ? "This account cannot sign in. Contact an administrator."
+              : "Invalid email or password"
         )
         if (authError.status !== 403) setFocus("password")
         return

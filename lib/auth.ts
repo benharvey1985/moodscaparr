@@ -7,6 +7,7 @@ import { Prisma } from "../prisma/generated/prisma"
 import { prisma } from "./prisma"
 import { sendPasswordResetEmail } from "./email"
 import { isInviteReservationActive, normalizeEmail } from "./invite-helpers"
+import { buildTrustedOrigins } from "./auth-origins"
 
 const FIRST_ADMIN_CLAIM_KEY = "first_admin_claim"
 const INVITE_ONLY_KEY = "invite_only"
@@ -111,41 +112,6 @@ async function claimFirstAdmin(userId: string): Promise<boolean> {
   }
 
   throw lastError instanceof Error ? lastError : new Error("First-admin claim remained contended")
-}
-
-function configuredOrigin(value: string | undefined): string | null {
-  if (!value?.trim()) return null
-  try {
-    const url = new URL(value.trim())
-    if (url.protocol !== "http:" && url.protocol !== "https:") return null
-    return url.origin
-  } catch {
-    return null
-  }
-}
-
-function getTrustedOrigins(): string[] {
-  const origins = new Set<string>()
-  const addOrigin = (value: string | undefined) => {
-    const origin = configuredOrigin(value)
-    if (origin) origins.add(origin)
-  }
-
-  addOrigin(process.env.BETTER_AUTH_URL)
-  for (const origin of (process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "").split(",")) {
-    addOrigin(origin)
-  }
-
-  if (process.env.NODE_ENV !== "production") {
-    addOrigin("http://localhost:3000")
-    addOrigin("http://localhost:8080")
-    addOrigin("http://localhost:3100")
-    addOrigin("http://127.0.0.1:3000")
-    addOrigin("http://127.0.0.1:8080")
-    addOrigin("http://127.0.0.1:3100")
-  }
-
-  return [...origins]
 }
 
 const adapterFactory = prismaAdapter(prisma, {
@@ -265,5 +231,5 @@ export const auth = betterAuth({
       httpOnly: true,
     },
   },
-  trustedOrigins: getTrustedOrigins(),
+  trustedOrigins: buildTrustedOrigins(process.env),
 })
