@@ -148,7 +148,7 @@ Plans:
 | 9. Glassmorphism Design System | v1.3 | 1/1 | ✅ Complete | 2026-07-14 |
 | 10. Product-grade brand, accessibility, and correctness hardening | v2.0 | 12/12 | ✅ Complete | 2026-12-05 |
 | 11. Multiple mood logs per day | v2.0 | 5/5 | ✅ Complete | 2026-12-05 |
-| 12. Installable PWA with safe offline logging | - | 0/0 | Not started | - |
+| 12. Installable PWA with safe offline logging | v2.0 | 6/6 | ✅ Complete | 2026-12-06 |
 
 ### Phase 10: Product-grade brand, accessibility, and correctness hardening
 

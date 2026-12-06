@@ -95,13 +95,13 @@ Requirements for milestone v2.0 (Product-Grade Hardening), derived from the 2026
 
 ### PWA / Offline (Phase 12, safe by design)
 
-- [ ] **PWA-01**: Manifest, PNG/maskable/apple icons, install prompt, and iOS Add to Home Screen guide
-- [ ] **PWA-02**: Service worker caches static assets + offline page only; never authenticated HTML/API
-- [ ] **PWA-03**: Per-user offline outbox with client mutation id and idempotent replay
-- [ ] **PWA-04**: Conflict UI offers replace/keep/discard; no field-level merge
-- [ ] **PWA-05**: Clear queue/cache/subscription on logout and user switch
-- [ ] **PWA-06**: Reminder scheduler that runs in deployment, timezone/DST-aware; email first, web push optional with lifecycle cleanup
-- [ ] **PWA-07**: Automated Playwright tests for offline replay, cross-user isolation, and expired-session handling
+- [x] **PWA-01**: Manifest, PNG/maskable/apple icons, install prompt, and iOS Add to Home Screen guide
+- [x] **PWA-02**: Service worker caches static assets + offline page only; never authenticated HTML/API
+- [x] **PWA-03**: Per-user offline outbox with client mutation id and idempotent replay
+- [x] **PWA-04**: Conflict UI offers replace/keep/discard; no field-level merge
+- [x] **PWA-05**: Clear queue/cache/subscription on logout and user switch
+- [x] **PWA-06**: Reminder scheduler that runs in deployment, timezone/DST-aware; email first, web push optional with lifecycle cleanup
+- [x] **PWA-07**: Automated Playwright tests for offline replay, cross-user isolation, and expired-session handling
 
 ## v1.2 Requirements
 

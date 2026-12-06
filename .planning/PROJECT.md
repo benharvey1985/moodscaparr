@@ -49,7 +49,7 @@ Make mood tracking effortless enough to do daily, rewarding enough to sustain as
 - v2.0 requirements: see `.planning/REQUIREMENTS.md` → v2.0 Requirements (DS, A11Y, UX, DATA, SEC, API, PERF, LEAN)
 - Phase 10 complete (commit `dbedcc9`, issue #29 closed)
 - Phase 11 complete: multiple mood logs per day, distinct-day milestones
-- Phase 12 pending planning: installable PWA with safe offline logging
+- Phase 12 complete: installable PWA with safe offline logging (verification 6/6, security 33/33, E2E 8/8); manual hardware checks tracked in `12-MANUAL-CHECKS.md`
 
 ### Out of Scope
 
