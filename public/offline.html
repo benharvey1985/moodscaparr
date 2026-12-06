@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline — Moodscaparr</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --background: #fffbeb;
+        --foreground: #451a03;
+        --muted: #92400e;
+        --card: #fff7e6;
+        --border: #f3d5a5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: #1c1410;
+          --foreground: #fdf6e3;
+          --muted: #d9a878;
+          --card: #271c15;
+          --border: #4a3524;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 28rem;
+        padding: 2rem;
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        background: var(--card);
+        box-shadow: 0 10px 30px rgba(69, 26, 3, 0.08);
+      }
+      .mark {
+        width: 3rem;
+        height: 3rem;
+        display: grid;
+        place-items: center;
+        border-radius: 0.75rem;
+        background: linear-gradient(135deg, #22c55e, #f59e0b, #ef4444);
+        font-size: 1.5rem;
+      }
+      h1 {
+        margin: 1rem 0 0.5rem;
+        font-size: 1.35rem;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0.5rem 0;
+        line-height: 1.55;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      button {
+        margin-top: 1.25rem;
+        padding: 0.65rem 1.1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: var(--muted);
+        color: var(--background);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true">😊</div>
+      <h1>You're offline</h1>
+      <p>
+        Moodscaparr can't reach the network right now. Your saved data is safe, and you can
+        reconnect to keep logging.
+      </p>
+      <p>
+        If you log while offline in the app, new entries are queued on this device and sync
+        automatically when the connection returns.
+      </p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

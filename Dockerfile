@@ -27,6 +27,7 @@ COPY public/ public/
 COPY prisma/ prisma/
 COPY types/ types/
 COPY prisma.config.ts next.config.ts postcss.config.mjs tsconfig.json proxy.ts ./
+COPY instrumentation.ts ./
 
 RUN npm ci
 RUN npx prisma generate
@@ -41,6 +42,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules /app/node_modules
 COPY --from=builder /app/.next/standalone /app
 COPY --from=builder /app/.next/static /app/.next/static
+COPY --from=builder /app/public /app/public
 COPY --from=builder /app/prisma /app/prisma
 COPY --from=builder /app/node_modules/@prisma /app/node_modules/@prisma
 COPY --from=builder /app/node_modules/prisma /app/node_modules/prisma

@@ -3,12 +3,12 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   fetchMoodEntries,
-  createMoodEntry,
+  createMoodEntryOrQueue,
   updateMoodEntry,
   deleteMoodEntry,
 } from "@/lib/api/mood-entries"
 import { parseDateOnly } from "@/lib/dates"
-import type { MoodEntry, UpdateMoodEntryInput } from "@/types/mood"
+import type { MoodEntry, CreateMoodEntryInput, UpdateMoodEntryInput } from "@/types/mood"
 
 export const moodKeys = {
   all: ["mood-entries"] as const,
@@ -37,11 +37,14 @@ export function useMoodEntries() {
   return useQuery({ queryKey: moodKeys.all, queryFn: fetchMoodEntries })
 }
 
-export function useCreateMoodEntry() {
+export function useCreateMoodEntry(userId?: string) {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: createMoodEntry,
+    // TanStack pauses mutations while offline; this one must run so the
+    // network error can enqueue the create instead of waiting for reconnect.
+    networkMode: "always",
+    mutationFn: (data: CreateMoodEntryInput) => createMoodEntryOrQueue(data, userId),
     onMutate: async (newEntry) => {
       await queryClient.cancelQueries({ queryKey: moodKeys.all })
       const previous = queryClient.getQueryData<MoodEntry[]>(moodKeys.all)

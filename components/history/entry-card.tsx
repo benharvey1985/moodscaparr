@@ -2,6 +2,7 @@
 
 import { Eye, Pencil, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useOfflineStatus } from "@/hooks/use-offline-status"
 import { cn } from "@/lib/utils"
 import { formatLocalDate } from "@/lib/dates"
 import { MOODS, type MoodCategory, type MoodEntry } from "@/types/mood"
@@ -20,6 +21,7 @@ interface HistoryEntryCardProps {
 }
 
 export function HistoryEntryCard({ entry, onView, onEdit, onDelete }: HistoryEntryCardProps) {
+  const { canEdit, disabledReason } = useOfflineStatus()
   const mood = MOODS[entry.category]?.[entry.moodIndex]
   const dateLabel = entry.localDate
     ? formatLocalDate(entry.localDate, { month: "short", day: "numeric", year: "numeric" })
@@ -53,6 +55,8 @@ export function HistoryEntryCard({ entry, onView, onEdit, onDelete }: HistoryEnt
           size="icon"
           className="size-11"
           aria-label={`Edit ${mood?.label ?? "mood"} entry from ${dateLabel}`}
+          title={disabledReason ?? undefined}
+          disabled={!canEdit}
           onClick={onEdit}
         >
           <Pencil className="size-4" />
@@ -62,6 +66,8 @@ export function HistoryEntryCard({ entry, onView, onEdit, onDelete }: HistoryEnt
           size="icon"
           className="size-11 text-destructive"
           aria-label={`Delete ${mood?.label ?? "mood"} entry from ${dateLabel}`}
+          title={disabledReason ?? undefined}
+          disabled={!canEdit}
           onClick={onDelete}
         >
           <Trash2 className="size-4" />

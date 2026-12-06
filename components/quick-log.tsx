@@ -5,6 +5,7 @@ import Link from "next/link"
 import { MOODS, type MoodCategory } from "@/types/mood"
 import { useCreateMoodEntry } from "@/hooks/use-mood-entry"
 import { useProfile } from "@/hooks/use-profile"
+import { refreshOutbox } from "@/lib/offline/store"
 import { createMoodEntrySchema } from "@/lib/mood-validation"
 import { isValidTimeZone, todayInTimeZone } from "@/lib/dates"
 import { useToast } from "@/components/ui/toaster"
@@ -26,8 +27,8 @@ export function QuickLog() {
   const [selectedCategory, setSelectedCategory] = useState<MoodCategory | null>(null)
   const [failure, setFailure] = useState<{ message: string; selection?: FailedSelection } | null>(null)
   const pendingRef = useRef(false)
-  const createMutation = useCreateMoodEntry()
   const profile = useProfile()
+  const createMutation = useCreateMoodEntry(profile.data?.user.id)
   const { addToast } = useToast()
   const { showUnlocks } = useUnlockToast()
 
@@ -60,6 +61,11 @@ export function QuickLog() {
     try {
       const result = await createMutation.mutateAsync(parsed.data)
       setSelectedCategory(null)
+      if (result.queued) {
+        addToast({ message: "Saved offline — will sync", variant: "success" })
+        void refreshOutbox()
+        return
+      }
       if (result.newlyUnlocked?.length) {
         showUnlocks(result.newlyUnlocked.map((unlock) => unlock.badgeId))
       }

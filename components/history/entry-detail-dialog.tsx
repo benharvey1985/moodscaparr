@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { DeleteDialog } from "@/components/delete-dialog"
+import { useOfflineStatus } from "@/hooks/use-offline-status"
 import { MOODS, type MoodEntry } from "@/types/mood"
 import { formatLocalDate } from "@/lib/dates"
 import { REFLECTION_PROMPTS } from "@/components/history/reflection-prompts"
@@ -39,6 +40,7 @@ const categoryLabels = {
 export function EntryDetailDialog({ entry, open, onOpenChange }: EntryDetailDialogProps) {
   const router = useRouter()
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const { canEdit, disabledReason } = useOfflineStatus()
 
   if (!entry) return null
 
@@ -144,6 +146,8 @@ export function EntryDetailDialog({ entry, open, onOpenChange }: EntryDetailDial
             <Button
               variant="destructive"
               className="min-h-11"
+              disabled={!canEdit}
+              title={disabledReason ?? undefined}
               onClick={() => setDeleteOpen(true)}
             >
               <Trash2 className="size-3.5" />
@@ -151,6 +155,8 @@ export function EntryDetailDialog({ entry, open, onOpenChange }: EntryDetailDial
             </Button>
             <Button
               className="min-h-11"
+              disabled={!canEdit}
+              title={disabledReason ?? undefined}
               onClick={() => {
                 onOpenChange(false)
                 router.push(`/wizard?id=${encodeURIComponent(entry.id)}`)

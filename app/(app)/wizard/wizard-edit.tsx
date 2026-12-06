@@ -1,14 +1,17 @@
 "use client"
 
 import { useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import { ErrorBoundary } from "@/components/ui/error-boundary"
 import { WizardSkeleton } from "@/components/ui/loading-skeleton"
 import { WizardPage } from "@/components/wizard/wizard-page"
-import type { WizardFormData } from "@/components/wizard/wizard-provider"
+import { fullSchema, type WizardFormData } from "@/components/wizard/wizard-provider"
 import { fetchMoodEntry } from "@/lib/api/mood-entries"
+import { authClient } from "@/lib/auth-client"
 import { isValidDateOnly } from "@/lib/dates"
+import { deleteOutboxItem } from "@/lib/offline/db"
+import { refreshOutbox } from "@/lib/offline/store"
 import { PageShell } from "@/components/page-shell"
 
 function WizardEditContent() {
@@ -30,6 +33,37 @@ function WizardEditContent() {
   )
 }
 
+interface ConflictDraft {
+  id: string | null
+  data?: WizardFormData
+  key: string | null
+}
+
+const NO_CONFLICT_DRAFT: ConflictDraft = { id: null, key: null }
+
+// Reads the user-scoped conflict draft without consuming it; the mount effect below
+// removes it after this render has captured it into state.
+function readConflictDraft(userId: string | undefined): ConflictDraft {
+  if (!userId || typeof window === "undefined") return NO_CONFLICT_DRAFT
+  const key = `offline-conflict-draft:${userId}`
+  try {
+    const raw = sessionStorage.getItem(key)
+    if (!raw) return NO_CONFLICT_DRAFT
+    const stored = JSON.parse(raw) as { id?: unknown; payload?: unknown }
+    const parsed = fullSchema.safeParse(stored?.payload ?? stored)
+    const id = typeof stored?.id === "string" ? stored.id : null
+    if (!parsed.success) return { id, key }
+    return {
+      id,
+      key,
+      data: { ...parsed.data, activities: parsed.data.activities ?? [] },
+    }
+  } catch {
+    // A corrupt draft is ignored; the user can still start a fresh entry.
+    return NO_CONFLICT_DRAFT
+  }
+}
+
 function WizardEditor({
   editId,
   initialLocalDate,
@@ -37,9 +71,55 @@ function WizardEditor({
   editId?: string
   initialLocalDate?: string
 }) {
-  const [initialData, setInitialData] = useState<WizardFormData | undefined>()
+  const { data: session, isPending } = authClient.useSession()
+  const userId = session?.user?.id
+
+  // A conflict prefill is user-scoped, so the non-edit flow waits for the session
+  // before mounting the form that reads the draft. Edit mode never reads a draft.
+  if (!editId && (isPending || !userId)) return <WizardSkeleton />
+
+  return (
+    <WizardEditorInner
+      editId={editId}
+      initialLocalDate={initialLocalDate}
+      userId={userId}
+    />
+  )
+}
+
+function WizardEditorInner({
+  editId,
+  initialLocalDate,
+  userId,
+}: {
+  editId?: string
+  initialLocalDate?: string
+  userId?: string
+}) {
+  const [draft] = useState<ConflictDraft>(() =>
+    editId ? NO_CONFLICT_DRAFT : readConflictDraft(userId)
+  )
+  const [initialData, setInitialData] = useState<WizardFormData | undefined>(draft.data)
   const [loading, setLoading] = useState(!!editId)
   const [error, setError] = useState<string | null>(null)
+
+  // Consume the draft once it has been read into state. The outbox item is deleted
+  // only after a successful save, so abandoning the wizard keeps the queued log.
+  useEffect(() => {
+    if (!draft.key) return
+    try {
+      sessionStorage.removeItem(draft.key)
+    } catch {
+      // Storage can be unavailable in private/restricted browser contexts.
+    }
+  }, [draft.key])
+
+  const handleSaved = useCallback(() => {
+    if (!draft.id) return
+    void deleteOutboxItem(draft.id)
+      .then(() => refreshOutbox())
+      .catch(() => {})
+  }, [draft.id])
 
   useEffect(() => {
     if (!editId) return
@@ -97,6 +177,7 @@ function WizardEditor({
           editId={editId}
           initialData={initialData}
           initialLocalDate={initialLocalDate}
+          onSaved={handleSaved}
         />
       )}
     </>

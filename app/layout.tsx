@@ -1,9 +1,10 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Providers } from "@/components/providers"
 import { Toaster } from "@/components/ui/toaster"
 import { FABButton } from "@/components/feedback/fab-button"
+import { RegisterServiceWorker } from "@/components/pwa/register-service-worker"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import "./globals.css"
 
@@ -28,7 +29,12 @@ export const metadata: Metadata = {
   description: "Track your daily moods and discover patterns",
   icons: {
     icon: "/favicon.svg",
-    apple: "/app-icon.svg",
+    apple: "/icons/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Moodscaparr",
+    statusBarStyle: "default",
   },
   openGraph: {
     title: "Moodscaparr",
@@ -36,6 +42,10 @@ export const metadata: Metadata = {
     siteName: "Moodscaparr",
     type: "website",
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#92400E",
 }
 
 export default function RootLayout({
@@ -62,6 +72,7 @@ export default function RootLayout({
               <Toaster>
                 {children}
                 <FABButton />
+                <RegisterServiceWorker />
               </Toaster>
             </SidebarProvider>
           </Providers>

@@ -4,6 +4,8 @@ import { useState } from "react"
 import { MessageSquare, RotateCcw } from "lucide-react"
 import { ProfileForm } from "@/components/settings/profile-form"
 import { AchievementSummary } from "@/components/settings/achievement-summary"
+import { ReminderSettings } from "@/components/settings/reminder-settings"
+import { InstallApp } from "@/components/settings/install-app"
 import { DataExport } from "@/components/settings/data-export"
 import { DataImport } from "@/components/settings/data-import"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -27,6 +29,10 @@ function SettingsContent() {
       <ProfileForm />
 
       <AchievementSummary />
+
+      <ReminderSettings />
+
+      <InstallApp />
 
       <DataExport />
 

@@ -8,6 +8,7 @@ import { StepContext } from "./step-context"
 import { StepReflection } from "./step-reflection"
 import { useCreateMoodEntry, useUpdateMoodEntry } from "@/hooks/use-mood-entry"
 import { useProfile } from "@/hooks/use-profile"
+import { refreshOutbox } from "@/lib/offline/store"
 import { useUnlockToast } from "@/components/achievements/unlock-toast"
 import { WizardSkeleton } from "@/components/ui/loading-skeleton"
 import { Button } from "@/components/ui/button"
@@ -18,14 +19,15 @@ const steps = ["Mood", "Context", "Reflect"]
 
 interface WizardInnerProps {
   editId?: string
+  userId?: string
   onSuccess?: () => void
   onError?: (error: Error) => void
 }
 
-function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
+function WizardInner({ editId, userId, onSuccess, onError }: WizardInnerProps) {
   const router = useRouter()
   const { step, setStep, formData, clearDraft } = useWizard()
-  const createMutation = useCreateMoodEntry()
+  const createMutation = useCreateMoodEntry(userId)
   const updateMutation = useUpdateMoodEntry()
   const { showUnlocks } = useUnlockToast()
   const { addToast } = useToast()
@@ -49,7 +51,11 @@ function WizardInner({ editId, onSuccess, onError }: WizardInnerProps) {
         await updateMutation.mutateAsync({ id: editId, data: parsed.data })
       } else {
         const result = await createMutation.mutateAsync(parsed.data)
-        if (result.newlyUnlocked?.length) {
+        if (result.queued) {
+          // The queue owns the entry until replay; unlock toasts would be false positives.
+          addToast({ message: "Saved offline — will sync", variant: "success" })
+          void refreshOutbox()
+        } else if (result.newlyUnlocked?.length) {
           showUnlocks(result.newlyUnlocked.map((unlock) => unlock.badgeId))
         }
       }
@@ -113,9 +119,10 @@ interface WizardPageProps {
   editId?: string
   initialData?: WizardFormData
   initialLocalDate?: string
+  onSaved?: () => void
 }
 
-export function WizardPage({ editId, initialData, initialLocalDate }: WizardPageProps) {
+export function WizardPage({ editId, initialData, initialLocalDate, onSaved }: WizardPageProps) {
   const profile = useProfile()
 
   if (profile.isError) {
@@ -134,7 +141,7 @@ export function WizardPage({ editId, initialData, initialLocalDate }: WizardPage
 
   return (
     <WizardProvider initialData={initialData} initialLocalDate={initialLocalDate} timezone={timezone}>
-      <WizardInner editId={editId} />
+      <WizardInner editId={editId} userId={profile.data?.user.id} onSuccess={onSaved} />
     </WizardProvider>
   )
 }

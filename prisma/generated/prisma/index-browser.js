@@ -188,6 +188,7 @@ exports.Prisma.MoodEntryScalarFieldEnum = {
   reflection2: 'reflection2',
   reflection3: 'reflection3',
   reflection4: 'reflection4',
+  clientMutationId: 'clientMutationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -198,7 +199,16 @@ exports.Prisma.UserProfileScalarFieldEnum = {
   country: 'country',
   timezone: 'timezone',
   streakGoal: 'streakGoal',
-  onboardingComplete: 'onboardingComplete'
+  onboardingComplete: 'onboardingComplete',
+  remindersEnabled: 'remindersEnabled',
+  reminderHour: 'reminderHour'
+};
+
+exports.Prisma.ReminderDeliveryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  localDate: 'localDate',
+  sentAt: 'sentAt'
 };
 
 exports.Prisma.SsoProviderScalarFieldEnum = {
@@ -274,6 +284,7 @@ exports.Prisma.ModelName = {
   verification: 'verification',
   MoodEntry: 'MoodEntry',
   UserProfile: 'UserProfile',
+  ReminderDelivery: 'ReminderDelivery',
   SsoProvider: 'SsoProvider',
   InviteCode: 'InviteCode',
   AppSetting: 'AppSetting',

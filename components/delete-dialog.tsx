@@ -12,6 +12,7 @@ import {
   AlertDialogAction,
 } from "@/components/ui/alert-dialog"
 import { useDeleteMoodEntry } from "@/hooks/use-mood-entry"
+import { useOfflineStatus } from "@/hooks/use-offline-status"
 
 interface DeleteDialogProps {
   entryId: string | null
@@ -21,6 +22,7 @@ interface DeleteDialogProps {
 
 export function DeleteDialog({ entryId, open, onOpenChange }: DeleteDialogProps) {
   const deleteMutation = useDeleteMoodEntry()
+  const { canEdit, disabledReason } = useOfflineStatus()
   const pendingRef = useRef(false)
   const [failure, setFailure] = useState<{ entryId: string; message: string } | null>(null)
   const error = failure?.entryId === entryId ? failure.message : null
@@ -32,7 +34,7 @@ export function DeleteDialog({ entryId, open, onOpenChange }: DeleteDialogProps)
   }
 
   async function handleDelete() {
-    if (!entryId || pendingRef.current || deleteMutation.isPending) return
+    if (!entryId || !canEdit || pendingRef.current || deleteMutation.isPending) return
 
     pendingRef.current = true
     setFailure(null)
@@ -64,6 +66,10 @@ export function DeleteDialog({ entryId, open, onOpenChange }: DeleteDialogProps)
           </AlertDialogDescription>
         </AlertDialogHeader>
 
+        {!canEdit && (
+          <p className="text-sm text-muted-foreground">{disabledReason}</p>
+        )}
+
         {error && (
           <p
             id="delete-entry-error"
@@ -79,7 +85,8 @@ export function DeleteDialog({ entryId, open, onOpenChange }: DeleteDialogProps)
           <AlertDialogAction
             variant="destructive"
             onClick={handleDelete}
-            disabled={!entryId || deleteMutation.isPending}
+            disabled={!entryId || !canEdit || deleteMutation.isPending}
+            title={disabledReason ?? undefined}
             aria-describedby={error ? "delete-entry-error" : undefined}
           >
             {deleteMutation.isPending

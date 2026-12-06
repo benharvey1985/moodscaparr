@@ -20,11 +20,12 @@ model user {
   banReason     String?
   banExpires    DateTime?
 
-  sessions     session[]
-  accounts     account[]
-  moodEntries  MoodEntry[]
-  achievements Achievement[]
-  profile      UserProfile?
+  sessions           session[]
+  accounts           account[]
+  moodEntries        MoodEntry[]
+  achievements       Achievement[]
+  profile            UserProfile?
+  reminderDeliveries ReminderDelivery[]
 }
 
 model session {
@@ -78,28 +79,30 @@ enum MoodCategory {
 }
 
 model MoodEntry {
-  id           String       @id @default(cuid())
-  userId       String
-  category     MoodCategory
-  moodIndex    Int
-  intensity    Int
-  date         DateTime
-  localDate    String?
-  activities   String[]
-  weather      String?
-  sleepHours   Float?
-  sleepQuality String?
-  energyLevel  Int?
-  stressLevel  Int?
-  reflection1  String?
-  reflection2  String?
-  reflection3  String?
-  reflection4  String?
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+  id               String       @id @default(cuid())
+  userId           String
+  category         MoodCategory
+  moodIndex        Int
+  intensity        Int
+  date             DateTime
+  localDate        String?
+  activities       String[]
+  weather          String?
+  sleepHours       Float?
+  sleepQuality     String?
+  energyLevel      Int?
+  stressLevel      Int?
+  reflection1      String?
+  reflection2      String?
+  reflection3      String?
+  reflection4      String?
+  clientMutationId String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
 
   user user @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, clientMutationId])
   @@index([userId, date])
   @@index([userId, localDate])
   @@index([userId, category])
@@ -112,8 +115,22 @@ model UserProfile {
   timezone           String  @default("UTC")
   streakGoal         Int     @default(7)
   onboardingComplete Boolean @default(false)
+  remindersEnabled   Boolean @default(false)
+  reminderHour       Int     @default(19)
 
   user user @relation(fields: [id], references: [id], onDelete: Cascade)
+}
+
+model ReminderDelivery {
+  id        String   @id @default(cuid())
+  userId    String
+  localDate String
+  sentAt    DateTime @default(now())
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, localDate])
+  @@index([userId])
 }
 
 model SsoProvider {

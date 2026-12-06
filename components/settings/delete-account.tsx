@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { authClient } from "@/lib/auth-client"
-import { clearUserScopedData } from "@/lib/session-cleanup"
+import { clearUserScopedData, clearOfflineDataForUser } from "@/lib/session-cleanup"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -109,7 +109,10 @@ export function DeleteAccount() {
         )
       }
 
-      if (session?.user.id) clearUserScopedData(session.user.id)
+      if (session?.user.id) {
+        await clearOfflineDataForUser(session.user.id)
+        clearUserScopedData(session.user.id)
+      }
       addToast({ message: "Account permanently deleted", variant: "success" })
       setOpen(false)
       router.replace("/auth/login")

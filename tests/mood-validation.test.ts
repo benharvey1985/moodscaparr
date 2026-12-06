@@ -143,3 +143,26 @@ test("import request chunks reject more than 500 entries", () => {
   })
   assert.equal(result.success, false)
 })
+
+const validMutationId = "00000000-0000-4000-8000-000000000000"
+
+test("create schema accepts a UUID clientMutationId and rejects a malformed one", () => {
+  assert.equal(
+    createMoodEntrySchema.safeParse({ ...validEntry, clientMutationId: validMutationId }).success,
+    true
+  )
+  assert.equal(
+    createMoodEntrySchema.safeParse({ ...validEntry, clientMutationId: "not-a-uuid" }).success,
+    false
+  )
+})
+
+test("update schema ignores an incoming clientMutationId", () => {
+  const parsed = updateMoodEntrySchema.safeParse({
+    localDate: validEntry.localDate,
+    intensity: 6,
+    clientMutationId: validMutationId,
+  })
+  assert.equal(parsed.success, true)
+  assert.equal(parsed.success && "clientMutationId" in parsed.data, false)
+})

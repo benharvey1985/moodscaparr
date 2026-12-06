@@ -4,6 +4,7 @@ import { MOODS, type MoodCategory, type MoodEntry } from "@/types/mood"
 import { formatLocalDate } from "@/lib/dates"
 import { Pencil, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useOfflineStatus } from "@/hooks/use-offline-status"
 import { cn } from "@/lib/utils"
 
 const borderColors: Record<string, string> = {
@@ -19,6 +20,7 @@ interface EntryCardProps {
 }
 
 export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
+  const { canEdit, disabledReason } = useOfflineStatus()
   const moods = MOODS[entry.category as MoodCategory]
   const mood = moods?.[entry.moodIndex]
   const moodLabel = mood?.label ?? "Unknown mood"
@@ -56,6 +58,8 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
               size="icon-sm"
               className="max-lg:size-11"
               aria-label={`Edit ${moodLabel} entry from ${displayDate}`}
+              title={disabledReason ?? undefined}
+              disabled={!canEdit}
               onClick={() => onEdit(entry.id)}
             >
               <Pencil className="size-3.5" aria-hidden="true" />
@@ -68,6 +72,8 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
               size="icon-sm"
               className="max-lg:size-11"
               aria-label={`Delete ${moodLabel} entry from ${displayDate}`}
+              title={disabledReason ?? undefined}
+              disabled={!canEdit}
               onClick={() => onDelete(entry.id)}
             >
               <Trash2 className="size-3.5 text-destructive" aria-hidden="true" />

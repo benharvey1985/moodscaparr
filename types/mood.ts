@@ -67,9 +67,13 @@ export interface CreateMoodEntryInput {
   reflection2?: string | null
   reflection3?: string | null
   reflection4?: string | null
+  /** Idempotency key for offline replay; create-only. Null means no key. */
+  clientMutationId?: string | null
 }
 
-export type UpdateMoodEntryInput = Partial<Omit<CreateMoodEntryInput, "localDate">> & {
+export type UpdateMoodEntryInput = Partial<
+  Omit<CreateMoodEntryInput, "localDate" | "clientMutationId">
+> & {
   localDate: string
 }
 

@@ -16,6 +16,8 @@ export interface ProfileData {
     timezone: string
     streakGoal: number
     onboardingComplete: boolean
+    remindersEnabled: boolean
+    reminderHour: number
   } | null
 }
 
@@ -24,6 +26,8 @@ export interface UpdateProfileInput {
   country?: string
   timezone?: string
   streakGoal?: number
+  remindersEnabled?: boolean
+  reminderHour?: number
 }
 
 export interface ImportResult {

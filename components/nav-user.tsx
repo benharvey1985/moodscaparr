@@ -3,7 +3,8 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { authClient } from "@/lib/auth-client"
-import { clearUserScopedData } from "@/lib/session-cleanup"
+import { clearUserScopedData, clearOfflineDataForUser } from "@/lib/session-cleanup"
+import { setOutboxUser } from "@/lib/offline/store"
 import { useSidebar } from "@/components/ui/sidebar"
 import {
   SidebarMenu,
@@ -52,6 +53,8 @@ export function NavUser() {
       const { error } = await authClient.signOut()
       if (error) throw new Error(error.message || "Unable to sign out")
 
+      await clearOfflineDataForUser(userId)
+      setOutboxUser(null)
       clearUserScopedData(userId)
       router.push("/auth/login")
       router.refresh()
@@ -62,6 +65,8 @@ export function NavUser() {
     } finally {
       // Also clear on an ambiguous network failure: the server may have revoked
       // the session even though its response never reached the browser.
+      await clearOfflineDataForUser(userId)
+      setOutboxUser(null)
       clearUserScopedData(userId)
       setSigningOut(false)
     }

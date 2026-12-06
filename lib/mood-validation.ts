@@ -16,6 +16,7 @@ const localDateSchema = z.string().refine(isValidDateOnly, {
 const nullableWeatherSchema = z.enum(WEATHERS).nullable().optional()
 const nullableSleepQualitySchema = z.enum(SLEEP_QUALITIES).nullable().optional()
 const nullableReflectionSchema = z.string().max(500).nullable().optional()
+const clientMutationIdSchema = z.string().uuid().nullable().optional()
 const activitiesSchema = z
   .array(z.string().trim().min(1).max(100))
   .max(50)
@@ -75,13 +76,17 @@ export const createMoodEntryBaseSchema = z.object({
   reflection2: nullableReflectionSchema,
   reflection3: nullableReflectionSchema,
   reflection4: nullableReflectionSchema,
+  clientMutationId: clientMutationIdSchema,
 })
 
 export const createMoodEntrySchema = createMoodEntryBaseSchema.superRefine(refineMoodSelection)
 
-const updateMoodEntryBaseSchema = createMoodEntryBaseSchema.partial().required({
-  localDate: true,
-})
+const updateMoodEntryBaseSchema = createMoodEntryBaseSchema
+  .omit({ clientMutationId: true })
+  .partial()
+  .required({
+    localDate: true,
+  })
 
 export const updateMoodEntrySchema = updateMoodEntryBaseSchema.superRefine(refineMoodSelection)
 

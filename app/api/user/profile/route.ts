@@ -11,6 +11,8 @@ const updateSchema = z.object({
   country: z.string().max(100).optional(),
   timezone: z.string().max(64).refine(isValidTimeZone, "Invalid IANA timezone").optional(),
   streakGoal: z.number().int().min(1).max(365).optional(),
+  remindersEnabled: z.boolean().optional(),
+  reminderHour: z.number().int().min(0).max(23).optional(),
 })
 
 export async function GET() {

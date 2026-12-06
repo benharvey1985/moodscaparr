@@ -15,62 +15,67 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 /**
  * Model user
- *
+ * 
  */
 export type user = $Result.DefaultSelection<Prisma.$userPayload>
 /**
  * Model session
- *
+ * 
  */
 export type session = $Result.DefaultSelection<Prisma.$sessionPayload>
 /**
  * Model account
- *
+ * 
  */
 export type account = $Result.DefaultSelection<Prisma.$accountPayload>
 /**
  * Model verification
- *
+ * 
  */
 export type verification = $Result.DefaultSelection<Prisma.$verificationPayload>
 /**
  * Model MoodEntry
- *
+ * 
  */
 export type MoodEntry = $Result.DefaultSelection<Prisma.$MoodEntryPayload>
 /**
  * Model UserProfile
- *
+ * 
  */
 export type UserProfile = $Result.DefaultSelection<Prisma.$UserProfilePayload>
 /**
+ * Model ReminderDelivery
+ * 
+ */
+export type ReminderDelivery = $Result.DefaultSelection<Prisma.$ReminderDeliveryPayload>
+/**
  * Model SsoProvider
- *
+ * 
  */
 export type SsoProvider = $Result.DefaultSelection<Prisma.$SsoProviderPayload>
 /**
  * Model InviteCode
- *
+ * 
  */
 export type InviteCode = $Result.DefaultSelection<Prisma.$InviteCodePayload>
 /**
  * Model AppSetting
- *
+ * 
  */
 export type AppSetting = $Result.DefaultSelection<Prisma.$AppSettingPayload>
 /**
  * Model InviteConsumption
- *
+ * 
  */
 export type InviteConsumption = $Result.DefaultSelection<Prisma.$InviteConsumptionPayload>
 /**
  * Model ApiRateLimit
- *
+ * 
  */
 export type ApiRateLimit = $Result.DefaultSelection<Prisma.$ApiRateLimitPayload>
 /**
  * Model Achievement
- *
+ * 
  */
 export type Achievement = $Result.DefaultSelection<Prisma.$AchievementPayload>
 
@@ -202,7 +207,7 @@ export class PrismaClient<
    *   prisma.user.create({ data: { name: 'Alice' } }),
    * ])
    * ```
-   *
+   * 
    * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
   $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
@@ -272,6 +277,16 @@ export class PrismaClient<
     * ```
     */
   get userProfile(): Prisma.UserProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.reminderDelivery`: Exposes CRUD operations for the **ReminderDelivery** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ReminderDeliveries
+    * const reminderDeliveries = await prisma.reminderDelivery.findMany()
+    * ```
+    */
+  get reminderDelivery(): Prisma.ReminderDeliveryDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.ssoProvider`: Exposes CRUD operations for the **SsoProvider** model.
@@ -772,6 +787,7 @@ export namespace Prisma {
     verification: 'verification',
     MoodEntry: 'MoodEntry',
     UserProfile: 'UserProfile',
+    ReminderDelivery: 'ReminderDelivery',
     SsoProvider: 'SsoProvider',
     InviteCode: 'InviteCode',
     AppSetting: 'AppSetting',
@@ -793,7 +809,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "moodEntry" | "userProfile" | "ssoProvider" | "inviteCode" | "appSetting" | "inviteConsumption" | "apiRateLimit" | "achievement"
+      modelProps: "user" | "session" | "account" | "verification" | "moodEntry" | "userProfile" | "reminderDelivery" | "ssoProvider" | "inviteCode" | "appSetting" | "inviteConsumption" | "apiRateLimit" | "achievement"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1238,6 +1254,80 @@ export namespace Prisma {
           count: {
             args: Prisma.UserProfileCountArgs<ExtArgs>
             result: $Utils.Optional<UserProfileCountAggregateOutputType> | number
+          }
+        }
+      }
+      ReminderDelivery: {
+        payload: Prisma.$ReminderDeliveryPayload<ExtArgs>
+        fields: Prisma.ReminderDeliveryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ReminderDeliveryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ReminderDeliveryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>
+          }
+          findFirst: {
+            args: Prisma.ReminderDeliveryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ReminderDeliveryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>
+          }
+          findMany: {
+            args: Prisma.ReminderDeliveryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>[]
+          }
+          create: {
+            args: Prisma.ReminderDeliveryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>
+          }
+          createMany: {
+            args: Prisma.ReminderDeliveryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ReminderDeliveryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>[]
+          }
+          delete: {
+            args: Prisma.ReminderDeliveryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>
+          }
+          update: {
+            args: Prisma.ReminderDeliveryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>
+          }
+          deleteMany: {
+            args: Prisma.ReminderDeliveryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ReminderDeliveryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ReminderDeliveryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>[]
+          }
+          upsert: {
+            args: Prisma.ReminderDeliveryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReminderDeliveryPayload>
+          }
+          aggregate: {
+            args: Prisma.ReminderDeliveryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateReminderDelivery>
+          }
+          groupBy: {
+            args: Prisma.ReminderDeliveryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ReminderDeliveryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ReminderDeliveryCountArgs<ExtArgs>
+            result: $Utils.Optional<ReminderDeliveryCountAggregateOutputType> | number
           }
         }
       }
@@ -1722,7 +1812,7 @@ export namespace Prisma {
      * ```
      * // Shorthand for `emit: 'stdout'`
      * log: ['query', 'info', 'warn', 'error']
-     *
+     * 
      * // Emit as events only
      * log: [
      *   { emit: 'event', level: 'query' },
@@ -1730,14 +1820,14 @@ export namespace Prisma {
      *   { emit: 'event', level: 'warn' }
      *   { emit: 'event', level: 'error' }
      * ]
-     *
+     * 
      * / Emit as events and log to stdout
      * og: [
      *  { emit: 'stdout', level: 'query' },
      *  { emit: 'stdout', level: 'info' },
      *  { emit: 'stdout', level: 'warn' }
      *  { emit: 'stdout', level: 'error' }
-     *
+     * 
      * ```
      * Read more in our [docs](https://pris.ly/d/logging).
      */
@@ -1762,7 +1852,7 @@ export namespace Prisma {
     accelerateUrl?: string
     /**
      * Global configuration for omitting model fields by default.
-     *
+     * 
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -1778,7 +1868,7 @@ export namespace Prisma {
     /**
      * SQL commenter plugins that add metadata to SQL queries as comments.
      * Comments follow the sqlcommenter format: https://google.github.io/sqlcommenter/
-     *
+     * 
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -1799,6 +1889,7 @@ export namespace Prisma {
     verification?: verificationOmit
     moodEntry?: MoodEntryOmit
     userProfile?: UserProfileOmit
+    reminderDelivery?: ReminderDeliveryOmit
     ssoProvider?: SsoProviderOmit
     inviteCode?: InviteCodeOmit
     appSetting?: AppSettingOmit
@@ -1889,6 +1980,7 @@ export namespace Prisma {
     accounts: number
     moodEntries: number
     achievements: number
+    reminderDeliveries: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1896,6 +1988,7 @@ export namespace Prisma {
     accounts?: boolean | UserCountOutputTypeCountAccountsArgs
     moodEntries?: boolean | UserCountOutputTypeCountMoodEntriesArgs
     achievements?: boolean | UserCountOutputTypeCountAchievementsArgs
+    reminderDeliveries?: boolean | UserCountOutputTypeCountReminderDeliveriesArgs
   }
 
   // Custom InputTypes
@@ -1935,6 +2028,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAchievementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AchievementWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountReminderDeliveriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReminderDeliveryWhereInput
   }
 
 
@@ -2046,43 +2146,43 @@ export namespace Prisma {
     where?: userWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of users to fetch.
      */
     orderBy?: userOrderByWithRelationInput | userOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: userWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` users from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` users.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned users
     **/
     _count?: true | UserCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: UserMaxAggregateInputType
@@ -2159,6 +2259,7 @@ export namespace Prisma {
     moodEntries?: boolean | user$moodEntriesArgs<ExtArgs>
     achievements?: boolean | user$achievementsArgs<ExtArgs>
     profile?: boolean | user$profileArgs<ExtArgs>
+    reminderDeliveries?: boolean | user$reminderDeliveriesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2211,6 +2312,7 @@ export namespace Prisma {
     moodEntries?: boolean | user$moodEntriesArgs<ExtArgs>
     achievements?: boolean | user$achievementsArgs<ExtArgs>
     profile?: boolean | user$profileArgs<ExtArgs>
+    reminderDeliveries?: boolean | user$reminderDeliveriesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type userIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2224,6 +2326,7 @@ export namespace Prisma {
       moodEntries: Prisma.$MoodEntryPayload<ExtArgs>[]
       achievements: Prisma.$AchievementPayload<ExtArgs>[]
       profile: Prisma.$UserProfilePayload<ExtArgs> | null
+      reminderDeliveries: Prisma.$ReminderDeliveryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2316,13 +2419,13 @@ export namespace Prisma {
      * @example
      * // Get all Users
      * const users = await prisma.user.findMany()
-     *
+     * 
      * // Get first 10 Users
      * const users = await prisma.user.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const userWithIdOnly = await prisma.user.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends userFindManyArgs>(args?: SelectSubset<T, userFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -2336,7 +2439,7 @@ export namespace Prisma {
      *     // ... data to create a User
      *   }
      * })
-     *
+     * 
      */
     create<T extends userCreateArgs>(args: SelectSubset<T, userCreateArgs<ExtArgs>>): Prisma__userClient<$Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2350,7 +2453,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends userCreateManyArgs>(args?: SelectSubset<T, userCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2364,7 +2467,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Users and only return the `id`
      * const userWithIdOnly = await prisma.user.createManyAndReturn({
      *   select: { id: true },
@@ -2374,7 +2477,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends userCreateManyAndReturnArgs>(args?: SelectSubset<T, userCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -2388,7 +2491,7 @@ export namespace Prisma {
      *     // ... filter to delete one User
      *   }
      * })
-     *
+     * 
      */
     delete<T extends userDeleteArgs>(args: SelectSubset<T, userDeleteArgs<ExtArgs>>): Prisma__userClient<$Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2405,7 +2508,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends userUpdateArgs>(args: SelectSubset<T, userUpdateArgs<ExtArgs>>): Prisma__userClient<$Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2419,7 +2522,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends userDeleteManyArgs>(args?: SelectSubset<T, userDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2438,7 +2541,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends userUpdateManyArgs>(args: SelectSubset<T, userUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2455,7 +2558,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Users and only return the `id`
      * const userWithIdOnly = await prisma.user.updateManyAndReturn({
      *   select: { id: true },
@@ -2468,7 +2571,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends userUpdateManyAndReturnArgs>(args: SelectSubset<T, userUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -2557,7 +2660,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends userGroupByArgs,
@@ -2636,6 +2739,7 @@ export namespace Prisma {
     moodEntries<T extends user$moodEntriesArgs<ExtArgs> = {}>(args?: Subset<T, user$moodEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MoodEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     achievements<T extends user$achievementsArgs<ExtArgs> = {}>(args?: Subset<T, user$achievementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     profile<T extends user$profileArgs<ExtArgs> = {}>(args?: Subset<T, user$profileArgs<ExtArgs>>): Prisma__UserProfileClient<$Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    reminderDeliveries<T extends user$reminderDeliveriesArgs<ExtArgs> = {}>(args?: Subset<T, user$reminderDeliveriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2677,7 +2781,7 @@ export namespace Prisma {
     readonly banReason: FieldRef<"user", 'String'>
     readonly banExpires: FieldRef<"user", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -2746,31 +2850,31 @@ export namespace Prisma {
     where?: userWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of users to fetch.
      */
     orderBy?: userOrderByWithRelationInput | userOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for users.
      */
     cursor?: userWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` users from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` users.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of users.
      */
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
@@ -2798,31 +2902,31 @@ export namespace Prisma {
     where?: userWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of users to fetch.
      */
     orderBy?: userOrderByWithRelationInput | userOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for users.
      */
     cursor?: userWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` users from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` users.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of users.
      */
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
@@ -2850,31 +2954,31 @@ export namespace Prisma {
     where?: userWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of users to fetch.
      */
     orderBy?: userOrderByWithRelationInput | userOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing users.
      */
     cursor?: userWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` users from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` users.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of users.
      */
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
@@ -3184,6 +3288,30 @@ export namespace Prisma {
   }
 
   /**
+   * user.reminderDeliveries
+   */
+  export type user$reminderDeliveriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    where?: ReminderDeliveryWhereInput
+    orderBy?: ReminderDeliveryOrderByWithRelationInput | ReminderDeliveryOrderByWithRelationInput[]
+    cursor?: ReminderDeliveryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReminderDeliveryScalarFieldEnum | ReminderDeliveryScalarFieldEnum[]
+  }
+
+  /**
    * user without action
    */
   export type userDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3288,43 +3416,43 @@ export namespace Prisma {
     where?: sessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of sessions to fetch.
      */
     orderBy?: sessionOrderByWithRelationInput | sessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: sessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` sessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` sessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned sessions
     **/
     _count?: true | SessionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: SessionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: SessionMaxAggregateInputType
@@ -3532,13 +3660,13 @@ export namespace Prisma {
      * @example
      * // Get all Sessions
      * const sessions = await prisma.session.findMany()
-     *
+     * 
      * // Get first 10 Sessions
      * const sessions = await prisma.session.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const sessionWithIdOnly = await prisma.session.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends sessionFindManyArgs>(args?: SelectSubset<T, sessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$sessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -3552,7 +3680,7 @@ export namespace Prisma {
      *     // ... data to create a Session
      *   }
      * })
-     *
+     * 
      */
     create<T extends sessionCreateArgs>(args: SelectSubset<T, sessionCreateArgs<ExtArgs>>): Prisma__sessionClient<$Result.GetResult<Prisma.$sessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3566,7 +3694,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends sessionCreateManyArgs>(args?: SelectSubset<T, sessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3580,7 +3708,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Sessions and only return the `id`
      * const sessionWithIdOnly = await prisma.session.createManyAndReturn({
      *   select: { id: true },
@@ -3590,7 +3718,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends sessionCreateManyAndReturnArgs>(args?: SelectSubset<T, sessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$sessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -3604,7 +3732,7 @@ export namespace Prisma {
      *     // ... filter to delete one Session
      *   }
      * })
-     *
+     * 
      */
     delete<T extends sessionDeleteArgs>(args: SelectSubset<T, sessionDeleteArgs<ExtArgs>>): Prisma__sessionClient<$Result.GetResult<Prisma.$sessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3621,7 +3749,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends sessionUpdateArgs>(args: SelectSubset<T, sessionUpdateArgs<ExtArgs>>): Prisma__sessionClient<$Result.GetResult<Prisma.$sessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3635,7 +3763,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends sessionDeleteManyArgs>(args?: SelectSubset<T, sessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3654,7 +3782,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends sessionUpdateManyArgs>(args: SelectSubset<T, sessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3671,7 +3799,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Sessions and only return the `id`
      * const sessionWithIdOnly = await prisma.session.updateManyAndReturn({
      *   select: { id: true },
@@ -3684,7 +3812,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends sessionUpdateManyAndReturnArgs>(args: SelectSubset<T, sessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$sessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -3773,7 +3901,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends sessionGroupByArgs,
@@ -3886,7 +4014,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"session", 'DateTime'>
     readonly updatedAt: FieldRef<"session", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -3955,31 +4083,31 @@ export namespace Prisma {
     where?: sessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of sessions to fetch.
      */
     orderBy?: sessionOrderByWithRelationInput | sessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for sessions.
      */
     cursor?: sessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` sessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` sessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of sessions.
      */
     distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
@@ -4007,31 +4135,31 @@ export namespace Prisma {
     where?: sessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of sessions to fetch.
      */
     orderBy?: sessionOrderByWithRelationInput | sessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for sessions.
      */
     cursor?: sessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` sessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` sessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of sessions.
      */
     distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
@@ -4059,31 +4187,31 @@ export namespace Prisma {
     where?: sessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of sessions to fetch.
      */
     orderBy?: sessionOrderByWithRelationInput | sessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing sessions.
      */
     cursor?: sessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` sessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` sessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of sessions.
      */
     distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
@@ -4420,43 +4548,43 @@ export namespace Prisma {
     where?: accountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of accounts to fetch.
      */
     orderBy?: accountOrderByWithRelationInput | accountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: accountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned accounts
     **/
     _count?: true | AccountCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AccountMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: AccountMaxAggregateInputType
@@ -4694,13 +4822,13 @@ export namespace Prisma {
      * @example
      * // Get all Accounts
      * const accounts = await prisma.account.findMany()
-     *
+     * 
      * // Get first 10 Accounts
      * const accounts = await prisma.account.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const accountWithIdOnly = await prisma.account.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends accountFindManyArgs>(args?: SelectSubset<T, accountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$accountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -4714,7 +4842,7 @@ export namespace Prisma {
      *     // ... data to create a Account
      *   }
      * })
-     *
+     * 
      */
     create<T extends accountCreateArgs>(args: SelectSubset<T, accountCreateArgs<ExtArgs>>): Prisma__accountClient<$Result.GetResult<Prisma.$accountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4728,7 +4856,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends accountCreateManyArgs>(args?: SelectSubset<T, accountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -4742,7 +4870,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Accounts and only return the `id`
      * const accountWithIdOnly = await prisma.account.createManyAndReturn({
      *   select: { id: true },
@@ -4752,7 +4880,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends accountCreateManyAndReturnArgs>(args?: SelectSubset<T, accountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$accountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -4766,7 +4894,7 @@ export namespace Prisma {
      *     // ... filter to delete one Account
      *   }
      * })
-     *
+     * 
      */
     delete<T extends accountDeleteArgs>(args: SelectSubset<T, accountDeleteArgs<ExtArgs>>): Prisma__accountClient<$Result.GetResult<Prisma.$accountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4783,7 +4911,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends accountUpdateArgs>(args: SelectSubset<T, accountUpdateArgs<ExtArgs>>): Prisma__accountClient<$Result.GetResult<Prisma.$accountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4797,7 +4925,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends accountDeleteManyArgs>(args?: SelectSubset<T, accountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -4816,7 +4944,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends accountUpdateManyArgs>(args: SelectSubset<T, accountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -4833,7 +4961,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Accounts and only return the `id`
      * const accountWithIdOnly = await prisma.account.updateManyAndReturn({
      *   select: { id: true },
@@ -4846,7 +4974,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends accountUpdateManyAndReturnArgs>(args: SelectSubset<T, accountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$accountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -4935,7 +5063,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends accountGroupByArgs,
@@ -5053,7 +5181,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"account", 'DateTime'>
     readonly updatedAt: FieldRef<"account", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -5122,31 +5250,31 @@ export namespace Prisma {
     where?: accountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of accounts to fetch.
      */
     orderBy?: accountOrderByWithRelationInput | accountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for accounts.
      */
     cursor?: accountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -5174,31 +5302,31 @@ export namespace Prisma {
     where?: accountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of accounts to fetch.
      */
     orderBy?: accountOrderByWithRelationInput | accountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for accounts.
      */
     cursor?: accountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -5226,31 +5354,31 @@ export namespace Prisma {
     where?: accountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of accounts to fetch.
      */
     orderBy?: accountOrderByWithRelationInput | accountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing accounts.
      */
     cursor?: accountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -5545,43 +5673,43 @@ export namespace Prisma {
     where?: verificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of verifications to fetch.
      */
     orderBy?: verificationOrderByWithRelationInput | verificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: verificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned verifications
     **/
     _count?: true | VerificationCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: VerificationMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: VerificationMaxAggregateInputType
@@ -5763,13 +5891,13 @@ export namespace Prisma {
      * @example
      * // Get all Verifications
      * const verifications = await prisma.verification.findMany()
-     *
+     * 
      * // Get first 10 Verifications
      * const verifications = await prisma.verification.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const verificationWithIdOnly = await prisma.verification.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends verificationFindManyArgs>(args?: SelectSubset<T, verificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$verificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -5783,7 +5911,7 @@ export namespace Prisma {
      *     // ... data to create a Verification
      *   }
      * })
-     *
+     * 
      */
     create<T extends verificationCreateArgs>(args: SelectSubset<T, verificationCreateArgs<ExtArgs>>): Prisma__verificationClient<$Result.GetResult<Prisma.$verificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5797,7 +5925,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends verificationCreateManyArgs>(args?: SelectSubset<T, verificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5811,7 +5939,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Verifications and only return the `id`
      * const verificationWithIdOnly = await prisma.verification.createManyAndReturn({
      *   select: { id: true },
@@ -5821,7 +5949,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends verificationCreateManyAndReturnArgs>(args?: SelectSubset<T, verificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$verificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -5835,7 +5963,7 @@ export namespace Prisma {
      *     // ... filter to delete one Verification
      *   }
      * })
-     *
+     * 
      */
     delete<T extends verificationDeleteArgs>(args: SelectSubset<T, verificationDeleteArgs<ExtArgs>>): Prisma__verificationClient<$Result.GetResult<Prisma.$verificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5852,7 +5980,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends verificationUpdateArgs>(args: SelectSubset<T, verificationUpdateArgs<ExtArgs>>): Prisma__verificationClient<$Result.GetResult<Prisma.$verificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5866,7 +5994,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends verificationDeleteManyArgs>(args?: SelectSubset<T, verificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5885,7 +6013,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends verificationUpdateManyArgs>(args: SelectSubset<T, verificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5902,7 +6030,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Verifications and only return the `id`
      * const verificationWithIdOnly = await prisma.verification.updateManyAndReturn({
      *   select: { id: true },
@@ -5915,7 +6043,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends verificationUpdateManyAndReturnArgs>(args: SelectSubset<T, verificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$verificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -6004,7 +6132,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends verificationGroupByArgs,
@@ -6114,7 +6242,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"verification", 'DateTime'>
     readonly updatedAt: FieldRef<"verification", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -6171,31 +6299,31 @@ export namespace Prisma {
     where?: verificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of verifications to fetch.
      */
     orderBy?: verificationOrderByWithRelationInput | verificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for verifications.
      */
     cursor?: verificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -6219,31 +6347,31 @@ export namespace Prisma {
     where?: verificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of verifications to fetch.
      */
     orderBy?: verificationOrderByWithRelationInput | verificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for verifications.
      */
     cursor?: verificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -6267,31 +6395,31 @@ export namespace Prisma {
     where?: verificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of verifications to fetch.
      */
     orderBy?: verificationOrderByWithRelationInput | verificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing verifications.
      */
     cursor?: verificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -6529,6 +6657,7 @@ export namespace Prisma {
     reflection2: string | null
     reflection3: string | null
     reflection4: string | null
+    clientMutationId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -6550,6 +6679,7 @@ export namespace Prisma {
     reflection2: string | null
     reflection3: string | null
     reflection4: string | null
+    clientMutationId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -6572,6 +6702,7 @@ export namespace Prisma {
     reflection2: number
     reflection3: number
     reflection4: number
+    clientMutationId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -6611,6 +6742,7 @@ export namespace Prisma {
     reflection2?: true
     reflection3?: true
     reflection4?: true
+    clientMutationId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -6632,6 +6764,7 @@ export namespace Prisma {
     reflection2?: true
     reflection3?: true
     reflection4?: true
+    clientMutationId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -6654,6 +6787,7 @@ export namespace Prisma {
     reflection2?: true
     reflection3?: true
     reflection4?: true
+    clientMutationId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -6666,55 +6800,55 @@ export namespace Prisma {
     where?: MoodEntryWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MoodEntries to fetch.
      */
     orderBy?: MoodEntryOrderByWithRelationInput | MoodEntryOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MoodEntryWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MoodEntries from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MoodEntries.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MoodEntries
     **/
     _count?: true | MoodEntryCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: MoodEntryAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: MoodEntrySumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MoodEntryMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MoodEntryMaxAggregateInputType
@@ -6763,6 +6897,7 @@ export namespace Prisma {
     reflection2: string | null
     reflection3: string | null
     reflection4: string | null
+    clientMutationId: string | null
     createdAt: Date
     updatedAt: Date
     _count: MoodEntryCountAggregateOutputType | null
@@ -6804,6 +6939,7 @@ export namespace Prisma {
     reflection2?: boolean
     reflection3?: boolean
     reflection4?: boolean
+    clientMutationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | userDefaultArgs<ExtArgs>
@@ -6827,6 +6963,7 @@ export namespace Prisma {
     reflection2?: boolean
     reflection3?: boolean
     reflection4?: boolean
+    clientMutationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | userDefaultArgs<ExtArgs>
@@ -6850,6 +6987,7 @@ export namespace Prisma {
     reflection2?: boolean
     reflection3?: boolean
     reflection4?: boolean
+    clientMutationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | userDefaultArgs<ExtArgs>
@@ -6873,11 +7011,12 @@ export namespace Prisma {
     reflection2?: boolean
     reflection3?: boolean
     reflection4?: boolean
+    clientMutationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type MoodEntryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "category" | "moodIndex" | "intensity" | "date" | "localDate" | "activities" | "weather" | "sleepHours" | "sleepQuality" | "energyLevel" | "stressLevel" | "reflection1" | "reflection2" | "reflection3" | "reflection4" | "createdAt" | "updatedAt", ExtArgs["result"]["moodEntry"]>
+  export type MoodEntryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "category" | "moodIndex" | "intensity" | "date" | "localDate" | "activities" | "weather" | "sleepHours" | "sleepQuality" | "energyLevel" | "stressLevel" | "reflection1" | "reflection2" | "reflection3" | "reflection4" | "clientMutationId" | "createdAt" | "updatedAt", ExtArgs["result"]["moodEntry"]>
   export type MoodEntryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | userDefaultArgs<ExtArgs>
   }
@@ -6911,6 +7050,7 @@ export namespace Prisma {
       reflection2: string | null
       reflection3: string | null
       reflection4: string | null
+      clientMutationId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["moodEntry"]>
@@ -6992,13 +7132,13 @@ export namespace Prisma {
      * @example
      * // Get all MoodEntries
      * const moodEntries = await prisma.moodEntry.findMany()
-     *
+     * 
      * // Get first 10 MoodEntries
      * const moodEntries = await prisma.moodEntry.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const moodEntryWithIdOnly = await prisma.moodEntry.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MoodEntryFindManyArgs>(args?: SelectSubset<T, MoodEntryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MoodEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -7012,7 +7152,7 @@ export namespace Prisma {
      *     // ... data to create a MoodEntry
      *   }
      * })
-     *
+     * 
      */
     create<T extends MoodEntryCreateArgs>(args: SelectSubset<T, MoodEntryCreateArgs<ExtArgs>>): Prisma__MoodEntryClient<$Result.GetResult<Prisma.$MoodEntryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7026,7 +7166,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MoodEntryCreateManyArgs>(args?: SelectSubset<T, MoodEntryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7040,7 +7180,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MoodEntries and only return the `id`
      * const moodEntryWithIdOnly = await prisma.moodEntry.createManyAndReturn({
      *   select: { id: true },
@@ -7050,7 +7190,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MoodEntryCreateManyAndReturnArgs>(args?: SelectSubset<T, MoodEntryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MoodEntryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -7064,7 +7204,7 @@ export namespace Prisma {
      *     // ... filter to delete one MoodEntry
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MoodEntryDeleteArgs>(args: SelectSubset<T, MoodEntryDeleteArgs<ExtArgs>>): Prisma__MoodEntryClient<$Result.GetResult<Prisma.$MoodEntryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7081,7 +7221,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MoodEntryUpdateArgs>(args: SelectSubset<T, MoodEntryUpdateArgs<ExtArgs>>): Prisma__MoodEntryClient<$Result.GetResult<Prisma.$MoodEntryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7095,7 +7235,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MoodEntryDeleteManyArgs>(args?: SelectSubset<T, MoodEntryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7114,7 +7254,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MoodEntryUpdateManyArgs>(args: SelectSubset<T, MoodEntryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7131,7 +7271,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MoodEntries and only return the `id`
      * const moodEntryWithIdOnly = await prisma.moodEntry.updateManyAndReturn({
      *   select: { id: true },
@@ -7144,7 +7284,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MoodEntryUpdateManyAndReturnArgs>(args: SelectSubset<T, MoodEntryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MoodEntryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -7233,7 +7373,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MoodEntryGroupByArgs,
@@ -7354,10 +7494,11 @@ export namespace Prisma {
     readonly reflection2: FieldRef<"MoodEntry", 'String'>
     readonly reflection3: FieldRef<"MoodEntry", 'String'>
     readonly reflection4: FieldRef<"MoodEntry", 'String'>
+    readonly clientMutationId: FieldRef<"MoodEntry", 'String'>
     readonly createdAt: FieldRef<"MoodEntry", 'DateTime'>
     readonly updatedAt: FieldRef<"MoodEntry", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -7426,31 +7567,31 @@ export namespace Prisma {
     where?: MoodEntryWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MoodEntries to fetch.
      */
     orderBy?: MoodEntryOrderByWithRelationInput | MoodEntryOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MoodEntries.
      */
     cursor?: MoodEntryWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MoodEntries from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MoodEntries.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MoodEntries.
      */
     distinct?: MoodEntryScalarFieldEnum | MoodEntryScalarFieldEnum[]
@@ -7478,31 +7619,31 @@ export namespace Prisma {
     where?: MoodEntryWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MoodEntries to fetch.
      */
     orderBy?: MoodEntryOrderByWithRelationInput | MoodEntryOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MoodEntries.
      */
     cursor?: MoodEntryWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MoodEntries from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MoodEntries.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MoodEntries.
      */
     distinct?: MoodEntryScalarFieldEnum | MoodEntryScalarFieldEnum[]
@@ -7530,31 +7671,31 @@ export namespace Prisma {
     where?: MoodEntryWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MoodEntries to fetch.
      */
     orderBy?: MoodEntryOrderByWithRelationInput | MoodEntryOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MoodEntries.
      */
     cursor?: MoodEntryWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MoodEntries from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MoodEntries.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MoodEntries.
      */
     distinct?: MoodEntryScalarFieldEnum | MoodEntryScalarFieldEnum[]
@@ -7789,10 +7930,12 @@ export namespace Prisma {
 
   export type UserProfileAvgAggregateOutputType = {
     streakGoal: number | null
+    reminderHour: number | null
   }
 
   export type UserProfileSumAggregateOutputType = {
     streakGoal: number | null
+    reminderHour: number | null
   }
 
   export type UserProfileMinAggregateOutputType = {
@@ -7802,6 +7945,8 @@ export namespace Prisma {
     timezone: string | null
     streakGoal: number | null
     onboardingComplete: boolean | null
+    remindersEnabled: boolean | null
+    reminderHour: number | null
   }
 
   export type UserProfileMaxAggregateOutputType = {
@@ -7811,6 +7956,8 @@ export namespace Prisma {
     timezone: string | null
     streakGoal: number | null
     onboardingComplete: boolean | null
+    remindersEnabled: boolean | null
+    reminderHour: number | null
   }
 
   export type UserProfileCountAggregateOutputType = {
@@ -7820,16 +7967,20 @@ export namespace Prisma {
     timezone: number
     streakGoal: number
     onboardingComplete: number
+    remindersEnabled: number
+    reminderHour: number
     _all: number
   }
 
 
   export type UserProfileAvgAggregateInputType = {
     streakGoal?: true
+    reminderHour?: true
   }
 
   export type UserProfileSumAggregateInputType = {
     streakGoal?: true
+    reminderHour?: true
   }
 
   export type UserProfileMinAggregateInputType = {
@@ -7839,6 +7990,8 @@ export namespace Prisma {
     timezone?: true
     streakGoal?: true
     onboardingComplete?: true
+    remindersEnabled?: true
+    reminderHour?: true
   }
 
   export type UserProfileMaxAggregateInputType = {
@@ -7848,6 +8001,8 @@ export namespace Prisma {
     timezone?: true
     streakGoal?: true
     onboardingComplete?: true
+    remindersEnabled?: true
+    reminderHour?: true
   }
 
   export type UserProfileCountAggregateInputType = {
@@ -7857,6 +8012,8 @@ export namespace Prisma {
     timezone?: true
     streakGoal?: true
     onboardingComplete?: true
+    remindersEnabled?: true
+    reminderHour?: true
     _all?: true
   }
 
@@ -7867,55 +8024,55 @@ export namespace Prisma {
     where?: UserProfileWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of UserProfiles to fetch.
      */
     orderBy?: UserProfileOrderByWithRelationInput | UserProfileOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: UserProfileWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` UserProfiles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` UserProfiles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned UserProfiles
     **/
     _count?: true | UserProfileCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: UserProfileAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: UserProfileSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserProfileMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: UserProfileMaxAggregateInputType
@@ -7953,6 +8110,8 @@ export namespace Prisma {
     timezone: string
     streakGoal: number
     onboardingComplete: boolean
+    remindersEnabled: boolean
+    reminderHour: number
     _count: UserProfileCountAggregateOutputType | null
     _avg: UserProfileAvgAggregateOutputType | null
     _sum: UserProfileSumAggregateOutputType | null
@@ -7981,6 +8140,8 @@ export namespace Prisma {
     timezone?: boolean
     streakGoal?: boolean
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: boolean
     user?: boolean | userDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userProfile"]>
 
@@ -7991,6 +8152,8 @@ export namespace Prisma {
     timezone?: boolean
     streakGoal?: boolean
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: boolean
     user?: boolean | userDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userProfile"]>
 
@@ -8001,6 +8164,8 @@ export namespace Prisma {
     timezone?: boolean
     streakGoal?: boolean
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: boolean
     user?: boolean | userDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userProfile"]>
 
@@ -8011,9 +8176,11 @@ export namespace Prisma {
     timezone?: boolean
     streakGoal?: boolean
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: boolean
   }
 
-  export type UserProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "country" | "timezone" | "streakGoal" | "onboardingComplete", ExtArgs["result"]["userProfile"]>
+  export type UserProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "country" | "timezone" | "streakGoal" | "onboardingComplete" | "remindersEnabled" | "reminderHour", ExtArgs["result"]["userProfile"]>
   export type UserProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | userDefaultArgs<ExtArgs>
   }
@@ -8036,6 +8203,8 @@ export namespace Prisma {
       timezone: string
       streakGoal: number
       onboardingComplete: boolean
+      remindersEnabled: boolean
+      reminderHour: number
     }, ExtArgs["result"]["userProfile"]>
     composites: {}
   }
@@ -8115,13 +8284,13 @@ export namespace Prisma {
      * @example
      * // Get all UserProfiles
      * const userProfiles = await prisma.userProfile.findMany()
-     *
+     * 
      * // Get first 10 UserProfiles
      * const userProfiles = await prisma.userProfile.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const userProfileWithIdOnly = await prisma.userProfile.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends UserProfileFindManyArgs>(args?: SelectSubset<T, UserProfileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -8135,7 +8304,7 @@ export namespace Prisma {
      *     // ... data to create a UserProfile
      *   }
      * })
-     *
+     * 
      */
     create<T extends UserProfileCreateArgs>(args: SelectSubset<T, UserProfileCreateArgs<ExtArgs>>): Prisma__UserProfileClient<$Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -8149,7 +8318,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends UserProfileCreateManyArgs>(args?: SelectSubset<T, UserProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -8163,7 +8332,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many UserProfiles and only return the `id`
      * const userProfileWithIdOnly = await prisma.userProfile.createManyAndReturn({
      *   select: { id: true },
@@ -8173,7 +8342,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends UserProfileCreateManyAndReturnArgs>(args?: SelectSubset<T, UserProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -8187,7 +8356,7 @@ export namespace Prisma {
      *     // ... filter to delete one UserProfile
      *   }
      * })
-     *
+     * 
      */
     delete<T extends UserProfileDeleteArgs>(args: SelectSubset<T, UserProfileDeleteArgs<ExtArgs>>): Prisma__UserProfileClient<$Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -8204,7 +8373,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends UserProfileUpdateArgs>(args: SelectSubset<T, UserProfileUpdateArgs<ExtArgs>>): Prisma__UserProfileClient<$Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -8218,7 +8387,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends UserProfileDeleteManyArgs>(args?: SelectSubset<T, UserProfileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -8237,7 +8406,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends UserProfileUpdateManyArgs>(args: SelectSubset<T, UserProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -8254,7 +8423,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more UserProfiles and only return the `id`
      * const userProfileWithIdOnly = await prisma.userProfile.updateManyAndReturn({
      *   select: { id: true },
@@ -8267,7 +8436,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends UserProfileUpdateManyAndReturnArgs>(args: SelectSubset<T, UserProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -8356,7 +8525,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends UserProfileGroupByArgs,
@@ -8466,8 +8635,10 @@ export namespace Prisma {
     readonly timezone: FieldRef<"UserProfile", 'String'>
     readonly streakGoal: FieldRef<"UserProfile", 'Int'>
     readonly onboardingComplete: FieldRef<"UserProfile", 'Boolean'>
+    readonly remindersEnabled: FieldRef<"UserProfile", 'Boolean'>
+    readonly reminderHour: FieldRef<"UserProfile", 'Int'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -8536,31 +8707,31 @@ export namespace Prisma {
     where?: UserProfileWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of UserProfiles to fetch.
      */
     orderBy?: UserProfileOrderByWithRelationInput | UserProfileOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for UserProfiles.
      */
     cursor?: UserProfileWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` UserProfiles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` UserProfiles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of UserProfiles.
      */
     distinct?: UserProfileScalarFieldEnum | UserProfileScalarFieldEnum[]
@@ -8588,31 +8759,31 @@ export namespace Prisma {
     where?: UserProfileWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of UserProfiles to fetch.
      */
     orderBy?: UserProfileOrderByWithRelationInput | UserProfileOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for UserProfiles.
      */
     cursor?: UserProfileWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` UserProfiles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` UserProfiles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of UserProfiles.
      */
     distinct?: UserProfileScalarFieldEnum | UserProfileScalarFieldEnum[]
@@ -8640,31 +8811,31 @@ export namespace Prisma {
     where?: UserProfileWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of UserProfiles to fetch.
      */
     orderBy?: UserProfileOrderByWithRelationInput | UserProfileOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing UserProfiles.
      */
     cursor?: UserProfileWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` UserProfiles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` UserProfiles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of UserProfiles.
      */
     distinct?: UserProfileScalarFieldEnum | UserProfileScalarFieldEnum[]
@@ -8886,6 +9057,1056 @@ export namespace Prisma {
 
 
   /**
+   * Model ReminderDelivery
+   */
+
+  export type AggregateReminderDelivery = {
+    _count: ReminderDeliveryCountAggregateOutputType | null
+    _min: ReminderDeliveryMinAggregateOutputType | null
+    _max: ReminderDeliveryMaxAggregateOutputType | null
+  }
+
+  export type ReminderDeliveryMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    localDate: string | null
+    sentAt: Date | null
+  }
+
+  export type ReminderDeliveryMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    localDate: string | null
+    sentAt: Date | null
+  }
+
+  export type ReminderDeliveryCountAggregateOutputType = {
+    id: number
+    userId: number
+    localDate: number
+    sentAt: number
+    _all: number
+  }
+
+
+  export type ReminderDeliveryMinAggregateInputType = {
+    id?: true
+    userId?: true
+    localDate?: true
+    sentAt?: true
+  }
+
+  export type ReminderDeliveryMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    localDate?: true
+    sentAt?: true
+  }
+
+  export type ReminderDeliveryCountAggregateInputType = {
+    id?: true
+    userId?: true
+    localDate?: true
+    sentAt?: true
+    _all?: true
+  }
+
+  export type ReminderDeliveryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReminderDelivery to aggregate.
+     */
+    where?: ReminderDeliveryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReminderDeliveries to fetch.
+     */
+    orderBy?: ReminderDeliveryOrderByWithRelationInput | ReminderDeliveryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ReminderDeliveryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReminderDeliveries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReminderDeliveries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ReminderDeliveries
+    **/
+    _count?: true | ReminderDeliveryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ReminderDeliveryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ReminderDeliveryMaxAggregateInputType
+  }
+
+  export type GetReminderDeliveryAggregateType<T extends ReminderDeliveryAggregateArgs> = {
+        [P in keyof T & keyof AggregateReminderDelivery]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateReminderDelivery[P]>
+      : GetScalarType<T[P], AggregateReminderDelivery[P]>
+  }
+
+
+
+
+  export type ReminderDeliveryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReminderDeliveryWhereInput
+    orderBy?: ReminderDeliveryOrderByWithAggregationInput | ReminderDeliveryOrderByWithAggregationInput[]
+    by: ReminderDeliveryScalarFieldEnum[] | ReminderDeliveryScalarFieldEnum
+    having?: ReminderDeliveryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ReminderDeliveryCountAggregateInputType | true
+    _min?: ReminderDeliveryMinAggregateInputType
+    _max?: ReminderDeliveryMaxAggregateInputType
+  }
+
+  export type ReminderDeliveryGroupByOutputType = {
+    id: string
+    userId: string
+    localDate: string
+    sentAt: Date
+    _count: ReminderDeliveryCountAggregateOutputType | null
+    _min: ReminderDeliveryMinAggregateOutputType | null
+    _max: ReminderDeliveryMaxAggregateOutputType | null
+  }
+
+  type GetReminderDeliveryGroupByPayload<T extends ReminderDeliveryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ReminderDeliveryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ReminderDeliveryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ReminderDeliveryGroupByOutputType[P]>
+            : GetScalarType<T[P], ReminderDeliveryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ReminderDeliverySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    localDate?: boolean
+    sentAt?: boolean
+    user?: boolean | userDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reminderDelivery"]>
+
+  export type ReminderDeliverySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    localDate?: boolean
+    sentAt?: boolean
+    user?: boolean | userDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reminderDelivery"]>
+
+  export type ReminderDeliverySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    localDate?: boolean
+    sentAt?: boolean
+    user?: boolean | userDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reminderDelivery"]>
+
+  export type ReminderDeliverySelectScalar = {
+    id?: boolean
+    userId?: boolean
+    localDate?: boolean
+    sentAt?: boolean
+  }
+
+  export type ReminderDeliveryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "localDate" | "sentAt", ExtArgs["result"]["reminderDelivery"]>
+  export type ReminderDeliveryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | userDefaultArgs<ExtArgs>
+  }
+  export type ReminderDeliveryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | userDefaultArgs<ExtArgs>
+  }
+  export type ReminderDeliveryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | userDefaultArgs<ExtArgs>
+  }
+
+  export type $ReminderDeliveryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ReminderDelivery"
+    objects: {
+      user: Prisma.$userPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      localDate: string
+      sentAt: Date
+    }, ExtArgs["result"]["reminderDelivery"]>
+    composites: {}
+  }
+
+  type ReminderDeliveryGetPayload<S extends boolean | null | undefined | ReminderDeliveryDefaultArgs> = $Result.GetResult<Prisma.$ReminderDeliveryPayload, S>
+
+  type ReminderDeliveryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ReminderDeliveryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ReminderDeliveryCountAggregateInputType | true
+    }
+
+  export interface ReminderDeliveryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ReminderDelivery'], meta: { name: 'ReminderDelivery' } }
+    /**
+     * Find zero or one ReminderDelivery that matches the filter.
+     * @param {ReminderDeliveryFindUniqueArgs} args - Arguments to find a ReminderDelivery
+     * @example
+     * // Get one ReminderDelivery
+     * const reminderDelivery = await prisma.reminderDelivery.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ReminderDeliveryFindUniqueArgs>(args: SelectSubset<T, ReminderDeliveryFindUniqueArgs<ExtArgs>>): Prisma__ReminderDeliveryClient<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ReminderDelivery that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ReminderDeliveryFindUniqueOrThrowArgs} args - Arguments to find a ReminderDelivery
+     * @example
+     * // Get one ReminderDelivery
+     * const reminderDelivery = await prisma.reminderDelivery.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ReminderDeliveryFindUniqueOrThrowArgs>(args: SelectSubset<T, ReminderDeliveryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ReminderDeliveryClient<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReminderDelivery that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReminderDeliveryFindFirstArgs} args - Arguments to find a ReminderDelivery
+     * @example
+     * // Get one ReminderDelivery
+     * const reminderDelivery = await prisma.reminderDelivery.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ReminderDeliveryFindFirstArgs>(args?: SelectSubset<T, ReminderDeliveryFindFirstArgs<ExtArgs>>): Prisma__ReminderDeliveryClient<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReminderDelivery that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReminderDeliveryFindFirstOrThrowArgs} args - Arguments to find a ReminderDelivery
+     * @example
+     * // Get one ReminderDelivery
+     * const reminderDelivery = await prisma.reminderDelivery.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ReminderDeliveryFindFirstOrThrowArgs>(args?: SelectSubset<T, ReminderDeliveryFindFirstOrThrowArgs<ExtArgs>>): Prisma__ReminderDeliveryClient<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ReminderDeliveries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReminderDeliveryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ReminderDeliveries
+     * const reminderDeliveries = await prisma.reminderDelivery.findMany()
+     * 
+     * // Get first 10 ReminderDeliveries
+     * const reminderDeliveries = await prisma.reminderDelivery.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const reminderDeliveryWithIdOnly = await prisma.reminderDelivery.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ReminderDeliveryFindManyArgs>(args?: SelectSubset<T, ReminderDeliveryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ReminderDelivery.
+     * @param {ReminderDeliveryCreateArgs} args - Arguments to create a ReminderDelivery.
+     * @example
+     * // Create one ReminderDelivery
+     * const ReminderDelivery = await prisma.reminderDelivery.create({
+     *   data: {
+     *     // ... data to create a ReminderDelivery
+     *   }
+     * })
+     * 
+     */
+    create<T extends ReminderDeliveryCreateArgs>(args: SelectSubset<T, ReminderDeliveryCreateArgs<ExtArgs>>): Prisma__ReminderDeliveryClient<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ReminderDeliveries.
+     * @param {ReminderDeliveryCreateManyArgs} args - Arguments to create many ReminderDeliveries.
+     * @example
+     * // Create many ReminderDeliveries
+     * const reminderDelivery = await prisma.reminderDelivery.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ReminderDeliveryCreateManyArgs>(args?: SelectSubset<T, ReminderDeliveryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ReminderDeliveries and returns the data saved in the database.
+     * @param {ReminderDeliveryCreateManyAndReturnArgs} args - Arguments to create many ReminderDeliveries.
+     * @example
+     * // Create many ReminderDeliveries
+     * const reminderDelivery = await prisma.reminderDelivery.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ReminderDeliveries and only return the `id`
+     * const reminderDeliveryWithIdOnly = await prisma.reminderDelivery.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ReminderDeliveryCreateManyAndReturnArgs>(args?: SelectSubset<T, ReminderDeliveryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ReminderDelivery.
+     * @param {ReminderDeliveryDeleteArgs} args - Arguments to delete one ReminderDelivery.
+     * @example
+     * // Delete one ReminderDelivery
+     * const ReminderDelivery = await prisma.reminderDelivery.delete({
+     *   where: {
+     *     // ... filter to delete one ReminderDelivery
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ReminderDeliveryDeleteArgs>(args: SelectSubset<T, ReminderDeliveryDeleteArgs<ExtArgs>>): Prisma__ReminderDeliveryClient<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ReminderDelivery.
+     * @param {ReminderDeliveryUpdateArgs} args - Arguments to update one ReminderDelivery.
+     * @example
+     * // Update one ReminderDelivery
+     * const reminderDelivery = await prisma.reminderDelivery.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ReminderDeliveryUpdateArgs>(args: SelectSubset<T, ReminderDeliveryUpdateArgs<ExtArgs>>): Prisma__ReminderDeliveryClient<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ReminderDeliveries.
+     * @param {ReminderDeliveryDeleteManyArgs} args - Arguments to filter ReminderDeliveries to delete.
+     * @example
+     * // Delete a few ReminderDeliveries
+     * const { count } = await prisma.reminderDelivery.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ReminderDeliveryDeleteManyArgs>(args?: SelectSubset<T, ReminderDeliveryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReminderDeliveries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReminderDeliveryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ReminderDeliveries
+     * const reminderDelivery = await prisma.reminderDelivery.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ReminderDeliveryUpdateManyArgs>(args: SelectSubset<T, ReminderDeliveryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReminderDeliveries and returns the data updated in the database.
+     * @param {ReminderDeliveryUpdateManyAndReturnArgs} args - Arguments to update many ReminderDeliveries.
+     * @example
+     * // Update many ReminderDeliveries
+     * const reminderDelivery = await prisma.reminderDelivery.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ReminderDeliveries and only return the `id`
+     * const reminderDeliveryWithIdOnly = await prisma.reminderDelivery.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ReminderDeliveryUpdateManyAndReturnArgs>(args: SelectSubset<T, ReminderDeliveryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ReminderDelivery.
+     * @param {ReminderDeliveryUpsertArgs} args - Arguments to update or create a ReminderDelivery.
+     * @example
+     * // Update or create a ReminderDelivery
+     * const reminderDelivery = await prisma.reminderDelivery.upsert({
+     *   create: {
+     *     // ... data to create a ReminderDelivery
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ReminderDelivery we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ReminderDeliveryUpsertArgs>(args: SelectSubset<T, ReminderDeliveryUpsertArgs<ExtArgs>>): Prisma__ReminderDeliveryClient<$Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ReminderDeliveries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReminderDeliveryCountArgs} args - Arguments to filter ReminderDeliveries to count.
+     * @example
+     * // Count the number of ReminderDeliveries
+     * const count = await prisma.reminderDelivery.count({
+     *   where: {
+     *     // ... the filter for the ReminderDeliveries we want to count
+     *   }
+     * })
+    **/
+    count<T extends ReminderDeliveryCountArgs>(
+      args?: Subset<T, ReminderDeliveryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ReminderDeliveryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ReminderDelivery.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReminderDeliveryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ReminderDeliveryAggregateArgs>(args: Subset<T, ReminderDeliveryAggregateArgs>): Prisma.PrismaPromise<GetReminderDeliveryAggregateType<T>>
+
+    /**
+     * Group by ReminderDelivery.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReminderDeliveryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ReminderDeliveryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ReminderDeliveryGroupByArgs['orderBy'] }
+        : { orderBy?: ReminderDeliveryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ReminderDeliveryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetReminderDeliveryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ReminderDelivery model
+   */
+  readonly fields: ReminderDeliveryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ReminderDelivery.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ReminderDeliveryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends userDefaultArgs<ExtArgs> = {}>(args?: Subset<T, userDefaultArgs<ExtArgs>>): Prisma__userClient<$Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ReminderDelivery model
+   */
+  interface ReminderDeliveryFieldRefs {
+    readonly id: FieldRef<"ReminderDelivery", 'String'>
+    readonly userId: FieldRef<"ReminderDelivery", 'String'>
+    readonly localDate: FieldRef<"ReminderDelivery", 'String'>
+    readonly sentAt: FieldRef<"ReminderDelivery", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ReminderDelivery findUnique
+   */
+  export type ReminderDeliveryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which ReminderDelivery to fetch.
+     */
+    where: ReminderDeliveryWhereUniqueInput
+  }
+
+  /**
+   * ReminderDelivery findUniqueOrThrow
+   */
+  export type ReminderDeliveryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which ReminderDelivery to fetch.
+     */
+    where: ReminderDeliveryWhereUniqueInput
+  }
+
+  /**
+   * ReminderDelivery findFirst
+   */
+  export type ReminderDeliveryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which ReminderDelivery to fetch.
+     */
+    where?: ReminderDeliveryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReminderDeliveries to fetch.
+     */
+    orderBy?: ReminderDeliveryOrderByWithRelationInput | ReminderDeliveryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReminderDeliveries.
+     */
+    cursor?: ReminderDeliveryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReminderDeliveries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReminderDeliveries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReminderDeliveries.
+     */
+    distinct?: ReminderDeliveryScalarFieldEnum | ReminderDeliveryScalarFieldEnum[]
+  }
+
+  /**
+   * ReminderDelivery findFirstOrThrow
+   */
+  export type ReminderDeliveryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which ReminderDelivery to fetch.
+     */
+    where?: ReminderDeliveryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReminderDeliveries to fetch.
+     */
+    orderBy?: ReminderDeliveryOrderByWithRelationInput | ReminderDeliveryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReminderDeliveries.
+     */
+    cursor?: ReminderDeliveryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReminderDeliveries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReminderDeliveries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReminderDeliveries.
+     */
+    distinct?: ReminderDeliveryScalarFieldEnum | ReminderDeliveryScalarFieldEnum[]
+  }
+
+  /**
+   * ReminderDelivery findMany
+   */
+  export type ReminderDeliveryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which ReminderDeliveries to fetch.
+     */
+    where?: ReminderDeliveryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReminderDeliveries to fetch.
+     */
+    orderBy?: ReminderDeliveryOrderByWithRelationInput | ReminderDeliveryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ReminderDeliveries.
+     */
+    cursor?: ReminderDeliveryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReminderDeliveries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReminderDeliveries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReminderDeliveries.
+     */
+    distinct?: ReminderDeliveryScalarFieldEnum | ReminderDeliveryScalarFieldEnum[]
+  }
+
+  /**
+   * ReminderDelivery create
+   */
+  export type ReminderDeliveryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ReminderDelivery.
+     */
+    data: XOR<ReminderDeliveryCreateInput, ReminderDeliveryUncheckedCreateInput>
+  }
+
+  /**
+   * ReminderDelivery createMany
+   */
+  export type ReminderDeliveryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ReminderDeliveries.
+     */
+    data: ReminderDeliveryCreateManyInput | ReminderDeliveryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReminderDelivery createManyAndReturn
+   */
+  export type ReminderDeliveryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * The data used to create many ReminderDeliveries.
+     */
+    data: ReminderDeliveryCreateManyInput | ReminderDeliveryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReminderDelivery update
+   */
+  export type ReminderDeliveryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ReminderDelivery.
+     */
+    data: XOR<ReminderDeliveryUpdateInput, ReminderDeliveryUncheckedUpdateInput>
+    /**
+     * Choose, which ReminderDelivery to update.
+     */
+    where: ReminderDeliveryWhereUniqueInput
+  }
+
+  /**
+   * ReminderDelivery updateMany
+   */
+  export type ReminderDeliveryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ReminderDeliveries.
+     */
+    data: XOR<ReminderDeliveryUpdateManyMutationInput, ReminderDeliveryUncheckedUpdateManyInput>
+    /**
+     * Filter which ReminderDeliveries to update
+     */
+    where?: ReminderDeliveryWhereInput
+    /**
+     * Limit how many ReminderDeliveries to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReminderDelivery updateManyAndReturn
+   */
+  export type ReminderDeliveryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * The data used to update ReminderDeliveries.
+     */
+    data: XOR<ReminderDeliveryUpdateManyMutationInput, ReminderDeliveryUncheckedUpdateManyInput>
+    /**
+     * Filter which ReminderDeliveries to update
+     */
+    where?: ReminderDeliveryWhereInput
+    /**
+     * Limit how many ReminderDeliveries to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReminderDelivery upsert
+   */
+  export type ReminderDeliveryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ReminderDelivery to update in case it exists.
+     */
+    where: ReminderDeliveryWhereUniqueInput
+    /**
+     * In case the ReminderDelivery found by the `where` argument doesn't exist, create a new ReminderDelivery with this data.
+     */
+    create: XOR<ReminderDeliveryCreateInput, ReminderDeliveryUncheckedCreateInput>
+    /**
+     * In case the ReminderDelivery was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ReminderDeliveryUpdateInput, ReminderDeliveryUncheckedUpdateInput>
+  }
+
+  /**
+   * ReminderDelivery delete
+   */
+  export type ReminderDeliveryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter which ReminderDelivery to delete.
+     */
+    where: ReminderDeliveryWhereUniqueInput
+  }
+
+  /**
+   * ReminderDelivery deleteMany
+   */
+  export type ReminderDeliveryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReminderDeliveries to delete
+     */
+    where?: ReminderDeliveryWhereInput
+    /**
+     * Limit how many ReminderDeliveries to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReminderDelivery without action
+   */
+  export type ReminderDeliveryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReminderDelivery
+     */
+    select?: ReminderDeliverySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReminderDelivery
+     */
+    omit?: ReminderDeliveryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReminderDeliveryInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model SsoProvider
    */
 
@@ -8953,43 +10174,43 @@ export namespace Prisma {
     where?: SsoProviderWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of SsoProviders to fetch.
      */
     orderBy?: SsoProviderOrderByWithRelationInput | SsoProviderOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: SsoProviderWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` SsoProviders from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` SsoProviders.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned SsoProviders
     **/
     _count?: true | SsoProviderCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: SsoProviderMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: SsoProviderMaxAggregateInputType
@@ -9165,13 +10386,13 @@ export namespace Prisma {
      * @example
      * // Get all SsoProviders
      * const ssoProviders = await prisma.ssoProvider.findMany()
-     *
+     * 
      * // Get first 10 SsoProviders
      * const ssoProviders = await prisma.ssoProvider.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const ssoProviderWithIdOnly = await prisma.ssoProvider.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends SsoProviderFindManyArgs>(args?: SelectSubset<T, SsoProviderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SsoProviderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -9185,7 +10406,7 @@ export namespace Prisma {
      *     // ... data to create a SsoProvider
      *   }
      * })
-     *
+     * 
      */
     create<T extends SsoProviderCreateArgs>(args: SelectSubset<T, SsoProviderCreateArgs<ExtArgs>>): Prisma__SsoProviderClient<$Result.GetResult<Prisma.$SsoProviderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9199,7 +10420,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends SsoProviderCreateManyArgs>(args?: SelectSubset<T, SsoProviderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9213,7 +10434,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many SsoProviders and only return the `id`
      * const ssoProviderWithIdOnly = await prisma.ssoProvider.createManyAndReturn({
      *   select: { id: true },
@@ -9223,7 +10444,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends SsoProviderCreateManyAndReturnArgs>(args?: SelectSubset<T, SsoProviderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SsoProviderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -9237,7 +10458,7 @@ export namespace Prisma {
      *     // ... filter to delete one SsoProvider
      *   }
      * })
-     *
+     * 
      */
     delete<T extends SsoProviderDeleteArgs>(args: SelectSubset<T, SsoProviderDeleteArgs<ExtArgs>>): Prisma__SsoProviderClient<$Result.GetResult<Prisma.$SsoProviderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9254,7 +10475,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends SsoProviderUpdateArgs>(args: SelectSubset<T, SsoProviderUpdateArgs<ExtArgs>>): Prisma__SsoProviderClient<$Result.GetResult<Prisma.$SsoProviderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9268,7 +10489,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends SsoProviderDeleteManyArgs>(args?: SelectSubset<T, SsoProviderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9287,7 +10508,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends SsoProviderUpdateManyArgs>(args: SelectSubset<T, SsoProviderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9304,7 +10525,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more SsoProviders and only return the `id`
      * const ssoProviderWithIdOnly = await prisma.ssoProvider.updateManyAndReturn({
      *   select: { id: true },
@@ -9317,7 +10538,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends SsoProviderUpdateManyAndReturnArgs>(args: SelectSubset<T, SsoProviderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SsoProviderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -9406,7 +10627,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends SsoProviderGroupByArgs,
@@ -9515,7 +10736,7 @@ export namespace Prisma {
     readonly clientId: FieldRef<"SsoProvider", 'String'>
     readonly clientSecret: FieldRef<"SsoProvider", 'String'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -9572,31 +10793,31 @@ export namespace Prisma {
     where?: SsoProviderWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of SsoProviders to fetch.
      */
     orderBy?: SsoProviderOrderByWithRelationInput | SsoProviderOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for SsoProviders.
      */
     cursor?: SsoProviderWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` SsoProviders from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` SsoProviders.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of SsoProviders.
      */
     distinct?: SsoProviderScalarFieldEnum | SsoProviderScalarFieldEnum[]
@@ -9620,31 +10841,31 @@ export namespace Prisma {
     where?: SsoProviderWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of SsoProviders to fetch.
      */
     orderBy?: SsoProviderOrderByWithRelationInput | SsoProviderOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for SsoProviders.
      */
     cursor?: SsoProviderWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` SsoProviders from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` SsoProviders.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of SsoProviders.
      */
     distinct?: SsoProviderScalarFieldEnum | SsoProviderScalarFieldEnum[]
@@ -9668,31 +10889,31 @@ export namespace Prisma {
     where?: SsoProviderWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of SsoProviders to fetch.
      */
     orderBy?: SsoProviderOrderByWithRelationInput | SsoProviderOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing SsoProviders.
      */
     cursor?: SsoProviderWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` SsoProviders from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` SsoProviders.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of SsoProviders.
      */
     distinct?: SsoProviderScalarFieldEnum | SsoProviderScalarFieldEnum[]
@@ -9987,55 +11208,55 @@ export namespace Prisma {
     where?: InviteCodeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of InviteCodes to fetch.
      */
     orderBy?: InviteCodeOrderByWithRelationInput | InviteCodeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: InviteCodeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` InviteCodes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` InviteCodes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned InviteCodes
     **/
     _count?: true | InviteCodeCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: InviteCodeAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: InviteCodeSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: InviteCodeMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: InviteCodeMaxAggregateInputType
@@ -10227,13 +11448,13 @@ export namespace Prisma {
      * @example
      * // Get all InviteCodes
      * const inviteCodes = await prisma.inviteCode.findMany()
-     *
+     * 
      * // Get first 10 InviteCodes
      * const inviteCodes = await prisma.inviteCode.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const inviteCodeWithIdOnly = await prisma.inviteCode.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends InviteCodeFindManyArgs>(args?: SelectSubset<T, InviteCodeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InviteCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -10247,7 +11468,7 @@ export namespace Prisma {
      *     // ... data to create a InviteCode
      *   }
      * })
-     *
+     * 
      */
     create<T extends InviteCodeCreateArgs>(args: SelectSubset<T, InviteCodeCreateArgs<ExtArgs>>): Prisma__InviteCodeClient<$Result.GetResult<Prisma.$InviteCodePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10261,7 +11482,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends InviteCodeCreateManyArgs>(args?: SelectSubset<T, InviteCodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10275,7 +11496,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many InviteCodes and only return the `id`
      * const inviteCodeWithIdOnly = await prisma.inviteCode.createManyAndReturn({
      *   select: { id: true },
@@ -10285,7 +11506,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends InviteCodeCreateManyAndReturnArgs>(args?: SelectSubset<T, InviteCodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InviteCodePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -10299,7 +11520,7 @@ export namespace Prisma {
      *     // ... filter to delete one InviteCode
      *   }
      * })
-     *
+     * 
      */
     delete<T extends InviteCodeDeleteArgs>(args: SelectSubset<T, InviteCodeDeleteArgs<ExtArgs>>): Prisma__InviteCodeClient<$Result.GetResult<Prisma.$InviteCodePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10316,7 +11537,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends InviteCodeUpdateArgs>(args: SelectSubset<T, InviteCodeUpdateArgs<ExtArgs>>): Prisma__InviteCodeClient<$Result.GetResult<Prisma.$InviteCodePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10330,7 +11551,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends InviteCodeDeleteManyArgs>(args?: SelectSubset<T, InviteCodeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10349,7 +11570,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends InviteCodeUpdateManyArgs>(args: SelectSubset<T, InviteCodeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10366,7 +11587,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more InviteCodes and only return the `id`
      * const inviteCodeWithIdOnly = await prisma.inviteCode.updateManyAndReturn({
      *   select: { id: true },
@@ -10379,7 +11600,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends InviteCodeUpdateManyAndReturnArgs>(args: SelectSubset<T, InviteCodeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InviteCodePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -10468,7 +11689,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends InviteCodeGroupByArgs,
@@ -10579,7 +11800,7 @@ export namespace Prisma {
     readonly createdBy: FieldRef<"InviteCode", 'String'>
     readonly active: FieldRef<"InviteCode", 'Boolean'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -10636,31 +11857,31 @@ export namespace Prisma {
     where?: InviteCodeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of InviteCodes to fetch.
      */
     orderBy?: InviteCodeOrderByWithRelationInput | InviteCodeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for InviteCodes.
      */
     cursor?: InviteCodeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` InviteCodes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` InviteCodes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of InviteCodes.
      */
     distinct?: InviteCodeScalarFieldEnum | InviteCodeScalarFieldEnum[]
@@ -10684,31 +11905,31 @@ export namespace Prisma {
     where?: InviteCodeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of InviteCodes to fetch.
      */
     orderBy?: InviteCodeOrderByWithRelationInput | InviteCodeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for InviteCodes.
      */
     cursor?: InviteCodeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` InviteCodes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` InviteCodes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of InviteCodes.
      */
     distinct?: InviteCodeScalarFieldEnum | InviteCodeScalarFieldEnum[]
@@ -10732,31 +11953,31 @@ export namespace Prisma {
     where?: InviteCodeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of InviteCodes to fetch.
      */
     orderBy?: InviteCodeOrderByWithRelationInput | InviteCodeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing InviteCodes.
      */
     cursor?: InviteCodeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` InviteCodes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` InviteCodes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of InviteCodes.
      */
     distinct?: InviteCodeScalarFieldEnum | InviteCodeScalarFieldEnum[]
@@ -10999,43 +12220,43 @@ export namespace Prisma {
     where?: AppSettingWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AppSettings to fetch.
      */
     orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: AppSettingWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AppSettings from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AppSettings.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned AppSettings
     **/
     _count?: true | AppSettingCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AppSettingMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: AppSettingMaxAggregateInputType
@@ -11193,13 +12414,13 @@ export namespace Prisma {
      * @example
      * // Get all AppSettings
      * const appSettings = await prisma.appSetting.findMany()
-     *
+     * 
      * // Get first 10 AppSettings
      * const appSettings = await prisma.appSetting.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `key`
      * const appSettingWithKeyOnly = await prisma.appSetting.findMany({ select: { key: true } })
-     *
+     * 
      */
     findMany<T extends AppSettingFindManyArgs>(args?: SelectSubset<T, AppSettingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -11213,7 +12434,7 @@ export namespace Prisma {
      *     // ... data to create a AppSetting
      *   }
      * })
-     *
+     * 
      */
     create<T extends AppSettingCreateArgs>(args: SelectSubset<T, AppSettingCreateArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11227,7 +12448,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends AppSettingCreateManyArgs>(args?: SelectSubset<T, AppSettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11241,7 +12462,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many AppSettings and only return the `key`
      * const appSettingWithKeyOnly = await prisma.appSetting.createManyAndReturn({
      *   select: { key: true },
@@ -11251,7 +12472,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends AppSettingCreateManyAndReturnArgs>(args?: SelectSubset<T, AppSettingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -11265,7 +12486,7 @@ export namespace Prisma {
      *     // ... filter to delete one AppSetting
      *   }
      * })
-     *
+     * 
      */
     delete<T extends AppSettingDeleteArgs>(args: SelectSubset<T, AppSettingDeleteArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11282,7 +12503,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends AppSettingUpdateArgs>(args: SelectSubset<T, AppSettingUpdateArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11296,7 +12517,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends AppSettingDeleteManyArgs>(args?: SelectSubset<T, AppSettingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11315,7 +12536,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends AppSettingUpdateManyArgs>(args: SelectSubset<T, AppSettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11332,7 +12553,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more AppSettings and only return the `key`
      * const appSettingWithKeyOnly = await prisma.appSetting.updateManyAndReturn({
      *   select: { key: true },
@@ -11345,7 +12566,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends AppSettingUpdateManyAndReturnArgs>(args: SelectSubset<T, AppSettingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -11434,7 +12655,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends AppSettingGroupByArgs,
@@ -11540,7 +12761,7 @@ export namespace Prisma {
     readonly key: FieldRef<"AppSetting", 'String'>
     readonly value: FieldRef<"AppSetting", 'String'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -11597,31 +12818,31 @@ export namespace Prisma {
     where?: AppSettingWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AppSettings to fetch.
      */
     orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for AppSettings.
      */
     cursor?: AppSettingWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AppSettings from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AppSettings.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AppSettings.
      */
     distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
@@ -11645,31 +12866,31 @@ export namespace Prisma {
     where?: AppSettingWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AppSettings to fetch.
      */
     orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for AppSettings.
      */
     cursor?: AppSettingWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AppSettings from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AppSettings.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AppSettings.
      */
     distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
@@ -11693,31 +12914,31 @@ export namespace Prisma {
     where?: AppSettingWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AppSettings to fetch.
      */
     orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing AppSettings.
      */
     cursor?: AppSettingWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AppSettings from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AppSettings.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AppSettings.
      */
     distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
@@ -11978,43 +13199,43 @@ export namespace Prisma {
     where?: InviteConsumptionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of InviteConsumptions to fetch.
      */
     orderBy?: InviteConsumptionOrderByWithRelationInput | InviteConsumptionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: InviteConsumptionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` InviteConsumptions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` InviteConsumptions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned InviteConsumptions
     **/
     _count?: true | InviteConsumptionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: InviteConsumptionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: InviteConsumptionMaxAggregateInputType
@@ -12190,13 +13411,13 @@ export namespace Prisma {
      * @example
      * // Get all InviteConsumptions
      * const inviteConsumptions = await prisma.inviteConsumption.findMany()
-     *
+     * 
      * // Get first 10 InviteConsumptions
      * const inviteConsumptions = await prisma.inviteConsumption.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const inviteConsumptionWithIdOnly = await prisma.inviteConsumption.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends InviteConsumptionFindManyArgs>(args?: SelectSubset<T, InviteConsumptionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InviteConsumptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -12210,7 +13431,7 @@ export namespace Prisma {
      *     // ... data to create a InviteConsumption
      *   }
      * })
-     *
+     * 
      */
     create<T extends InviteConsumptionCreateArgs>(args: SelectSubset<T, InviteConsumptionCreateArgs<ExtArgs>>): Prisma__InviteConsumptionClient<$Result.GetResult<Prisma.$InviteConsumptionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12224,7 +13445,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends InviteConsumptionCreateManyArgs>(args?: SelectSubset<T, InviteConsumptionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12238,7 +13459,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many InviteConsumptions and only return the `id`
      * const inviteConsumptionWithIdOnly = await prisma.inviteConsumption.createManyAndReturn({
      *   select: { id: true },
@@ -12248,7 +13469,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends InviteConsumptionCreateManyAndReturnArgs>(args?: SelectSubset<T, InviteConsumptionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InviteConsumptionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -12262,7 +13483,7 @@ export namespace Prisma {
      *     // ... filter to delete one InviteConsumption
      *   }
      * })
-     *
+     * 
      */
     delete<T extends InviteConsumptionDeleteArgs>(args: SelectSubset<T, InviteConsumptionDeleteArgs<ExtArgs>>): Prisma__InviteConsumptionClient<$Result.GetResult<Prisma.$InviteConsumptionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12279,7 +13500,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends InviteConsumptionUpdateArgs>(args: SelectSubset<T, InviteConsumptionUpdateArgs<ExtArgs>>): Prisma__InviteConsumptionClient<$Result.GetResult<Prisma.$InviteConsumptionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12293,7 +13514,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends InviteConsumptionDeleteManyArgs>(args?: SelectSubset<T, InviteConsumptionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12312,7 +13533,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends InviteConsumptionUpdateManyArgs>(args: SelectSubset<T, InviteConsumptionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12329,7 +13550,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more InviteConsumptions and only return the `id`
      * const inviteConsumptionWithIdOnly = await prisma.inviteConsumption.updateManyAndReturn({
      *   select: { id: true },
@@ -12342,7 +13563,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends InviteConsumptionUpdateManyAndReturnArgs>(args: SelectSubset<T, InviteConsumptionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InviteConsumptionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -12431,7 +13652,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends InviteConsumptionGroupByArgs,
@@ -12540,7 +13761,7 @@ export namespace Prisma {
     readonly expiresAt: FieldRef<"InviteConsumption", 'DateTime'>
     readonly createdAt: FieldRef<"InviteConsumption", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -12597,31 +13818,31 @@ export namespace Prisma {
     where?: InviteConsumptionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of InviteConsumptions to fetch.
      */
     orderBy?: InviteConsumptionOrderByWithRelationInput | InviteConsumptionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for InviteConsumptions.
      */
     cursor?: InviteConsumptionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` InviteConsumptions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` InviteConsumptions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of InviteConsumptions.
      */
     distinct?: InviteConsumptionScalarFieldEnum | InviteConsumptionScalarFieldEnum[]
@@ -12645,31 +13866,31 @@ export namespace Prisma {
     where?: InviteConsumptionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of InviteConsumptions to fetch.
      */
     orderBy?: InviteConsumptionOrderByWithRelationInput | InviteConsumptionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for InviteConsumptions.
      */
     cursor?: InviteConsumptionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` InviteConsumptions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` InviteConsumptions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of InviteConsumptions.
      */
     distinct?: InviteConsumptionScalarFieldEnum | InviteConsumptionScalarFieldEnum[]
@@ -12693,31 +13914,31 @@ export namespace Prisma {
     where?: InviteConsumptionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of InviteConsumptions to fetch.
      */
     orderBy?: InviteConsumptionOrderByWithRelationInput | InviteConsumptionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing InviteConsumptions.
      */
     cursor?: InviteConsumptionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` InviteConsumptions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` InviteConsumptions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of InviteConsumptions.
      */
     distinct?: InviteConsumptionScalarFieldEnum | InviteConsumptionScalarFieldEnum[]
@@ -12988,55 +14209,55 @@ export namespace Prisma {
     where?: ApiRateLimitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ApiRateLimits to fetch.
      */
     orderBy?: ApiRateLimitOrderByWithRelationInput | ApiRateLimitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: ApiRateLimitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ApiRateLimits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ApiRateLimits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned ApiRateLimits
     **/
     _count?: true | ApiRateLimitCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: ApiRateLimitAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: ApiRateLimitSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: ApiRateLimitMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: ApiRateLimitMaxAggregateInputType
@@ -13204,13 +14425,13 @@ export namespace Prisma {
      * @example
      * // Get all ApiRateLimits
      * const apiRateLimits = await prisma.apiRateLimit.findMany()
-     *
+     * 
      * // Get first 10 ApiRateLimits
      * const apiRateLimits = await prisma.apiRateLimit.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `key`
      * const apiRateLimitWithKeyOnly = await prisma.apiRateLimit.findMany({ select: { key: true } })
-     *
+     * 
      */
     findMany<T extends ApiRateLimitFindManyArgs>(args?: SelectSubset<T, ApiRateLimitFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApiRateLimitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -13224,7 +14445,7 @@ export namespace Prisma {
      *     // ... data to create a ApiRateLimit
      *   }
      * })
-     *
+     * 
      */
     create<T extends ApiRateLimitCreateArgs>(args: SelectSubset<T, ApiRateLimitCreateArgs<ExtArgs>>): Prisma__ApiRateLimitClient<$Result.GetResult<Prisma.$ApiRateLimitPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13238,7 +14459,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends ApiRateLimitCreateManyArgs>(args?: SelectSubset<T, ApiRateLimitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13252,7 +14473,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many ApiRateLimits and only return the `key`
      * const apiRateLimitWithKeyOnly = await prisma.apiRateLimit.createManyAndReturn({
      *   select: { key: true },
@@ -13262,7 +14483,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends ApiRateLimitCreateManyAndReturnArgs>(args?: SelectSubset<T, ApiRateLimitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApiRateLimitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -13276,7 +14497,7 @@ export namespace Prisma {
      *     // ... filter to delete one ApiRateLimit
      *   }
      * })
-     *
+     * 
      */
     delete<T extends ApiRateLimitDeleteArgs>(args: SelectSubset<T, ApiRateLimitDeleteArgs<ExtArgs>>): Prisma__ApiRateLimitClient<$Result.GetResult<Prisma.$ApiRateLimitPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13293,7 +14514,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends ApiRateLimitUpdateArgs>(args: SelectSubset<T, ApiRateLimitUpdateArgs<ExtArgs>>): Prisma__ApiRateLimitClient<$Result.GetResult<Prisma.$ApiRateLimitPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13307,7 +14528,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends ApiRateLimitDeleteManyArgs>(args?: SelectSubset<T, ApiRateLimitDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13326,7 +14547,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends ApiRateLimitUpdateManyArgs>(args: SelectSubset<T, ApiRateLimitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13343,7 +14564,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more ApiRateLimits and only return the `key`
      * const apiRateLimitWithKeyOnly = await prisma.apiRateLimit.updateManyAndReturn({
      *   select: { key: true },
@@ -13356,7 +14577,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends ApiRateLimitUpdateManyAndReturnArgs>(args: SelectSubset<T, ApiRateLimitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApiRateLimitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -13445,7 +14666,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends ApiRateLimitGroupByArgs,
@@ -13552,7 +14773,7 @@ export namespace Prisma {
     readonly count: FieldRef<"ApiRateLimit", 'Int'>
     readonly resetAt: FieldRef<"ApiRateLimit", 'BigInt'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -13609,31 +14830,31 @@ export namespace Prisma {
     where?: ApiRateLimitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ApiRateLimits to fetch.
      */
     orderBy?: ApiRateLimitOrderByWithRelationInput | ApiRateLimitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for ApiRateLimits.
      */
     cursor?: ApiRateLimitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ApiRateLimits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ApiRateLimits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of ApiRateLimits.
      */
     distinct?: ApiRateLimitScalarFieldEnum | ApiRateLimitScalarFieldEnum[]
@@ -13657,31 +14878,31 @@ export namespace Prisma {
     where?: ApiRateLimitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ApiRateLimits to fetch.
      */
     orderBy?: ApiRateLimitOrderByWithRelationInput | ApiRateLimitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for ApiRateLimits.
      */
     cursor?: ApiRateLimitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ApiRateLimits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ApiRateLimits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of ApiRateLimits.
      */
     distinct?: ApiRateLimitScalarFieldEnum | ApiRateLimitScalarFieldEnum[]
@@ -13705,31 +14926,31 @@ export namespace Prisma {
     where?: ApiRateLimitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ApiRateLimits to fetch.
      */
     orderBy?: ApiRateLimitOrderByWithRelationInput | ApiRateLimitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing ApiRateLimits.
      */
     cursor?: ApiRateLimitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ApiRateLimits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ApiRateLimits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of ApiRateLimits.
      */
     distinct?: ApiRateLimitScalarFieldEnum | ApiRateLimitScalarFieldEnum[]
@@ -14018,55 +15239,55 @@ export namespace Prisma {
     where?: AchievementWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Achievements to fetch.
      */
     orderBy?: AchievementOrderByWithRelationInput | AchievementOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: AchievementWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Achievements from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Achievements.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned Achievements
     **/
     _count?: true | AchievementCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: AchievementAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: AchievementSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AchievementMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: AchievementMaxAggregateInputType
@@ -14266,13 +15487,13 @@ export namespace Prisma {
      * @example
      * // Get all Achievements
      * const achievements = await prisma.achievement.findMany()
-     *
+     * 
      * // Get first 10 Achievements
      * const achievements = await prisma.achievement.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const achievementWithIdOnly = await prisma.achievement.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends AchievementFindManyArgs>(args?: SelectSubset<T, AchievementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -14286,7 +15507,7 @@ export namespace Prisma {
      *     // ... data to create a Achievement
      *   }
      * })
-     *
+     * 
      */
     create<T extends AchievementCreateArgs>(args: SelectSubset<T, AchievementCreateArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14300,7 +15521,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends AchievementCreateManyArgs>(args?: SelectSubset<T, AchievementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14314,7 +15535,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Achievements and only return the `id`
      * const achievementWithIdOnly = await prisma.achievement.createManyAndReturn({
      *   select: { id: true },
@@ -14324,7 +15545,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends AchievementCreateManyAndReturnArgs>(args?: SelectSubset<T, AchievementCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -14338,7 +15559,7 @@ export namespace Prisma {
      *     // ... filter to delete one Achievement
      *   }
      * })
-     *
+     * 
      */
     delete<T extends AchievementDeleteArgs>(args: SelectSubset<T, AchievementDeleteArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14355,7 +15576,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends AchievementUpdateArgs>(args: SelectSubset<T, AchievementUpdateArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14369,7 +15590,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends AchievementDeleteManyArgs>(args?: SelectSubset<T, AchievementDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14388,7 +15609,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends AchievementUpdateManyArgs>(args: SelectSubset<T, AchievementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14405,7 +15626,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Achievements and only return the `id`
      * const achievementWithIdOnly = await prisma.achievement.updateManyAndReturn({
      *   select: { id: true },
@@ -14418,7 +15639,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends AchievementUpdateManyAndReturnArgs>(args: SelectSubset<T, AchievementUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -14507,7 +15728,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends AchievementGroupByArgs,
@@ -14618,7 +15839,7 @@ export namespace Prisma {
     readonly progress: FieldRef<"Achievement", 'Int'>
     readonly maxProgress: FieldRef<"Achievement", 'Int'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -14687,31 +15908,31 @@ export namespace Prisma {
     where?: AchievementWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Achievements to fetch.
      */
     orderBy?: AchievementOrderByWithRelationInput | AchievementOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Achievements.
      */
     cursor?: AchievementWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Achievements from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Achievements.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Achievements.
      */
     distinct?: AchievementScalarFieldEnum | AchievementScalarFieldEnum[]
@@ -14739,31 +15960,31 @@ export namespace Prisma {
     where?: AchievementWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Achievements to fetch.
      */
     orderBy?: AchievementOrderByWithRelationInput | AchievementOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Achievements.
      */
     cursor?: AchievementWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Achievements from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Achievements.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Achievements.
      */
     distinct?: AchievementScalarFieldEnum | AchievementScalarFieldEnum[]
@@ -14791,31 +16012,31 @@ export namespace Prisma {
     where?: AchievementWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Achievements to fetch.
      */
     orderBy?: AchievementOrderByWithRelationInput | AchievementOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing Achievements.
      */
     cursor?: AchievementWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Achievements from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Achievements.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Achievements.
      */
     distinct?: AchievementScalarFieldEnum | AchievementScalarFieldEnum[]
@@ -15130,6 +16351,7 @@ export namespace Prisma {
     reflection2: 'reflection2',
     reflection3: 'reflection3',
     reflection4: 'reflection4',
+    clientMutationId: 'clientMutationId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -15143,10 +16365,22 @@ export namespace Prisma {
     country: 'country',
     timezone: 'timezone',
     streakGoal: 'streakGoal',
-    onboardingComplete: 'onboardingComplete'
+    onboardingComplete: 'onboardingComplete',
+    remindersEnabled: 'remindersEnabled',
+    reminderHour: 'reminderHour'
   };
 
   export type UserProfileScalarFieldEnum = (typeof UserProfileScalarFieldEnum)[keyof typeof UserProfileScalarFieldEnum]
+
+
+  export const ReminderDeliveryScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    localDate: 'localDate',
+    sentAt: 'sentAt'
+  };
+
+  export type ReminderDeliveryScalarFieldEnum = (typeof ReminderDeliveryScalarFieldEnum)[keyof typeof ReminderDeliveryScalarFieldEnum]
 
 
   export const SsoProviderScalarFieldEnum: {
@@ -15246,91 +16480,91 @@ export namespace Prisma {
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-
+    
 
 
   /**
    * Reference to a field of type 'String[]'
    */
   export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-
+    
 
 
   /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-
+    
 
 
   /**
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'MoodCategory'
    */
   export type EnumMoodCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MoodCategory'>
-
+    
 
 
   /**
    * Reference to a field of type 'MoodCategory[]'
    */
   export type ListEnumMoodCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MoodCategory[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-
+    
 
 
   /**
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-
+    
 
 
   /**
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'BigInt'
    */
   export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
-
+    
 
 
   /**
    * Reference to a field of type 'BigInt[]'
    */
   export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
-
+    
   /**
    * Deep Input Types
    */
@@ -15356,6 +16590,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryListRelationFilter
     achievements?: AchievementListRelationFilter
     profile?: XOR<UserProfileNullableScalarRelationFilter, UserProfileWhereInput> | null
+    reminderDeliveries?: ReminderDeliveryListRelationFilter
   }
 
   export type userOrderByWithRelationInput = {
@@ -15375,6 +16610,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryOrderByRelationAggregateInput
     achievements?: AchievementOrderByRelationAggregateInput
     profile?: UserProfileOrderByWithRelationInput
+    reminderDeliveries?: ReminderDeliveryOrderByRelationAggregateInput
   }
 
   export type userWhereUniqueInput = Prisma.AtLeast<{
@@ -15397,6 +16633,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryListRelationFilter
     achievements?: AchievementListRelationFilter
     profile?: XOR<UserProfileNullableScalarRelationFilter, UserProfileWhereInput> | null
+    reminderDeliveries?: ReminderDeliveryListRelationFilter
   }, "id" | "email">
 
   export type userOrderByWithAggregationInput = {
@@ -15676,6 +16913,7 @@ export namespace Prisma {
     reflection2?: StringNullableFilter<"MoodEntry"> | string | null
     reflection3?: StringNullableFilter<"MoodEntry"> | string | null
     reflection4?: StringNullableFilter<"MoodEntry"> | string | null
+    clientMutationId?: StringNullableFilter<"MoodEntry"> | string | null
     createdAt?: DateTimeFilter<"MoodEntry"> | Date | string
     updatedAt?: DateTimeFilter<"MoodEntry"> | Date | string
     user?: XOR<UserScalarRelationFilter, userWhereInput>
@@ -15699,6 +16937,7 @@ export namespace Prisma {
     reflection2?: SortOrderInput | SortOrder
     reflection3?: SortOrderInput | SortOrder
     reflection4?: SortOrderInput | SortOrder
+    clientMutationId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: userOrderByWithRelationInput
@@ -15706,6 +16945,7 @@ export namespace Prisma {
 
   export type MoodEntryWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    userId_clientMutationId?: MoodEntryUserIdClientMutationIdCompoundUniqueInput
     AND?: MoodEntryWhereInput | MoodEntryWhereInput[]
     OR?: MoodEntryWhereInput[]
     NOT?: MoodEntryWhereInput | MoodEntryWhereInput[]
@@ -15725,10 +16965,11 @@ export namespace Prisma {
     reflection2?: StringNullableFilter<"MoodEntry"> | string | null
     reflection3?: StringNullableFilter<"MoodEntry"> | string | null
     reflection4?: StringNullableFilter<"MoodEntry"> | string | null
+    clientMutationId?: StringNullableFilter<"MoodEntry"> | string | null
     createdAt?: DateTimeFilter<"MoodEntry"> | Date | string
     updatedAt?: DateTimeFilter<"MoodEntry"> | Date | string
     user?: XOR<UserScalarRelationFilter, userWhereInput>
-  }, "id">
+  }, "id" | "userId_clientMutationId">
 
   export type MoodEntryOrderByWithAggregationInput = {
     id?: SortOrder
@@ -15748,6 +16989,7 @@ export namespace Prisma {
     reflection2?: SortOrderInput | SortOrder
     reflection3?: SortOrderInput | SortOrder
     reflection4?: SortOrderInput | SortOrder
+    clientMutationId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: MoodEntryCountOrderByAggregateInput
@@ -15778,6 +17020,7 @@ export namespace Prisma {
     reflection2?: StringNullableWithAggregatesFilter<"MoodEntry"> | string | null
     reflection3?: StringNullableWithAggregatesFilter<"MoodEntry"> | string | null
     reflection4?: StringNullableWithAggregatesFilter<"MoodEntry"> | string | null
+    clientMutationId?: StringNullableWithAggregatesFilter<"MoodEntry"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"MoodEntry"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"MoodEntry"> | Date | string
   }
@@ -15792,6 +17035,8 @@ export namespace Prisma {
     timezone?: StringFilter<"UserProfile"> | string
     streakGoal?: IntFilter<"UserProfile"> | number
     onboardingComplete?: BoolFilter<"UserProfile"> | boolean
+    remindersEnabled?: BoolFilter<"UserProfile"> | boolean
+    reminderHour?: IntFilter<"UserProfile"> | number
     user?: XOR<UserScalarRelationFilter, userWhereInput>
   }
 
@@ -15802,6 +17047,8 @@ export namespace Prisma {
     timezone?: SortOrder
     streakGoal?: SortOrder
     onboardingComplete?: SortOrder
+    remindersEnabled?: SortOrder
+    reminderHour?: SortOrder
     user?: userOrderByWithRelationInput
   }
 
@@ -15815,6 +17062,8 @@ export namespace Prisma {
     timezone?: StringFilter<"UserProfile"> | string
     streakGoal?: IntFilter<"UserProfile"> | number
     onboardingComplete?: BoolFilter<"UserProfile"> | boolean
+    remindersEnabled?: BoolFilter<"UserProfile"> | boolean
+    reminderHour?: IntFilter<"UserProfile"> | number
     user?: XOR<UserScalarRelationFilter, userWhereInput>
   }, "id">
 
@@ -15825,6 +17074,8 @@ export namespace Prisma {
     timezone?: SortOrder
     streakGoal?: SortOrder
     onboardingComplete?: SortOrder
+    remindersEnabled?: SortOrder
+    reminderHour?: SortOrder
     _count?: UserProfileCountOrderByAggregateInput
     _avg?: UserProfileAvgOrderByAggregateInput
     _max?: UserProfileMaxOrderByAggregateInput
@@ -15842,6 +17093,59 @@ export namespace Prisma {
     timezone?: StringWithAggregatesFilter<"UserProfile"> | string
     streakGoal?: IntWithAggregatesFilter<"UserProfile"> | number
     onboardingComplete?: BoolWithAggregatesFilter<"UserProfile"> | boolean
+    remindersEnabled?: BoolWithAggregatesFilter<"UserProfile"> | boolean
+    reminderHour?: IntWithAggregatesFilter<"UserProfile"> | number
+  }
+
+  export type ReminderDeliveryWhereInput = {
+    AND?: ReminderDeliveryWhereInput | ReminderDeliveryWhereInput[]
+    OR?: ReminderDeliveryWhereInput[]
+    NOT?: ReminderDeliveryWhereInput | ReminderDeliveryWhereInput[]
+    id?: StringFilter<"ReminderDelivery"> | string
+    userId?: StringFilter<"ReminderDelivery"> | string
+    localDate?: StringFilter<"ReminderDelivery"> | string
+    sentAt?: DateTimeFilter<"ReminderDelivery"> | Date | string
+    user?: XOR<UserScalarRelationFilter, userWhereInput>
+  }
+
+  export type ReminderDeliveryOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    localDate?: SortOrder
+    sentAt?: SortOrder
+    user?: userOrderByWithRelationInput
+  }
+
+  export type ReminderDeliveryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_localDate?: ReminderDeliveryUserIdLocalDateCompoundUniqueInput
+    AND?: ReminderDeliveryWhereInput | ReminderDeliveryWhereInput[]
+    OR?: ReminderDeliveryWhereInput[]
+    NOT?: ReminderDeliveryWhereInput | ReminderDeliveryWhereInput[]
+    userId?: StringFilter<"ReminderDelivery"> | string
+    localDate?: StringFilter<"ReminderDelivery"> | string
+    sentAt?: DateTimeFilter<"ReminderDelivery"> | Date | string
+    user?: XOR<UserScalarRelationFilter, userWhereInput>
+  }, "id" | "userId_localDate">
+
+  export type ReminderDeliveryOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    localDate?: SortOrder
+    sentAt?: SortOrder
+    _count?: ReminderDeliveryCountOrderByAggregateInput
+    _max?: ReminderDeliveryMaxOrderByAggregateInput
+    _min?: ReminderDeliveryMinOrderByAggregateInput
+  }
+
+  export type ReminderDeliveryScalarWhereWithAggregatesInput = {
+    AND?: ReminderDeliveryScalarWhereWithAggregatesInput | ReminderDeliveryScalarWhereWithAggregatesInput[]
+    OR?: ReminderDeliveryScalarWhereWithAggregatesInput[]
+    NOT?: ReminderDeliveryScalarWhereWithAggregatesInput | ReminderDeliveryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ReminderDelivery"> | string
+    userId?: StringWithAggregatesFilter<"ReminderDelivery"> | string
+    localDate?: StringWithAggregatesFilter<"ReminderDelivery"> | string
+    sentAt?: DateTimeWithAggregatesFilter<"ReminderDelivery"> | Date | string
   }
 
   export type SsoProviderWhereInput = {
@@ -16173,6 +17477,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryCreateNestedManyWithoutUserInput
     achievements?: AchievementCreateNestedManyWithoutUserInput
     profile?: UserProfileCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryCreateNestedManyWithoutUserInput
   }
 
   export type userUncheckedCreateInput = {
@@ -16192,6 +17497,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUncheckedCreateNestedManyWithoutUserInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
     profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type userUpdateInput = {
@@ -16211,6 +17517,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUpdateManyWithoutUserNestedInput
     achievements?: AchievementUpdateManyWithoutUserNestedInput
     profile?: UserProfileUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUpdateManyWithoutUserNestedInput
   }
 
   export type userUncheckedUpdateInput = {
@@ -16230,6 +17537,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUncheckedUpdateManyWithoutUserNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
     profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type userCreateManyInput = {
@@ -16541,6 +17849,7 @@ export namespace Prisma {
     reflection2?: string | null
     reflection3?: string | null
     reflection4?: string | null
+    clientMutationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: userCreateNestedOneWithoutMoodEntriesInput
@@ -16564,6 +17873,7 @@ export namespace Prisma {
     reflection2?: string | null
     reflection3?: string | null
     reflection4?: string | null
+    clientMutationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16585,6 +17895,7 @@ export namespace Prisma {
     reflection2?: NullableStringFieldUpdateOperationsInput | string | null
     reflection3?: NullableStringFieldUpdateOperationsInput | string | null
     reflection4?: NullableStringFieldUpdateOperationsInput | string | null
+    clientMutationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: userUpdateOneRequiredWithoutMoodEntriesNestedInput
@@ -16608,6 +17919,7 @@ export namespace Prisma {
     reflection2?: NullableStringFieldUpdateOperationsInput | string | null
     reflection3?: NullableStringFieldUpdateOperationsInput | string | null
     reflection4?: NullableStringFieldUpdateOperationsInput | string | null
+    clientMutationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16630,6 +17942,7 @@ export namespace Prisma {
     reflection2?: string | null
     reflection3?: string | null
     reflection4?: string | null
+    clientMutationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16651,6 +17964,7 @@ export namespace Prisma {
     reflection2?: NullableStringFieldUpdateOperationsInput | string | null
     reflection3?: NullableStringFieldUpdateOperationsInput | string | null
     reflection4?: NullableStringFieldUpdateOperationsInput | string | null
+    clientMutationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16673,6 +17987,7 @@ export namespace Prisma {
     reflection2?: NullableStringFieldUpdateOperationsInput | string | null
     reflection3?: NullableStringFieldUpdateOperationsInput | string | null
     reflection4?: NullableStringFieldUpdateOperationsInput | string | null
+    clientMutationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16683,6 +17998,8 @@ export namespace Prisma {
     timezone?: string
     streakGoal?: number
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: number
     user: userCreateNestedOneWithoutProfileInput
   }
 
@@ -16693,6 +18010,8 @@ export namespace Prisma {
     timezone?: string
     streakGoal?: number
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: number
   }
 
   export type UserProfileUpdateInput = {
@@ -16701,6 +18020,8 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     streakGoal?: IntFieldUpdateOperationsInput | number
     onboardingComplete?: BoolFieldUpdateOperationsInput | boolean
+    remindersEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderHour?: IntFieldUpdateOperationsInput | number
     user?: userUpdateOneRequiredWithoutProfileNestedInput
   }
 
@@ -16711,6 +18032,8 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     streakGoal?: IntFieldUpdateOperationsInput | number
     onboardingComplete?: BoolFieldUpdateOperationsInput | boolean
+    remindersEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderHour?: IntFieldUpdateOperationsInput | number
   }
 
   export type UserProfileCreateManyInput = {
@@ -16720,6 +18043,8 @@ export namespace Prisma {
     timezone?: string
     streakGoal?: number
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: number
   }
 
   export type UserProfileUpdateManyMutationInput = {
@@ -16728,6 +18053,8 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     streakGoal?: IntFieldUpdateOperationsInput | number
     onboardingComplete?: BoolFieldUpdateOperationsInput | boolean
+    remindersEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderHour?: IntFieldUpdateOperationsInput | number
   }
 
   export type UserProfileUncheckedUpdateManyInput = {
@@ -16737,6 +18064,56 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     streakGoal?: IntFieldUpdateOperationsInput | number
     onboardingComplete?: BoolFieldUpdateOperationsInput | boolean
+    remindersEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderHour?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReminderDeliveryCreateInput = {
+    id?: string
+    localDate: string
+    sentAt?: Date | string
+    user: userCreateNestedOneWithoutReminderDeliveriesInput
+  }
+
+  export type ReminderDeliveryUncheckedCreateInput = {
+    id?: string
+    userId: string
+    localDate: string
+    sentAt?: Date | string
+  }
+
+  export type ReminderDeliveryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    localDate?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: userUpdateOneRequiredWithoutReminderDeliveriesNestedInput
+  }
+
+  export type ReminderDeliveryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    localDate?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReminderDeliveryCreateManyInput = {
+    id?: string
+    userId: string
+    localDate: string
+    sentAt?: Date | string
+  }
+
+  export type ReminderDeliveryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    localDate?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReminderDeliveryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    localDate?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SsoProviderCreateInput = {
@@ -17146,6 +18523,12 @@ export namespace Prisma {
     isNot?: UserProfileWhereInput | null
   }
 
+  export type ReminderDeliveryListRelationFilter = {
+    every?: ReminderDeliveryWhereInput
+    some?: ReminderDeliveryWhereInput
+    none?: ReminderDeliveryWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -17164,6 +18547,10 @@ export namespace Prisma {
   }
 
   export type AchievementOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ReminderDeliveryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -17442,6 +18829,11 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type MoodEntryUserIdClientMutationIdCompoundUniqueInput = {
+    userId: string
+    clientMutationId: string
+  }
+
   export type MoodEntryCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
@@ -17460,6 +18852,7 @@ export namespace Prisma {
     reflection2?: SortOrder
     reflection3?: SortOrder
     reflection4?: SortOrder
+    clientMutationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -17489,6 +18882,7 @@ export namespace Prisma {
     reflection2?: SortOrder
     reflection3?: SortOrder
     reflection4?: SortOrder
+    clientMutationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -17510,6 +18904,7 @@ export namespace Prisma {
     reflection2?: SortOrder
     reflection3?: SortOrder
     reflection4?: SortOrder
+    clientMutationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -17587,10 +18982,13 @@ export namespace Prisma {
     timezone?: SortOrder
     streakGoal?: SortOrder
     onboardingComplete?: SortOrder
+    remindersEnabled?: SortOrder
+    reminderHour?: SortOrder
   }
 
   export type UserProfileAvgOrderByAggregateInput = {
     streakGoal?: SortOrder
+    reminderHour?: SortOrder
   }
 
   export type UserProfileMaxOrderByAggregateInput = {
@@ -17600,6 +18998,8 @@ export namespace Prisma {
     timezone?: SortOrder
     streakGoal?: SortOrder
     onboardingComplete?: SortOrder
+    remindersEnabled?: SortOrder
+    reminderHour?: SortOrder
   }
 
   export type UserProfileMinOrderByAggregateInput = {
@@ -17609,10 +19009,39 @@ export namespace Prisma {
     timezone?: SortOrder
     streakGoal?: SortOrder
     onboardingComplete?: SortOrder
+    remindersEnabled?: SortOrder
+    reminderHour?: SortOrder
   }
 
   export type UserProfileSumOrderByAggregateInput = {
     streakGoal?: SortOrder
+    reminderHour?: SortOrder
+  }
+
+  export type ReminderDeliveryUserIdLocalDateCompoundUniqueInput = {
+    userId: string
+    localDate: string
+  }
+
+  export type ReminderDeliveryCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    localDate?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type ReminderDeliveryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    localDate?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type ReminderDeliveryMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    localDate?: SortOrder
+    sentAt?: SortOrder
   }
 
   export type SsoProviderCountOrderByAggregateInput = {
@@ -17849,6 +19278,13 @@ export namespace Prisma {
     connect?: UserProfileWhereUniqueInput
   }
 
+  export type ReminderDeliveryCreateNestedManyWithoutUserInput = {
+    create?: XOR<ReminderDeliveryCreateWithoutUserInput, ReminderDeliveryUncheckedCreateWithoutUserInput> | ReminderDeliveryCreateWithoutUserInput[] | ReminderDeliveryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ReminderDeliveryCreateOrConnectWithoutUserInput | ReminderDeliveryCreateOrConnectWithoutUserInput[]
+    createMany?: ReminderDeliveryCreateManyUserInputEnvelope
+    connect?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+  }
+
   export type sessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<sessionCreateWithoutUserInput, sessionUncheckedCreateWithoutUserInput> | sessionCreateWithoutUserInput[] | sessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: sessionCreateOrConnectWithoutUserInput | sessionCreateOrConnectWithoutUserInput[]
@@ -17881,6 +19317,13 @@ export namespace Prisma {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
     connect?: UserProfileWhereUniqueInput
+  }
+
+  export type ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ReminderDeliveryCreateWithoutUserInput, ReminderDeliveryUncheckedCreateWithoutUserInput> | ReminderDeliveryCreateWithoutUserInput[] | ReminderDeliveryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ReminderDeliveryCreateOrConnectWithoutUserInput | ReminderDeliveryCreateOrConnectWithoutUserInput[]
+    createMany?: ReminderDeliveryCreateManyUserInputEnvelope
+    connect?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -17969,6 +19412,20 @@ export namespace Prisma {
     update?: XOR<XOR<UserProfileUpdateToOneWithWhereWithoutUserInput, UserProfileUpdateWithoutUserInput>, UserProfileUncheckedUpdateWithoutUserInput>
   }
 
+  export type ReminderDeliveryUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ReminderDeliveryCreateWithoutUserInput, ReminderDeliveryUncheckedCreateWithoutUserInput> | ReminderDeliveryCreateWithoutUserInput[] | ReminderDeliveryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ReminderDeliveryCreateOrConnectWithoutUserInput | ReminderDeliveryCreateOrConnectWithoutUserInput[]
+    upsert?: ReminderDeliveryUpsertWithWhereUniqueWithoutUserInput | ReminderDeliveryUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ReminderDeliveryCreateManyUserInputEnvelope
+    set?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+    disconnect?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+    delete?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+    connect?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+    update?: ReminderDeliveryUpdateWithWhereUniqueWithoutUserInput | ReminderDeliveryUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ReminderDeliveryUpdateManyWithWhereWithoutUserInput | ReminderDeliveryUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ReminderDeliveryScalarWhereInput | ReminderDeliveryScalarWhereInput[]
+  }
+
   export type sessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<sessionCreateWithoutUserInput, sessionUncheckedCreateWithoutUserInput> | sessionCreateWithoutUserInput[] | sessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: sessionCreateOrConnectWithoutUserInput | sessionCreateOrConnectWithoutUserInput[]
@@ -18033,6 +19490,20 @@ export namespace Prisma {
     delete?: UserProfileWhereInput | boolean
     connect?: UserProfileWhereUniqueInput
     update?: XOR<XOR<UserProfileUpdateToOneWithWhereWithoutUserInput, UserProfileUpdateWithoutUserInput>, UserProfileUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ReminderDeliveryCreateWithoutUserInput, ReminderDeliveryUncheckedCreateWithoutUserInput> | ReminderDeliveryCreateWithoutUserInput[] | ReminderDeliveryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ReminderDeliveryCreateOrConnectWithoutUserInput | ReminderDeliveryCreateOrConnectWithoutUserInput[]
+    upsert?: ReminderDeliveryUpsertWithWhereUniqueWithoutUserInput | ReminderDeliveryUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ReminderDeliveryCreateManyUserInputEnvelope
+    set?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+    disconnect?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+    delete?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+    connect?: ReminderDeliveryWhereUniqueInput | ReminderDeliveryWhereUniqueInput[]
+    update?: ReminderDeliveryUpdateWithWhereUniqueWithoutUserInput | ReminderDeliveryUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ReminderDeliveryUpdateManyWithWhereWithoutUserInput | ReminderDeliveryUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ReminderDeliveryScalarWhereInput | ReminderDeliveryScalarWhereInput[]
   }
 
   export type userCreateNestedOneWithoutSessionsInput = {
@@ -18126,6 +19597,20 @@ export namespace Prisma {
     upsert?: userUpsertWithoutProfileInput
     connect?: userWhereUniqueInput
     update?: XOR<XOR<userUpdateToOneWithWhereWithoutProfileInput, userUpdateWithoutProfileInput>, userUncheckedUpdateWithoutProfileInput>
+  }
+
+  export type userCreateNestedOneWithoutReminderDeliveriesInput = {
+    create?: XOR<userCreateWithoutReminderDeliveriesInput, userUncheckedCreateWithoutReminderDeliveriesInput>
+    connectOrCreate?: userCreateOrConnectWithoutReminderDeliveriesInput
+    connect?: userWhereUniqueInput
+  }
+
+  export type userUpdateOneRequiredWithoutReminderDeliveriesNestedInput = {
+    create?: XOR<userCreateWithoutReminderDeliveriesInput, userUncheckedCreateWithoutReminderDeliveriesInput>
+    connectOrCreate?: userCreateOrConnectWithoutReminderDeliveriesInput
+    upsert?: userUpsertWithoutReminderDeliveriesInput
+    connect?: userWhereUniqueInput
+    update?: XOR<XOR<userUpdateToOneWithWhereWithoutReminderDeliveriesInput, userUpdateWithoutReminderDeliveriesInput>, userUncheckedUpdateWithoutReminderDeliveriesInput>
   }
 
   export type BigIntFieldUpdateOperationsInput = {
@@ -18498,6 +19983,7 @@ export namespace Prisma {
     reflection2?: string | null
     reflection3?: string | null
     reflection4?: string | null
+    clientMutationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -18519,6 +20005,7 @@ export namespace Prisma {
     reflection2?: string | null
     reflection3?: string | null
     reflection4?: string | null
+    clientMutationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -18565,6 +20052,8 @@ export namespace Prisma {
     timezone?: string
     streakGoal?: number
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: number
   }
 
   export type UserProfileUncheckedCreateWithoutUserInput = {
@@ -18573,11 +20062,35 @@ export namespace Prisma {
     timezone?: string
     streakGoal?: number
     onboardingComplete?: boolean
+    remindersEnabled?: boolean
+    reminderHour?: number
   }
 
   export type UserProfileCreateOrConnectWithoutUserInput = {
     where: UserProfileWhereUniqueInput
     create: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
+  }
+
+  export type ReminderDeliveryCreateWithoutUserInput = {
+    id?: string
+    localDate: string
+    sentAt?: Date | string
+  }
+
+  export type ReminderDeliveryUncheckedCreateWithoutUserInput = {
+    id?: string
+    localDate: string
+    sentAt?: Date | string
+  }
+
+  export type ReminderDeliveryCreateOrConnectWithoutUserInput = {
+    where: ReminderDeliveryWhereUniqueInput
+    create: XOR<ReminderDeliveryCreateWithoutUserInput, ReminderDeliveryUncheckedCreateWithoutUserInput>
+  }
+
+  export type ReminderDeliveryCreateManyUserInputEnvelope = {
+    data: ReminderDeliveryCreateManyUserInput | ReminderDeliveryCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type sessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -18682,6 +20195,7 @@ export namespace Prisma {
     reflection2?: StringNullableFilter<"MoodEntry"> | string | null
     reflection3?: StringNullableFilter<"MoodEntry"> | string | null
     reflection4?: StringNullableFilter<"MoodEntry"> | string | null
+    clientMutationId?: StringNullableFilter<"MoodEntry"> | string | null
     createdAt?: DateTimeFilter<"MoodEntry"> | Date | string
     updatedAt?: DateTimeFilter<"MoodEntry"> | Date | string
   }
@@ -18731,6 +20245,8 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     streakGoal?: IntFieldUpdateOperationsInput | number
     onboardingComplete?: BoolFieldUpdateOperationsInput | boolean
+    remindersEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderHour?: IntFieldUpdateOperationsInput | number
   }
 
   export type UserProfileUncheckedUpdateWithoutUserInput = {
@@ -18739,6 +20255,34 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     streakGoal?: IntFieldUpdateOperationsInput | number
     onboardingComplete?: BoolFieldUpdateOperationsInput | boolean
+    remindersEnabled?: BoolFieldUpdateOperationsInput | boolean
+    reminderHour?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReminderDeliveryUpsertWithWhereUniqueWithoutUserInput = {
+    where: ReminderDeliveryWhereUniqueInput
+    update: XOR<ReminderDeliveryUpdateWithoutUserInput, ReminderDeliveryUncheckedUpdateWithoutUserInput>
+    create: XOR<ReminderDeliveryCreateWithoutUserInput, ReminderDeliveryUncheckedCreateWithoutUserInput>
+  }
+
+  export type ReminderDeliveryUpdateWithWhereUniqueWithoutUserInput = {
+    where: ReminderDeliveryWhereUniqueInput
+    data: XOR<ReminderDeliveryUpdateWithoutUserInput, ReminderDeliveryUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ReminderDeliveryUpdateManyWithWhereWithoutUserInput = {
+    where: ReminderDeliveryScalarWhereInput
+    data: XOR<ReminderDeliveryUpdateManyMutationInput, ReminderDeliveryUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ReminderDeliveryScalarWhereInput = {
+    AND?: ReminderDeliveryScalarWhereInput | ReminderDeliveryScalarWhereInput[]
+    OR?: ReminderDeliveryScalarWhereInput[]
+    NOT?: ReminderDeliveryScalarWhereInput | ReminderDeliveryScalarWhereInput[]
+    id?: StringFilter<"ReminderDelivery"> | string
+    userId?: StringFilter<"ReminderDelivery"> | string
+    localDate?: StringFilter<"ReminderDelivery"> | string
+    sentAt?: DateTimeFilter<"ReminderDelivery"> | Date | string
   }
 
   export type userCreateWithoutSessionsInput = {
@@ -18757,6 +20301,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryCreateNestedManyWithoutUserInput
     achievements?: AchievementCreateNestedManyWithoutUserInput
     profile?: UserProfileCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryCreateNestedManyWithoutUserInput
   }
 
   export type userUncheckedCreateWithoutSessionsInput = {
@@ -18775,6 +20320,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUncheckedCreateNestedManyWithoutUserInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
     profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type userCreateOrConnectWithoutSessionsInput = {
@@ -18809,6 +20355,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUpdateManyWithoutUserNestedInput
     achievements?: AchievementUpdateManyWithoutUserNestedInput
     profile?: UserProfileUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUpdateManyWithoutUserNestedInput
   }
 
   export type userUncheckedUpdateWithoutSessionsInput = {
@@ -18827,6 +20374,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUncheckedUpdateManyWithoutUserNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
     profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type userCreateWithoutAccountsInput = {
@@ -18845,6 +20393,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryCreateNestedManyWithoutUserInput
     achievements?: AchievementCreateNestedManyWithoutUserInput
     profile?: UserProfileCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryCreateNestedManyWithoutUserInput
   }
 
   export type userUncheckedCreateWithoutAccountsInput = {
@@ -18863,6 +20412,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUncheckedCreateNestedManyWithoutUserInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
     profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type userCreateOrConnectWithoutAccountsInput = {
@@ -18897,6 +20447,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUpdateManyWithoutUserNestedInput
     achievements?: AchievementUpdateManyWithoutUserNestedInput
     profile?: UserProfileUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUpdateManyWithoutUserNestedInput
   }
 
   export type userUncheckedUpdateWithoutAccountsInput = {
@@ -18915,6 +20466,7 @@ export namespace Prisma {
     moodEntries?: MoodEntryUncheckedUpdateManyWithoutUserNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
     profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type userCreateWithoutMoodEntriesInput = {
@@ -18933,6 +20485,7 @@ export namespace Prisma {
     accounts?: accountCreateNestedManyWithoutUserInput
     achievements?: AchievementCreateNestedManyWithoutUserInput
     profile?: UserProfileCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryCreateNestedManyWithoutUserInput
   }
 
   export type userUncheckedCreateWithoutMoodEntriesInput = {
@@ -18951,6 +20504,7 @@ export namespace Prisma {
     accounts?: accountUncheckedCreateNestedManyWithoutUserInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
     profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type userCreateOrConnectWithoutMoodEntriesInput = {
@@ -18985,6 +20539,7 @@ export namespace Prisma {
     accounts?: accountUpdateManyWithoutUserNestedInput
     achievements?: AchievementUpdateManyWithoutUserNestedInput
     profile?: UserProfileUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUpdateManyWithoutUserNestedInput
   }
 
   export type userUncheckedUpdateWithoutMoodEntriesInput = {
@@ -19003,6 +20558,7 @@ export namespace Prisma {
     accounts?: accountUncheckedUpdateManyWithoutUserNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
     profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type userCreateWithoutProfileInput = {
@@ -19021,6 +20577,7 @@ export namespace Prisma {
     accounts?: accountCreateNestedManyWithoutUserInput
     moodEntries?: MoodEntryCreateNestedManyWithoutUserInput
     achievements?: AchievementCreateNestedManyWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryCreateNestedManyWithoutUserInput
   }
 
   export type userUncheckedCreateWithoutProfileInput = {
@@ -19039,6 +20596,7 @@ export namespace Prisma {
     accounts?: accountUncheckedCreateNestedManyWithoutUserInput
     moodEntries?: MoodEntryUncheckedCreateNestedManyWithoutUserInput
     achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type userCreateOrConnectWithoutProfileInput = {
@@ -19073,6 +20631,7 @@ export namespace Prisma {
     accounts?: accountUpdateManyWithoutUserNestedInput
     moodEntries?: MoodEntryUpdateManyWithoutUserNestedInput
     achievements?: AchievementUpdateManyWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUpdateManyWithoutUserNestedInput
   }
 
   export type userUncheckedUpdateWithoutProfileInput = {
@@ -19091,6 +20650,99 @@ export namespace Prisma {
     accounts?: accountUncheckedUpdateManyWithoutUserNestedInput
     moodEntries?: MoodEntryUncheckedUpdateManyWithoutUserNestedInput
     achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type userCreateWithoutReminderDeliveriesInput = {
+    id?: string
+    name?: string | null
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    role?: string
+    banned?: boolean
+    banReason?: string | null
+    banExpires?: Date | string | null
+    sessions?: sessionCreateNestedManyWithoutUserInput
+    accounts?: accountCreateNestedManyWithoutUserInput
+    moodEntries?: MoodEntryCreateNestedManyWithoutUserInput
+    achievements?: AchievementCreateNestedManyWithoutUserInput
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+  }
+
+  export type userUncheckedCreateWithoutReminderDeliveriesInput = {
+    id?: string
+    name?: string | null
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    role?: string
+    banned?: boolean
+    banReason?: string | null
+    banExpires?: Date | string | null
+    sessions?: sessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: accountUncheckedCreateNestedManyWithoutUserInput
+    moodEntries?: MoodEntryUncheckedCreateNestedManyWithoutUserInput
+    achievements?: AchievementUncheckedCreateNestedManyWithoutUserInput
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type userCreateOrConnectWithoutReminderDeliveriesInput = {
+    where: userWhereUniqueInput
+    create: XOR<userCreateWithoutReminderDeliveriesInput, userUncheckedCreateWithoutReminderDeliveriesInput>
+  }
+
+  export type userUpsertWithoutReminderDeliveriesInput = {
+    update: XOR<userUpdateWithoutReminderDeliveriesInput, userUncheckedUpdateWithoutReminderDeliveriesInput>
+    create: XOR<userCreateWithoutReminderDeliveriesInput, userUncheckedCreateWithoutReminderDeliveriesInput>
+    where?: userWhereInput
+  }
+
+  export type userUpdateToOneWithWhereWithoutReminderDeliveriesInput = {
+    where?: userWhereInput
+    data: XOR<userUpdateWithoutReminderDeliveriesInput, userUncheckedUpdateWithoutReminderDeliveriesInput>
+  }
+
+  export type userUpdateWithoutReminderDeliveriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: StringFieldUpdateOperationsInput | string
+    banned?: BoolFieldUpdateOperationsInput | boolean
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: sessionUpdateManyWithoutUserNestedInput
+    accounts?: accountUpdateManyWithoutUserNestedInput
+    moodEntries?: MoodEntryUpdateManyWithoutUserNestedInput
+    achievements?: AchievementUpdateManyWithoutUserNestedInput
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+  }
+
+  export type userUncheckedUpdateWithoutReminderDeliveriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: StringFieldUpdateOperationsInput | string
+    banned?: BoolFieldUpdateOperationsInput | boolean
+    banReason?: NullableStringFieldUpdateOperationsInput | string | null
+    banExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: sessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: accountUncheckedUpdateManyWithoutUserNestedInput
+    moodEntries?: MoodEntryUncheckedUpdateManyWithoutUserNestedInput
+    achievements?: AchievementUncheckedUpdateManyWithoutUserNestedInput
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type userCreateWithoutAchievementsInput = {
@@ -19109,6 +20761,7 @@ export namespace Prisma {
     accounts?: accountCreateNestedManyWithoutUserInput
     moodEntries?: MoodEntryCreateNestedManyWithoutUserInput
     profile?: UserProfileCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryCreateNestedManyWithoutUserInput
   }
 
   export type userUncheckedCreateWithoutAchievementsInput = {
@@ -19127,6 +20780,7 @@ export namespace Prisma {
     accounts?: accountUncheckedCreateNestedManyWithoutUserInput
     moodEntries?: MoodEntryUncheckedCreateNestedManyWithoutUserInput
     profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    reminderDeliveries?: ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type userCreateOrConnectWithoutAchievementsInput = {
@@ -19161,6 +20815,7 @@ export namespace Prisma {
     accounts?: accountUpdateManyWithoutUserNestedInput
     moodEntries?: MoodEntryUpdateManyWithoutUserNestedInput
     profile?: UserProfileUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUpdateManyWithoutUserNestedInput
   }
 
   export type userUncheckedUpdateWithoutAchievementsInput = {
@@ -19179,6 +20834,7 @@ export namespace Prisma {
     accounts?: accountUncheckedUpdateManyWithoutUserNestedInput
     moodEntries?: MoodEntryUncheckedUpdateManyWithoutUserNestedInput
     profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    reminderDeliveries?: ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type sessionCreateManyUserInput = {
@@ -19223,6 +20879,7 @@ export namespace Prisma {
     reflection2?: string | null
     reflection3?: string | null
     reflection4?: string | null
+    clientMutationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19233,6 +20890,12 @@ export namespace Prisma {
     unlockedAt?: Date | string
     progress?: number
     maxProgress?: number
+  }
+
+  export type ReminderDeliveryCreateManyUserInput = {
+    id?: string
+    localDate: string
+    sentAt?: Date | string
   }
 
   export type sessionUpdateWithoutUserInput = {
@@ -19327,6 +20990,7 @@ export namespace Prisma {
     reflection2?: NullableStringFieldUpdateOperationsInput | string | null
     reflection3?: NullableStringFieldUpdateOperationsInput | string | null
     reflection4?: NullableStringFieldUpdateOperationsInput | string | null
+    clientMutationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -19348,6 +21012,7 @@ export namespace Prisma {
     reflection2?: NullableStringFieldUpdateOperationsInput | string | null
     reflection3?: NullableStringFieldUpdateOperationsInput | string | null
     reflection4?: NullableStringFieldUpdateOperationsInput | string | null
+    clientMutationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -19369,6 +21034,7 @@ export namespace Prisma {
     reflection2?: NullableStringFieldUpdateOperationsInput | string | null
     reflection3?: NullableStringFieldUpdateOperationsInput | string | null
     reflection4?: NullableStringFieldUpdateOperationsInput | string | null
+    clientMutationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -19395,6 +21061,24 @@ export namespace Prisma {
     unlockedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     progress?: IntFieldUpdateOperationsInput | number
     maxProgress?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReminderDeliveryUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    localDate?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReminderDeliveryUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    localDate?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReminderDeliveryUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    localDate?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
